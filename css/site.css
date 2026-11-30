@@ -299,3 +299,16 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 .music-btn svg{width:20px;height:20px}
 .music-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:600px){.music-btn{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 50px)}.music-btn svg{width:18px;height:18px}}
+
+/* footer clears the floating buttons (Contact Us on the left, music and theme on the right) */
+@media (min-width:701px){
+  .footer .wrap{
+    padding-left:max(max(16px,min(4vw,40px)),calc(132px - max(0px, (100vw - 1360px) / 2)));
+    padding-right:max(max(16px,min(4vw,40px)),calc(96px - max(0px, (100vw - 1360px) / 2)));
+  }
+}
+@media (max-width:700px){
+  .footer .wrap{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding-block:24px calc(max(20px,env(safe-area-inset-bottom,0px)) + 112px)}
+  .footer .wrap > span{flex-direction:column;gap:6px!important}
+  .footer nav{justify-content:center}
+}
