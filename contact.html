@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem("enigma-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>
 /* Page slide direction: compare the nav position of the page we came from and the one we are on. */
-(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"prices":3,"queue":4,"toggles":5,"tos":6,"faq":7,"contact":8};
+(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
 function pos(u){try{var p=new URL(u).pathname.split("/").pop().replace(/\.html$/,"");return p in O?O[p]:null}catch(e){return null}}
 addEventListener("pagereveal",function(e){var vt=e.viewTransition;if(!vt)return;var a=window.navigation&&navigation.activation;
 var f=a&&a.from?pos(a.from.url):null,t=a&&a.entry?pos(a.entry.url):null;
@@ -35,7 +35,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
 <header class="wrap">
   <nav class="nav" aria-label="Main">
-    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/team">OUR TEAM</a><a href="/gallery">GALLERY</a><a href="/prices">PRICE</a><a href="/queue">QUEUE</a><a href="/toggles">TOGGLES</a><a href="/tos">TOS</a><a href="/faq">FAQ</a><a href="/contact" aria-current="page">REQUEST FORM</a></div>
+    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/team">OUR TEAM</a><a href="/gallery">GALLERY</a><a href="/toggles">TOGGLES</a><a href="/prices">PRICE</a><a href="/contact" aria-current="page">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos">TOS &amp; FAQ</a></div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <a class="logo" href="/"><b>ENIGMA<br>STUDIO</b><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i></a>
   </nav>

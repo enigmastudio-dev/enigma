@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terms of Service · Enigma Studio</title>
-<meta name="description" content="Enigma Studio terms of service: PayPal payment in USD, refunds, usage and streaming rights, privacy, AI use, and how we handle your files and references.">
+<title>Terms & FAQ · Enigma Studio</title>
+<meta name="description" content="Enigma Studio terms of service and FAQ: 50/50 payment by PayPal or Wise, revisions, refunds, files, credit, commercial use, and answers to common questions.">
 <link rel="canonical" href="https://enigma-iota-bice.vercel.app/tos">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enigma Studio">
-<meta property="og:title" content="Terms of Service · Enigma Studio">
-<meta property="og:description" content="Enigma Studio terms of service: PayPal payment in USD, refunds, usage and streaming rights, privacy, AI use, and how we handle your files and references.">
+<meta property="og:title" content="Terms & FAQ · Enigma Studio">
+<meta property="og:description" content="Enigma Studio terms of service and FAQ: 50/50 payment by PayPal or Wise, revisions, refunds, files, credit, commercial use, and answers to common questions.">
 <meta property="og:url" content="https://enigma-iota-bice.vercel.app/tos">
 <meta property="og:image" content="https://enigma-iota-bice.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem("enigma-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>
 /* Page slide direction: compare the nav position of the page we came from and the one we are on. */
-(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"prices":3,"queue":4,"toggles":5,"tos":6,"faq":7,"contact":8};
+(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
 function pos(u){try{var p=new URL(u).pathname.split("/").pop().replace(/\.html$/,"");return p in O?O[p]:null}catch(e){return null}}
 addEventListener("pagereveal",function(e){var vt=e.viewTransition;if(!vt)return;var a=window.navigation&&navigation.activation;
 var f=a&&a.from?pos(a.from.url):null,t=a&&a.entry?pos(a.entry.url):null;
@@ -35,7 +35,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
 <header class="wrap">
   <nav class="nav" aria-label="Main">
-    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/team">OUR TEAM</a><a href="/gallery">GALLERY</a><a href="/prices">PRICE</a><a href="/queue">QUEUE</a><a href="/toggles">TOGGLES</a><a href="/tos" aria-current="page">TOS</a><a href="/faq">FAQ</a><a href="/contact">REQUEST FORM</a></div>
+    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/team">OUR TEAM</a><a href="/gallery">GALLERY</a><a href="/toggles">TOGGLES</a><a href="/prices">PRICE</a><a href="/contact">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos" aria-current="page">TOS &amp; FAQ</a></div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <a class="logo" href="/"><b>ENIGMA<br>STUDIO</b><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i></a>
   </nav>
@@ -45,6 +45,12 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
   <section id="tos" class="wrap section">
     <div class="head"><div><span class="eyebrow">◇ TOS</span><h1 class="h2">Terms of service</h1></div><a id="tosLink" class="hidden" href="#" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent-text)">Read the full TOS →</a></div>
     <div class="tos-grid" id="tosGrid"></div>
+  </section>
+  <section id="faq" class="wrap section">
+    <div class="faq">
+      <div style="flex:1 1 280px;display:grid;gap:8px;align-content:start"><span class="eyebrow">◇ FAQ</span><h2 class="h2">Questions</h2></div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
   </section>
 </main>
 

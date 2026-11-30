@@ -20,7 +20,7 @@ Hosting di **Vercel**, data dan login di **Supabase**. Selama Supabase belum ter
 | `prices.html` | Price builder (`/prices`); estimasi dibawa otomatis ke form Contact |
 | `queue.html` | Antrean, cari nomor order (`/queue`) |
 | `toggles.html` | Expressions & toggles (`/toggles`) |
-| `tos.html`, `faq.html` | Terms of Service (`/tos`) dan FAQ (`/faq`) |
+| `tos.html` | Terms of Service dan FAQ dalam satu halaman (`/tos`). Alamat lama `/faq` dialihkan ke `/tos#faq` lewat `vercel.json` |
 | `contact.html` | Form request (`/contact`) |
 | `admin.html` | Panel admin (dibuka di `/admin`) |
 | `api/config.js` | Vercel Function: membaca kunci Supabase dari Environment Variables |
@@ -92,7 +92,7 @@ insert into public.admins (email) values ('admin2@contoh.com');
 ## SEO, preview link, dan domain
 
 - `robots.txt`, `sitemap.xml`, dan `404.html` ada di akar folder. `assets/og.jpg` dipakai sebagai gambar preview saat link dibagikan, `assets/favicon-32.png` dan `assets/apple-touch-icon.png` sebagai ikon tab.
-- Semua link internal memakai alamat bersih (`/team`, `/prices`, ...). `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
+- Semua link internal memakai alamat bersih (`/team`, `/prices`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Price, Request Form, Queue, ToS & FAQ. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
 - Alamat lengkap `https://enigma-iota-bice.vercel.app` tertulis di tag canonical, og:url, og:image (semua halaman publik), `robots.txt`, dan `sitemap.xml`. Kalau nanti memakai domain sendiri, ganti alamat itu di semua tempat tersebut.
 - `.vercelignore` mencegah `README.md` dan folder `supabase/` ikut tayang di web.
 - Harga, add-on, kartu "Before you book", ToS, FAQ, dan harga toggles mengikuti price list Nov 2026. Semuanya bisa diubah di panel admin.

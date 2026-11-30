@@ -136,7 +136,7 @@
     if ($("socials")) $("socials").innerHTML = items.map(function (i) { return '<a href="' + esc(i.href) + '" aria-label="' + i.label + '"' + (i.k === "email" ? "" : ' target="_blank" rel="noopener"') + '>' + ICON[i.k] + '</a>'; }).join("");
     var text = [c.discordHandle ? "Discord: " + c.discordHandle : "", c.twitterHandle ? "X: " + c.twitterHandle : "", e].filter(Boolean).join(" · ");
     if ($("contactText")) $("contactText").textContent = text;
-    $("footLinks").innerHTML = items.filter(function (i) { return i.k !== "email"; }).map(function (i) { return '<a href="' + esc(i.href) + '" target="_blank" rel="noopener">' + i.label + '</a>'; }).join("") + '<a href="/tos">TOS</a><a href="/faq">FAQ</a>';
+    $("footLinks").innerHTML = items.filter(function (i) { return i.k !== "email"; }).map(function (i) { return '<a href="' + esc(i.href) + '" target="_blank" rel="noopener">' + i.label + '</a>'; }).join("") + '<a href="/tos">TOS</a><a href="/tos#faq">FAQ</a>';
     document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = nameOf(el.dataset.name); });
   }
 
@@ -343,7 +343,7 @@
      Internal links swap the page content in place instead of loading a new document,
      so the background music keeps playing without a break. The slide direction follows
      the nav order. Any failure falls back to a normal page load. */
-  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-illustrations": 2.5, prices: 3, queue: 4, toggles: 5, tos: 6, faq: 7, contact: 8 };
+  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-illustrations": 2.5, toggles: 3, prices: 4, contact: 5, queue: 6, tos: 7 };
   var pageKey = function (path) { var k = path.split("/").pop().replace(/\.html$/, ""); return Object.prototype.hasOwnProperty.call(ORDER, k) ? k : null; };
   var canTypes = !!(window.ViewTransition && "types" in ViewTransition.prototype);
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
