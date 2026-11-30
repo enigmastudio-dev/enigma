@@ -23,17 +23,18 @@ window.ENIGMA_DEFAULT = {
     a: { name: "DYRAVE", role: "Illustrator", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color" },
     b: { name: "AXNONS", role: "Illustrator", slots: "2 slots open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow" },
     c: { name: "MANDALU", role: "Illustrator", slots: "2 slots open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses" },
-    x: { name: "XYN", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS" }
+    x: { name: "COMGI", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS" }
   },
   // Price list, ToS and turnaround from the Nov 2026 draft price list (PDF).
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 4,
+  contentVersion: 5,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
-    4: ["queue?#0142"]                                                                          // drop the sample orders, keep a real queue
+    4: ["queue?#0142"],                                                                         // drop the sample orders, keep a real queue
+    5: ["team.x.name?XYN"]                                                                      // rigger renamed Xyn -> Comgi
   },
   prices: {
     currency: "$",

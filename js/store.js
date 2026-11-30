@@ -35,7 +35,7 @@
         var parts = entry.split("?"), keys = parts[0].split("."), o = out, d = DEF;
         for (var i = 0; i < keys.length - 1; i++) { o = o[keys[i]]; d = d[keys[i]]; }
         var k = keys[keys.length - 1];
-        if (parts[1] && JSON.stringify(o[k] || "").indexOf(parts[1]) < 0) return;
+        if (parts[1] && JSON.stringify(o[k] || "").toLowerCase().indexOf(parts[1].toLowerCase()) < 0) return;
         o[k] = clone(d[k]);
       });
     });

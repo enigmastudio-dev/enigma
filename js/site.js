@@ -202,7 +202,7 @@
     $("sumTeam").innerHTML = team.map(function (m) { return '<span class="team-chip"><i class="dot" style="background:' + m.c + '"></i><strong>' + esc(m.n) + '</strong><span class="muted">' + m.r + '</span></span>'; }).join("");
     var svcName = SV.filter(function (s) { return s.id === st.svc; })[0].name;
     $("sumSvc").textContent = svcName;
-    $("sumCode").textContent = { ill: "ILL", pkg: "L2D", model: "ART", rig: "RIG" }[st.svc] + "-" + (isRig ? "XY" : String(nameOf(key)).slice(0, 2).toUpperCase()) + "-0" + (ti + 1);
+    $("sumCode").textContent = { ill: "ILL", pkg: "L2D", model: "ART", rig: "RIG" }[st.svc] + "-" + String(nameOf(key)).slice(0, 2).toUpperCase() + "-0" + (ti + 1);
     var sep = st.svc === "pkg" && tier.separate > base ? tier.separate : 0;
     var html = '<div class="line"><span>' + esc(tier.name) + (sep ? " (booked separately " + money(sep) + ")" : "") + '</span><span class="mono">' + money(sep || base) + '</span></div>';
     if (sep) html += '<div class="line gold"><span>Bundle saving</span><span class="mono">−' + money(sep - base) + '</span></div>';
