@@ -98,3 +98,4 @@ insert into public.admins (email) values ('admin2@contoh.com');
 - Harga, add-on, kartu "Before you book", ToS, FAQ, dan harga toggles mengikuti price list Nov 2026. Semuanya bisa diubah di panel admin.
 - `contentVersion` di `js/content-default.js`: kalau price list atau ToS di kode diganti lagi, naikkan angkanya. Isi lama di database untuk kunci di `resetOnUpgrade` akan diganti versi kode saat web dibuka.
 - Musik latar: `assets/bgm.mp3` (60 detik, diputar berulang, volume 35%). Mulai saat pengunjung pertama kali klik atau menekan tombol keyboard, bisa dimatikan lewat tombol not di kanan bawah. Pilihannya diingat di browser pengunjung. Diatur di bagian "background music" di `js/site.js`.
+- Navigasi halus: klik link internal mengganti isi `<main>` tanpa memuat ulang halaman (bagian "soft navigation" di `js/site.js`), jadi musik latar tidak terputus. Tombol Back dan Forward tetap jalan, dan kalau ada yang gagal web kembali ke pemuatan biasa.

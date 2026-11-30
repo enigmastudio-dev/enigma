@@ -251,11 +251,12 @@
     }
     else if (t.dataset.faq) { var n = +t.dataset.faq; st.faq = st.faq === n ? 0 : n; renderFaq(); }
   });
-  if ($("findNo")) $("findNo").addEventListener("input", function () { if (C) renderQueue(); });
+  document.addEventListener("input", function (e) { if (e.target.id === "findNo" && C) renderQueue(); });
 
   /* ---------- request form → Supabase table "requests" ---------- */
-  var form = $("requestForm");
-  if (form) form.addEventListener("submit", async function (e) {
+  document.addEventListener("submit", async function (e) {
+    if (e.target.id !== "requestForm") return;
+    var form = e.target;
     e.preventDefault();
     var fd = new FormData(form), err = $("formErr");
     err.textContent = "";
@@ -280,12 +281,15 @@
     }
     btn.disabled = false; btn.textContent = "Send request";
   });
-  if ($("formAgain")) $("formAgain").addEventListener("click", function () { $("formDone").classList.add("hidden"); form.classList.remove("hidden"); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#formAgain")) return;
+    $("formDone").classList.add("hidden"); $("requestForm").classList.remove("hidden");
+  });
 
   /* ---------- background music ----------
      Browsers block sound until the visitor interacts with the page, so music starts on the
      first click or key press (or right away if the browser allows it). The choice and the
-     play position are remembered while moving between pages. */
+     play position are remembered across visits; within a visit, soft navigation keeps it playing. */
   var musicBtn = $("musicBtn");
   if (musicBtn) {
     var MKEY = "enigma-music", TKEY = "enigma-music-t";
@@ -333,6 +337,61 @@
     nav.classList.toggle("open", open);
     navBtn.setAttribute("aria-expanded", String(open));
     navBtn.textContent = open ? "Close" : "Menu";
+  });
+
+  /* ---------- soft navigation ----------
+     Internal links swap the page content in place instead of loading a new document,
+     so the background music keeps playing without a break. The slide direction follows
+     the nav order. Any failure falls back to a normal page load. */
+  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-illustrations": 2.5, prices: 3, queue: 4, toggles: 5, tos: 6, faq: 7, contact: 8 };
+  var pageKey = function (path) { var k = path.split("/").pop().replace(/\.html$/, ""); return Object.prototype.hasOwnProperty.call(ORDER, k) ? k : null; };
+  var canTypes = !!(window.ViewTransition && "types" in ViewTransition.prototype);
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var navSeq = 0;
+  async function softGo(url, push) {
+    var seq = ++navSeq, from = pageKey(location.pathname), to = pageKey(url.pathname);
+    var res = await fetch(url.href.split("#")[0], { credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    var newMain = doc.querySelector("main"), newNav = doc.getElementById("navLinks");
+    if (!newMain || !newNav) throw new Error("not a site page");
+    if (seq !== navSeq) return;                         // a newer click won
+    var swap = function () {
+      document.querySelector("main").replaceWith(document.importNode(newMain, true));
+      document.title = doc.title;
+      [['meta[name="description"]', "content"], ['link[rel="canonical"]', "href"]].forEach(function (q) {
+        var a = document.querySelector(q[0]), b = doc.querySelector(q[0]);
+        if (a && b) a.setAttribute(q[1], b.getAttribute(q[1]));
+      });
+      document.body.dataset.page = doc.body.dataset.page || "";
+      if (doc.body.dataset.gal) document.body.dataset.gal = doc.body.dataset.gal; else delete document.body.dataset.gal;
+      $("navLinks").innerHTML = newNav.innerHTML;
+      var nav = document.querySelector(".nav");
+      if (nav && nav.classList.contains("open")) { nav.classList.remove("open"); var nb = $("navToggle"); if (nb) { nb.setAttribute("aria-expanded", "false"); nb.textContent = "Menu"; } }
+      if (push) { try { history.pushState({ soft: 1 }, "", url.pathname + url.search + url.hash); } catch (e) {} }
+      st = { gal: document.body.dataset.gal || "v", svc: "ill", art: "a", tier: 1, add: {}, faq: 0 };
+      if (C) renderAll();
+      var target = url.hash && document.getElementById(url.hash.slice(1));
+      if (target && !/^#artist-/.test(url.hash)) target.scrollIntoView(); else window.scrollTo(0, 0);
+      var h = document.querySelector("main h1");
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    };
+    var dir = from !== null && to !== null && ORDER[to] !== ORDER[from] ? (ORDER[to] > ORDER[from] ? "forward" : "back") : null;
+    if (document.startViewTransition && canTypes && dir && !reduceMotion) document.startViewTransition({ update: swap, types: [dir] });
+    else swap();
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a[href]");
+    if (!a || a.target || a.hasAttribute("download")) return;
+    var url = new URL(a.getAttribute("href"), location.href);
+    if (url.origin !== location.origin || pageKey(url.pathname) === null) return;   // other sites, admin, files
+    if (url.pathname === location.pathname && url.hash && url.hash === location.hash) return;
+    e.preventDefault();
+    softGo(url, true).catch(function (err) { console.warn(err); location.href = url.href; });
+  });
+  addEventListener("popstate", function () {
+    softGo(new URL(location.href), false).catch(function () { location.reload(); });
   });
 
   function renderAll() {
