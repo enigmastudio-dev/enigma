@@ -282,6 +282,50 @@
   });
   if ($("formAgain")) $("formAgain").addEventListener("click", function () { $("formDone").classList.add("hidden"); form.classList.remove("hidden"); });
 
+  /* ---------- background music ----------
+     Browsers block sound until the visitor interacts with the page, so music starts on the
+     first click or key press (or right away if the browser allows it). The choice and the
+     play position are remembered while moving between pages. */
+  var musicBtn = $("musicBtn");
+  if (musicBtn) {
+    var MKEY = "enigma-music", TKEY = "enigma-music-t";
+    var NOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+    var NOTE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>';
+    var pref = function () { try { return localStorage.getItem(MKEY) || "on"; } catch (e) { return "on"; } };
+    var setPref = function (v) { try { localStorage.setItem(MKEY, v); } catch (e) {} };
+    var bgm = new Audio("/assets/bgm.mp3");
+    bgm.loop = true; bgm.volume = 0.35; bgm.preload = "none";
+    var showState = function () {
+      var on = !bgm.paused;
+      musicBtn.setAttribute("aria-pressed", String(on));
+      musicBtn.setAttribute("aria-label", on ? "Mute background music" : "Play background music");
+      musicBtn.innerHTML = on ? NOTE : NOTE_OFF;
+    };
+    var start = function () {
+      try { var t = +sessionStorage.getItem(TKEY); if (t > 0 && !bgm.currentTime) bgm.currentTime = t % 60; } catch (e) {}
+      var p = bgm.play();
+      if (p && p.catch) p.catch(function () { showState(); });
+    };
+    bgm.addEventListener("play", showState);
+    bgm.addEventListener("pause", showState);
+    var firstTouch = function (e) {
+      if (musicBtn.contains(e.target)) return;
+      if (pref() === "on" && bgm.paused) start();
+      document.removeEventListener("pointerdown", firstTouch, true);
+      document.removeEventListener("keydown", firstTouch, true);
+    };
+    document.addEventListener("pointerdown", firstTouch, true);
+    document.addEventListener("keydown", firstTouch, true);
+    musicBtn.addEventListener("click", function () {
+      if (bgm.paused) { setPref("on"); start(); } else { setPref("off"); bgm.pause(); }
+    });
+    var saveTime = function () { try { if (!bgm.paused) sessionStorage.setItem(TKEY, String(bgm.currentTime)); } catch (e) {} };
+    addEventListener("pagehide", saveTime);
+    setInterval(saveTime, 1000);
+    showState();
+    if (pref() === "on") { bgm.preload = "auto"; start(); }   // allowed only if the browser permits autoplay
+  }
+
   /* ---------- mobile menu ---------- */
   var navBtn = $("navToggle");
   if (navBtn) navBtn.addEventListener("click", function () {
