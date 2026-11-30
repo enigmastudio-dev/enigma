@@ -327,6 +327,8 @@
     addEventListener("pagehide", saveTime);
     setInterval(saveTime, 1000);
     showState();
+    // Try to play as soon as the page opens; if the browser blocks sound, the first click or key press starts it.
+    if (pref() === "on") { bgm.preload = "auto"; start(); }
   }
 
   /* ---------- mobile menu ---------- */
