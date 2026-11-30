@@ -80,7 +80,7 @@
     tim: function () {
       return '<h2>Tim</h2><p class="hint">Nama anggota otomatis dipakai di price builder, galeri, antrean, dan form.</p>' + ["a", "b", "c", "x"].map(function (k) {
         var p = "team." + k;
-        return '<div class="box"><h3>' + (k === "x" ? "Rigger" : "Illustrator " + k.toUpperCase()) + '</h3><div class="grid2">' + inp("Nama", p + ".name") + inp("Peran", p + ".role") + inp("Status slot", p + ".slots", { ph: "2 of 3 open" }) +
+        return '<div class="box"><h3>' + (k === "x" ? "Rigger" : "Illustrator " + k.toUpperCase()) + '</h3><div class="grid2">' + inp("Nama", p + ".name") + inp("Peran", p + ".role") + inp("Status slot", p + ".slots", { ph: "2 slots open" }) +
           (k === "x" ? "" : inp("Gaya singkat (price builder)", p + ".style")) + '</div>' + area("Bio", p + ".bio", 3) + inp("Tag (pisahkan dengan koma)", p + ".tags") + '</div>';
       }).join("");
     },

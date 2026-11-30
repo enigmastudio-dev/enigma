@@ -26,15 +26,17 @@
   // Saved copies older than DEF.contentVersion lose the keys in DEF.resetOnUpgrade,
   // so a new price list or ToS shipped in the code replaces the old saved one.
   function upgrade(data) {
-    var out = merge(DEF, data);
-    if ((+(data && data.contentVersion) || 1) < (+DEF.contentVersion || 1)) {
-      (DEF.resetOnUpgrade || []).forEach(function (path) {
+    var out = merge(DEF, data), saved = +(data && data.contentVersion) || 1, plan = DEF.resetOnUpgrade || {};
+    if (Array.isArray(plan)) plan = { 2: plan };
+    Object.keys(plan).forEach(function (v) {
+      if (saved >= +v) return;                          // this version was already applied and saved
+      plan[v].forEach(function (path) {
         var keys = path.split("."), o = out, d = DEF;
         for (var i = 0; i < keys.length - 1; i++) { o = o[keys[i]]; d = d[keys[i]]; }
         o[keys[keys.length - 1]] = clone(d[keys[keys.length - 1]]);
       });
-      out.contentVersion = DEF.contentVersion;
-    }
+    });
+    out.contentVersion = DEF.contentVersion;
     return out;
   }
 

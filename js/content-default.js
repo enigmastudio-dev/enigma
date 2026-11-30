@@ -20,16 +20,20 @@ window.ENIGMA_DEFAULT = {
     tosUrl: ""
   },
   team: {
-    a: { name: "DYRAVE", role: "Illustrator", slots: "2 of 3 open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color" },
-    b: { name: "AXNONS", role: "Illustrator", slots: "1 of 2 open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow" },
-    c: { name: "MANDALU", role: "Illustrator", slots: "3 of 3 open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses" },
-    x: { name: "XYN", role: "Live2D Rigger", slots: "1 of 2 open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS" }
+    a: { name: "DYRAVE", role: "Illustrator", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color" },
+    b: { name: "AXNONS", role: "Illustrator", slots: "2 slots open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow" },
+    c: { name: "MANDALU", role: "Illustrator", slots: "2 slots open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses" },
+    x: { name: "XYN", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS" }
   },
   // Price list, ToS and turnaround from the Nov 2026 draft price list (PDF).
-  // Bump contentVersion when these change: older saved copies of the keys in
-  // resetOnUpgrade are then replaced by these defaults (see js/store.js).
-  contentVersion: 2,
-  resetOnUpgrade: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],
+  // When defaults below must override what was saved in the admin panel, bump
+  // contentVersion and list the keys under that version number. A saved copy older
+  // than a version gets that version's keys replaced (see js/store.js).
+  contentVersion: 3,
+  resetOnUpgrade: {
+    2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
+    3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"]                         // slots: artists 2, rigger 3
+  },
   prices: {
     currency: "$",
     payment: "PayPal invoice or Wise",
