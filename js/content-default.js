@@ -29,13 +29,14 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 6,
+  contentVersion: 7,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
     4: ["queue?#0142"],                                                                         // drop the sample orders, keep a real queue
     5: ["team.x.name?XYN"],                                                                     // old rigger name
-    6: ["team.a.name?DYRAVE", "team.x.name?COMGI"]                                              // illustrators Comgi, Axnons, Mandalu; rigger Dyrave
+    6: ["team.a.name?DYRAVE", "team.x.name?COMGI"],                                             // illustrators Comgi, Axnons, Mandalu; rigger Dyrave
+    7: ["team.a.name?XYN"]                                                                      // saved data had illustrator Xyn, now Comgi
   },
   prices: {
     currency: "$",
