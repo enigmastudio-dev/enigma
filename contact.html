@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Request Form · Enigma Studio</title>
+<title>Request a Commission · Enigma Studio</title>
 <meta name="description" content="Send a commission request to Enigma Studio. Share your character, references, and preferred artist. We reply with a quote and start date within 48 hours.">
 <link rel="canonical" href="https://enigma-iota-bice.vercel.app/contact">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enigma Studio">
-<meta property="og:title" content="Request Form · Enigma Studio">
+<meta property="og:title" content="Request a Commission · Enigma Studio">
 <meta property="og:description" content="Send a commission request to Enigma Studio. Share your character, references, and preferred artist. We reply with a quote and start date within 48 hours.">
 <meta property="og:url" content="https://enigma-iota-bice.vercel.app/contact">
 <meta property="og:image" content="https://enigma-iota-bice.vercel.app/assets/og.jpg">
@@ -53,7 +53,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
       </div>
 
       <div class="form hidden" id="formDone" role="status" style="align-content:center;justify-items:start">
-        <span class="eyebrow">◇ FILE RECEIVED</span>
+        <span class="eyebrow">◇ REQUEST RECEIVED</span>
         <h3 class="h2" style="font-size:clamp(32px,4vw,48px)">Thank you!</h3>
         <p class="lead">Your request is in. We reply with a quote and a start date within 48 hours. Nothing is charged until you accept the quote.</p>
         <button type="button" class="btn" id="formAgain">Send another request</button>
@@ -63,7 +63,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
       <form class="form" id="requestForm" novalidate>
         <p class="hidden"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <input type="hidden" name="estimate" id="estimateField">
-        <div class="est"><span><small>FROM THE PRICE BUILDER</small><strong id="formSummary"></strong></span><a href="/prices" id="estEdit" style="font-weight:600;font-size:14px;color:var(--accent-text)">Edit</a></div>
+        <div class="est"><span><small>FROM THE PRICE BUILDER</small><strong id="formSummary"></strong></span><a href="/prices" id="estEdit" class="est-edit">Edit</a></div>
         <div class="f2">
           <div class="field"><label for="rq-name">Your name or handle</label><input id="rq-name" name="name" type="text" placeholder="e.g. Mika" required></div>
           <div class="field"><label for="rq-contact">Email or Discord</label><input id="rq-contact" name="contact" type="text" placeholder="Where should we reply?" required></div>

@@ -29,10 +29,11 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 3,
+  contentVersion: 4,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
-    3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"]                         // slots: artists 2, rigger 3
+    3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
+    4: ["queue?#0142"]                                                                          // drop the sample orders, keep a real queue
   },
   prices: {
     currency: "$",
@@ -129,11 +130,11 @@ window.ENIGMA_DEFAULT = {
     ]
   },
   queue: [
-    { name: "WAITING", items: [{ no: "#0142", what: "Full body", artist: "b" }, { no: "#0143", what: "Standard package", artist: "a" }] },
-    { name: "SKETCH", items: [{ no: "#0139", what: "Half body", artist: "a" }, { no: "#0140", what: "Deluxe model art", artist: "b" }] },
-    { name: "RENDERING", items: [{ no: "#0136", what: "Bust-up ×2", artist: "a" }] },
-    { name: "RIGGING", items: [{ no: "#0131", what: "Standard rig", artist: "x" }, { no: "#0133", what: "Deluxe package", artist: "b" }] },
-    { name: "DELIVERED", items: [{ no: "#0128", what: "Half body", artist: "b" }, { no: "#0129", what: "Standard rig", artist: "x" }] }
+    { name: "WAITING", items: [] },
+    { name: "SKETCH", items: [] },
+    { name: "RENDERING", items: [] },
+    { name: "RIGGING", items: [] },
+    { name: "DELIVERED", items: [] }
   ],
   toggles: {
     intro: "Toggles are extra looks you switch on stream with a hotkey. Pick from our suggestions, or describe your own. Half body and chibi rigs include 3 basic expressions or toggles, full body rigs include 5.",

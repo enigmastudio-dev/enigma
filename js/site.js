@@ -80,7 +80,7 @@
         if (hit) found = col.name;
         var who = it.artist === "x" ? nameOf("x") : nameOf(it.artist);
         return '<div class="card-q' + (hit ? " hit" : "") + '"><span class="no">' + esc(it.no) + '</span><b>' + esc(it.what) + '</b><span><i class="dot" style="background:' + (COLOR[it.artist] || "var(--nav)") + '"></i>' + esc(who) + '</span></div>';
-      }).join("") + '</div>';
+      }).join("") + (items.length ? "" : '<p class="q-empty">No orders here</p>') + '</div>';
     }).join("");
     $("findMsg").textContent = q ? (found ? "Order #" + q + " is in " + found + "." : "No order #" + q + " found. Check the number or message us.") : "";
     var t = safeUrl(C.links.trelloUrl);
@@ -327,7 +327,6 @@
     addEventListener("pagehide", saveTime);
     setInterval(saveTime, 1000);
     showState();
-    if (pref() === "on") { bgm.preload = "auto"; start(); }   // allowed only if the browser permits autoplay
   }
 
   /* ---------- mobile menu ---------- */

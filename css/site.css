@@ -312,3 +312,8 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
   .footer .wrap > span{flex-direction:column;gap:6px!important}
   .footer nav{justify-content:center}
 }
+
+/* Edit / Build one link next to the estimate: 44px tap target */
+.est-edit{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:0 -6px;font-weight:600;font-size:14px;color:var(--accent-text);border-radius:999px}
+.est-edit:hover{text-decoration:underline}
+.col .q-empty{color:var(--muted);font-size:13px;padding:10px 2px}
