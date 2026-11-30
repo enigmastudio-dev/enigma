@@ -207,7 +207,8 @@
     var html = '<div class="line"><span>' + esc(tier.name) + (sep ? " (booked separately " + money(sep) + ")" : "") + '</span><span class="mono">' + money(sep || base) + '</span></div>';
     if (sep) html += '<div class="line gold"><span>Bundle saving</span><span class="mono">−' + money(sep - base) + '</span></div>';
     lines.forEach(function (l) { html += '<div class="line muted"><span>' + esc(l.label) + '</span><span class="mono">' + l.price + '</span></div>'; });
-    html += '<div class="line muted"><span>Character File card</span><span class="mono gold">Free</span></div>';
+    var card = st.svc !== "ill";   // free Character File card comes with VTuber / Live2D services only
+    if (card) html += '<div class="line muted"><span>Character File card</span><span class="mono gold">Free</span></div>';
     $("sumLines").innerHTML = html;
     $("sumTotal").textContent = money(total);
     $("sumDays").textContent = tier.days || "";
@@ -217,7 +218,7 @@
     if ($("sumFiles")) $("sumFiles").textContent = { ill: "Full-res PNG", model: "Separated PSD + PNG", rig: ".moc3, textures, VTS files", pkg: "PSD, PNG, .moc3, VTS files" }[st.svc];
     var who = isRig ? title(nameOf("x")) : title(nameOf(key)) + (st.svc === "pkg" ? " + " + title(nameOf("x")) : "");
     var summary = tier.name + " · " + who + " · est. " + money(total);
-    writeEst({ summary: summary, estimate: svcName + " | " + summary + (lines.length ? " | add-ons: " + lines.map(function (l) { return l.label; }).join(", ") : "") });
+    writeEst({ summary: summary, estimate: svcName + " | " + summary + (lines.length ? " | add-ons: " + lines.map(function (l) { return l.label; }).join(", ") : "") + (card ? " | free: Character File card" : "") });
   }
 
   // Contact page: show the estimate built on the price page, if any.
