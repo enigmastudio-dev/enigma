@@ -54,7 +54,7 @@
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
         '<p class="member-bio">' + esc(m.bio) + '</p>' +
         '<div class="tags">' + tags(m.tags).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
-        '<a class="btn btn-solid" style="border-radius:12px" href="/prices#artist-' + k + '">' + (k === "x" ? "Price a rig with " : "Price with ") + esc(title(n)) + '</a></div></article>';
+        '<a class="btn btn-solid" style="border-radius:12px" href="/prices#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></article>';
     }).join("");
   }
 
