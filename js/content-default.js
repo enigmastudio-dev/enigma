@@ -119,8 +119,8 @@ window.ENIGMA_DEFAULT = {
     v: [],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
-      { title: "Action scene · Two characters", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
-      { title: "Full body · Top-down pose", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" }
+      { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
+      { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" }
     ]
   },
   queue: [
