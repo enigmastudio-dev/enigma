@@ -116,23 +116,11 @@ window.ENIGMA_DEFAULT = {
     { title: "GOOD TO KNOW", body: "Character design from scratch (no existing reference) is quoted before booking. Rigging needs a properly separated PSD; PSD repairs can be quoted after review. Streaming and monetised content use is included for VTuber models." }
   ],
   gallery: {
-    v: [
-      { title: "Vtuber model", artist: "a", rig: true, img: "" },
-      { title: "Vtuber model", artist: "b", rig: true, img: "" },
-      { title: "Rig only", artist: "x", rig: false, img: "" },
-      { title: "Toggle set", artist: "a", rig: true, img: "" },
-      { title: "Vtuber model", artist: "b", rig: true, img: "" },
-      { title: "Rig only", artist: "x", rig: false, img: "" }
-    ],
+    v: [],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
       { title: "Action scene · Two characters", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
-      { title: "Full body · Top-down pose", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
-      { title: "Half body · Original character", artist: "a", rig: false, img: "" },
-      { title: "Full body · Reference sheet", artist: "b", rig: false, img: "" },
-      { title: "Bust-up · Stream avatar", artist: "a", rig: false, img: "" },
-      { title: "Key visual · Dark fantasy", artist: "b", rig: false, img: "" },
-      { title: "Couple piece · Two OCs", artist: "a", rig: false, img: "" }
+      { title: "Full body · Top-down pose", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" }
     ]
   },
   queue: [

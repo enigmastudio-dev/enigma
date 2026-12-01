@@ -67,13 +67,25 @@
     }).join("");
   }
 
+  // only pieces with an image are shown; a tab without any points to the other tab
+  function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
   function renderGallery() {
+    // while the VTuber tab is empty, links to the gallery open the illustrations tab
+    if (!galItems("v").length && galItems("i").length) {
+      document.querySelectorAll('a[href="/gallery"]').forEach(function (a) { if (!a.closest(".tabs")) a.setAttribute("href", "/gallery-illustrations"); });
+    }
     if (!$("galGrid")) return;
-    $("galGrid").innerHTML = (C.gallery[st.gal] || []).map(function (g, i) {
+    var items = galItems(st.gal), other = st.gal === "v" ? "i" : "v";
+    if (!items.length) {
+      $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : "Illustrations coming soon.") + '</p>' +
+        (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+      return;
+    }
+    $("galGrid").innerHTML = items.map(function (g) {
       var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
       var img = safeImg(g.img);
       return '<figure><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' +
-        (img ? '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">' : "ARTWORK " + String(i + 1).padStart(2, "0")) +
+        '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">' +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     }).join("");
   }
