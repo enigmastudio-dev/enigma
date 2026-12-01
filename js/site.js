@@ -44,8 +44,9 @@
     $("statusPill").classList.toggle("closed", !s.open);
   }
 
-  // first gallery piece by this member with an image becomes the team card sample
+  // team card image: the member's chosen sample, else their first gallery piece with an image
   function sampleOf(k) {
+    if (C.team[k] && safeImg(C.team[k].sample)) return safeImg(C.team[k].sample);
     var all = [].concat((C.gallery && C.gallery.i) || [], (C.gallery && C.gallery.v) || []);
     for (var i = 0; i < all.length; i++) if (all[i].artist === k && safeImg(all[i].img)) return safeImg(all[i].img);
     return "";
