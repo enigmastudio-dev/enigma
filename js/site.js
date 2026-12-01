@@ -54,12 +54,11 @@
 
   function renderTeam() {
     if (!$("teamGrid")) return;
-    var files = { a: "◇ FILE A", b: "◇ FILE B", c: "◇ FILE C", x: "◇ FILE D" };
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
       return '<article class="member"><div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
         (sampleOf(k) ? '<img class="member-img" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">' : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
-        '<span class="file">' + files[k] + '</span><span class="slots">' + esc(m.slots) + '</span></div>' +
+        '<span class="slots">' + esc(m.slots) + '</span></div>' +
         '<div class="member-body"><div style="display:grid;gap:4px"><span class="member-name"><span style="color:' + COLOR[k] + '">' + esc(n.charAt(0)) + '</span>' + esc(n.slice(1)) + '</span>' +
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
         '<p class="member-bio">' + esc(m.bio) + '</p>' +
