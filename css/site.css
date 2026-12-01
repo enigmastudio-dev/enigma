@@ -341,3 +341,7 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 .gal-grid figure.wide:only-child .gal-box{aspect-ratio:var(--ar)!important;height:auto!important}
 .gal-grid figure.wide:only-child .gal-box img{object-fit:cover}
 .gal-grid figure.wide:only-child{grid-column:1/-1;width:100%;max-width:880px}
+/* image boxes: picture fills the whole box, no border or white edge */
+.gal-box:has(img){border:0}
+.gal-grid figure.wide .gal-box img{object-fit:cover}
+.gal-grid figure.wide .gal-box{background:transparent!important}
