@@ -113,7 +113,12 @@
     var T = C.toggles;
     if (!$("togGrid")) return;
     $("togIntro").textContent = T.intro;
-    $("togPrices").innerHTML = (T.pricing || []).map(function (p) { return "<div><span>" + esc(p.label) + "</span><strong>" + esc(p.price) + "</strong></div>"; }).join("");
+    $("togPrices").innerHTML = (T.pricing || []).map(function (p) {
+      // "Extra toggle (accessory, pose, item)" -> name + note; "$25 each" -> amount + unit
+      var l = String(p.label || "").match(/^(.*?)\s*\((.*)\)\s*$/), pr = String(p.price || "").match(/^(\S+)\s+(.+)$/);
+      return '<div class="pb-row"><span class="pb-name">' + esc(l ? l[1] : p.label) + (l ? '<small>' + esc(l[2]) + '</small>' : "") + '</span>' +
+        '<span class="pb-price"><strong>' + esc(pr ? pr[1] : p.price) + '</strong>' + (pr ? '<small>' + esc(pr[2]) + '</small>' : "") + '</span></div>';
+    }).join("");
     $("togGrid").innerHTML = (T.items || []).map(function (t, i) {
       var code = (t.kind === "EXPR" ? "EX-" : t.kind === "PROP" ? "PR-" : "TG-") + String(i + 1).padStart(2, "0");
       return '<div class="tog-card"><div class="th">' + code + '</div><div><b>' + esc(t.name) + '</b><small>' + esc(t.kind) + '</small></div></div>';
