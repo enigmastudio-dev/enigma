@@ -326,4 +326,5 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 }
 .member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .member-art.has-img .slots{background:rgba(12,14,20,.8);color:#7ef0a8;backdrop-filter:blur(4px)}
-.member-img{object-position:center 35%}
+.member-img{object-position:center 15%}
+.gal-box:has(img){border-style:solid}

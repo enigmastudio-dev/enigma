@@ -126,6 +126,8 @@ window.ENIGMA_DEFAULT = {
     ],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
+      { title: "Action scene · Two characters", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
+      { title: "Full body · Top-down pose", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
       { title: "Half body · Original character", artist: "a", rig: false, img: "" },
       { title: "Full body · Reference sheet", artist: "b", rig: false, img: "" },
       { title: "Bust-up · Stream avatar", artist: "a", rig: false, img: "" },
