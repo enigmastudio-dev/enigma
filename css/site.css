@@ -345,3 +345,7 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 .gal-box:has(img){border:0}
 .gal-grid figure.wide .gal-box img{object-fit:cover}
 .gal-grid figure.wide .gal-box{background:transparent!important}
+/* VTuber tab: model sheets keep their 16:9 shape, one per row, never cropped */
+body[data-gal="v"] .gal-grid figure.wide{grid-column:1/-1;width:100%;max-width:880px}
+body[data-gal="v"] .gal-grid figure.wide .gal-box{aspect-ratio:16/9!important;height:auto!important}
+body[data-gal="v"] .gal-grid figure.wide .gal-box img{object-fit:cover}
