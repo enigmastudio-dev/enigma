@@ -330,3 +330,10 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 .gal-box:has(img){border-style:solid}
 .gal-empty{grid-column:1/-1;display:grid;justify-items:center;gap:16px;padding:64px 16px;border:1px dashed var(--dash);border-radius:0 0 40px 0;text-align:center;color:var(--muted)}
 .gal-empty p{margin:0}
+/* wide pieces are shown whole: letterboxed on white at desktop, natural height on phones */
+.gal-grid figure.wide .gal-box{background:#fff!important}
+.gal-grid figure.wide .gal-box img{object-fit:contain}
+@media (max-width:599px){
+  .gal-grid figure.wide .gal-box{aspect-ratio:auto}
+  .gal-grid figure.wide .gal-box img{height:auto}
+}
