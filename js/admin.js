@@ -126,7 +126,7 @@
     },
     faq: function () { return '<h2>FAQ</h2>' + list("faq", function (p) { return inp("Pertanyaan", p + ".q") + area("Jawaban", p + ".a", 3); }, "faq", "Tambah pertanyaan"); },
     galeri: function () {
-      var row = function (p) { return '<div class="grid2">' + inp("Judul", p + ".title") + sel("Artist", p + ".artist", artists(true)) + inp("Link gambar (opsional)", p + ".img", { type: "url", ph: "https://..." }) + '</div>' + chk("Di-rig oleh " + esc(tName("x")), p + ".rig"); };
+      var row = function (p) { return '<div class="grid2">' + inp("Judul", p + ".title") + sel("Artist", p + ".artist", artists(true)) + inp("Link gambar (opsional)", p + ".img", { ph: "https://... atau /assets/gallery/..." }) + '</div>' + chk("Di-rig oleh " + esc(tName("x")), p + ".rig"); };
       return '<h2>Galeri</h2><p class="hint">Link gambar bisa dari layanan hosting gambar mana pun (misalnya Imgur atau Supabase Storage). Kosongkan untuk kotak placeholder.</p>' +
         '<div class="box"><h3>Tab Vtuber</h3>' + list("gallery.v", row, "gal", "Tambah karya") + '</div><div class="box"><h3>Tab Illustrations</h3>' + list("gallery.i", row, "gal", "Tambah karya") + '</div>';
     },

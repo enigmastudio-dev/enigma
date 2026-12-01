@@ -317,3 +317,13 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 .est-edit{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:0 -6px;font-weight:600;font-size:14px;color:var(--accent-text);border-radius:999px}
 .est-edit:hover{text-decoration:underline}
 .col .q-empty{color:var(--muted);font-size:13px;padding:10px 2px}
+
+/* gallery: landscape pieces span two columns so nothing is cropped away */
+.gal-grid figure.wide .gal-box{aspect-ratio:3/2;border-style:solid}
+@media (min-width:600px){
+  .gal-grid figure.wide{grid-column:span 2;container-type:inline-size}
+  .gal-grid figure.wide .gal-box{aspect-ratio:auto;height:calc((100cqw - 18px) * 2 / 3)}
+}
+.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.member-art.has-img .slots{background:rgba(12,14,20,.8);color:#7ef0a8;backdrop-filter:blur(4px)}
+.member-img{object-position:center 35%}

@@ -8,6 +8,8 @@
   var writeEst = function (v) { try { sessionStorage.setItem(EST_KEY, JSON.stringify(v)); } catch (e) {} };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var safeUrl = function (u) { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
+  // images may also be files on this site ("/assets/..."), never protocol-relative "//"
+  var safeImg = function (u) { u = String(u || "").trim(); return /^\/(?!\/)/.test(u) ? u : safeUrl(u); };
   var COLOR = { a: "var(--c-a)", b: "var(--c-b)", c: "var(--c-c)", x: "var(--c-x)" };
   var title = function (s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase(); };
   var money = function (n) { return (C.prices.currency || "$") + Number(n || 0).toLocaleString("en-US"); };
@@ -42,13 +44,20 @@
     $("statusPill").classList.toggle("closed", !s.open);
   }
 
+  // first gallery piece by this member with an image becomes the team card sample
+  function sampleOf(k) {
+    var all = [].concat((C.gallery && C.gallery.i) || [], (C.gallery && C.gallery.v) || []);
+    for (var i = 0; i < all.length; i++) if (all[i].artist === k && safeImg(all[i].img)) return safeImg(all[i].img);
+    return "";
+  }
+
   function renderTeam() {
     if (!$("teamGrid")) return;
     var files = { a: "◇ FILE A", b: "◇ FILE B", c: "◇ FILE C", x: "◇ FILE D" };
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
-      return '<article class="member"><div class="member-art" style="background:var(--tint-' + k + ')">' +
-        '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>' +
+      return '<article class="member"><div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
+        (sampleOf(k) ? '<img class="member-img" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">' : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
         '<span class="file">' + files[k] + '</span><span class="slots">' + esc(m.slots) + '</span></div>' +
         '<div class="member-body"><div style="display:grid;gap:4px"><span class="member-name"><span style="color:' + COLOR[k] + '">' + esc(n.charAt(0)) + '</span>' + esc(n.slice(1)) + '</span>' +
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
@@ -62,9 +71,9 @@
     if (!$("galGrid")) return;
     $("galGrid").innerHTML = (C.gallery[st.gal] || []).map(function (g, i) {
       var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
-      var img = safeUrl(g.img);
+      var img = safeImg(g.img);
       return '<figure><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' +
-        (img ? '<img src="' + esc(img) + '" alt="' + esc(g.title) + '" loading="lazy">' : "ARTWORK " + String(i + 1).padStart(2, "0")) +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">' : "ARTWORK " + String(i + 1).padStart(2, "0")) +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     }).join("");
   }
