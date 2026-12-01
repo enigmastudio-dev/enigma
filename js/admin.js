@@ -46,7 +46,7 @@
     stage: { name: "TAHAP BARU", items: [] },
     qitem: { no: "#", what: "", artist: "a" },
     price: { label: "", price: "" },
-    tog: { name: "", kind: "EXPR" },
+    tog: { name: "", kind: "EXPR", img: "" },
     tos: { title: "", body: "" },
     faq: { q: "", a: "" },
     gal: { title: "", artist: "a", rig: false, img: "" }
@@ -118,7 +118,7 @@
     toggles: function () {
       return '<h2>Toggles</h2><div class="box">' + area("Paragraf pengantar", "toggles.intro", 3) + '</div>' +
         '<div class="box"><h3>Daftar harga</h3>' + list("toggles.pricing", function (p) { return '<div class="grid2">' + inp("Nama", p + ".label") + inp("Harga (teks)", p + ".price", { ph: "$15 each" }) + '</div>'; }, "price", "Tambah baris harga") + '</div>' +
-        '<div class="box"><h3>Saran toggle & ekspresi</h3>' + list("toggles.items", function (p) { return '<div class="grid2">' + inp("Nama", p + ".name") + sel("Jenis", p + ".kind", [["EXPR", "Ekspresi"], ["TOGGLE", "Toggle"], ["PROP", "Prop"]]) + '</div>'; }, "tog", "Tambah item") + '</div>';
+        '<div class="box"><h3>Saran toggle & ekspresi</h3>' + list("toggles.items", function (p) { return '<div class="grid2">' + inp("Nama", p + ".name") + sel("Jenis", p + ".kind", [["EXPR", "Ekspresi"], ["TOGGLE", "Toggle"], ["PROP", "Prop"]]) + inp("Gambar (wajib, tanpa gambar tidak tampil)", p + ".img", { ph: "https://... atau /assets/toggles/..." }) + '</div>'; }, "tog", "Tambah item") + '</div>';
     },
     tos: function () {
       return '<h2>Terms of Service</h2><p class="hint">Isi kartu ToS di halaman. Tekan Enter di kolom isi untuk membuat baris baru.</p>' +

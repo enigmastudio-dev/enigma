@@ -119,9 +119,9 @@
       return '<div class="pb-row"><span class="pb-name">' + esc(l ? l[1] : p.label) + (l ? '<small>' + esc(l[2]) + '</small>' : "") + '</span>' +
         '<span class="pb-price"><strong>' + esc(pr ? pr[1] : p.price) + '</strong>' + (pr ? '<small>' + esc(pr[2]) + '</small>' : "") + '</span></div>';
     }).join("");
-    $("togGrid").innerHTML = (T.items || []).map(function (t, i) {
-      var code = (t.kind === "EXPR" ? "EX-" : t.kind === "PROP" ? "PR-" : "TG-") + String(i + 1).padStart(2, "0");
-      return '<div class="tog-card"><div class="th">' + code + '</div><div><b>' + esc(t.name) + '</b><small>' + esc(t.kind) + '</small></div></div>';
+    // only examples with a picture are shown
+    $("togGrid").innerHTML = (T.items || []).filter(function (t) { return safeImg(t.img); }).map(function (t) {
+      return '<div class="tog-card"><div class="th"><img src="' + esc(safeImg(t.img)) + '" alt="' + esc(t.name) + ' ' + (t.kind === "EXPR" ? "expression" : "toggle") + ' example" loading="lazy"></div><div><b>' + esc(t.name) + '</b><small>' + esc(t.kind) + '</small></div></div>';
     }).join("");
   }
 
