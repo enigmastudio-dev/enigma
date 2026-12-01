@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 8,
+  contentVersion: 9,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -37,7 +37,8 @@ window.ENIGMA_DEFAULT = {
     5: ["team.x.name?XYN"],                                                                     // old rigger name
     6: ["team.a.name?DYRAVE", "team.x.name?COMGI"],                                             // illustrators Comgi, Axnons, Mandalu; rigger Dyrave
     7: ["team.a.name?XYN"],                                                                     // saved data had illustrator Xyn, now Comgi
-    8: ["gallery.i?Character File card"]                                                        // first real piece (Axnons); replaces the untouched sample list
+    8: ["gallery.i?Character File card"],                                                       // first real piece (Axnons); replaces the untouched sample list
+    9: ["gallery.v?Rig only"]                                                                   // first VTuber piece (Comgi); replaces the untouched sample list
   },
   prices: {
     currency: "$",
@@ -116,7 +117,9 @@ window.ENIGMA_DEFAULT = {
     { title: "GOOD TO KNOW", body: "Character design from scratch (no existing reference) is quoted before booking. Rigging needs a properly separated PSD; PSD repairs can be quoted after review. Streaming and monetised content use is included for VTuber models." }
   ],
   gallery: {
-    v: [],
+    v: [
+      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-live2d-model-art.webp" }
+    ],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
       { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
