@@ -120,7 +120,8 @@ window.ENIGMA_DEFAULT = {
     i: [
       { title: "Enigma Artist", artist: "b", rig: false, img: "/assets/gallery/axnons-enigma-artist.webp" },
       { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
-      { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" }
+      { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
+      { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" }
     ]
   },
   queue: [
