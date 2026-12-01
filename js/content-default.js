@@ -119,8 +119,8 @@ window.ENIGMA_DEFAULT = {
   ],
   gallery: {
     v: [
-      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" },
-      { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" }
+      { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" },
+      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" }
     ],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
