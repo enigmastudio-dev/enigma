@@ -91,11 +91,11 @@
     if (st.gal !== "v") { $("galGrid").innerHTML = figs.join(""); return; }
     // VTuber tab: big sheets on the left, a small list of every model on the right
     $("galGrid").innerHTML = '<div class="v-main">' + figs.join("") + '</div>' +
-      '<aside class="v-rail" aria-label="All VTuber models"><p class="v-rail-h">All models <span>' + items.length + '</span></p>' +
+      '<aside class="v-side" aria-label="All VTuber models"><h2 class="v-side-title">VTuber Model</h2><div class="v-rail"><p class="v-rail-h">All models <span>' + items.length + '</span></p>' +
       items.map(function (g, i) {
         return '<a class="v-thumb" href="#art-v-' + i + '" data-go="art-v-' + i + '"><img src="' + esc(safeImg(g.img)) + '" alt="" loading="lazy">' +
           '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist)) + '</small></span></a>';
-      }).join("") + '</aside>';
+      }).join("") + '</div></aside>';
     $("galGrid").querySelectorAll(".v-thumb").forEach(function (a) {
       a.addEventListener("click", function (e) {
         var t = document.getElementById(a.dataset.go); if (!t) return;
