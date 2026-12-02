@@ -418,3 +418,16 @@ button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
 .est-panel select{width:100%}
 .est-panel-l{font-size:14px;font-weight:600;color:var(--soft)}
 .est-adds{display:flex;flex-wrap:wrap;gap:8px}
+/* estimate recap after the request is sent */
+.recap{width:100%;display:grid;gap:2px;padding:16px 18px;border-radius:0 0 24px 0;border:1px solid var(--border);background:var(--inner)}
+.recap[hidden]{display:none}
+.recap-h{margin:0 0 6px;font-family:var(--f-hud);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2)}
+.recap-row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--border);font-size:14.5px}
+.recap-row:first-of-type{border-top:0}
+.recap-row span{color:var(--muted)}
+.recap-row b{color:var(--hi);text-align:right}
+.recap-row .gold{color:var(--gold, #E8B54A)}
+.recap-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line3)}
+.recap-total span{font-weight:600;color:var(--soft)}
+.recap-total strong{font-size:28px;font-weight:800;color:var(--hi)}
+.recap-note{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted2)}

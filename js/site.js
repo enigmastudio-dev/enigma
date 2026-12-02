@@ -278,7 +278,7 @@
     });
     var who = s.svc === "rig" ? title(nameOf("x")) : (/^[abc]$/.test(s.art) ? title(nameOf(s.art)) : "Match me") + (s.svc === "pkg" ? " + " + title(nameOf("x")) : "");
     var summary = tier.name + " · " + who + " · est. " + money(total), card = s.svc !== "ill";
-    return { ti: ti, total: total, summary: summary,
+    return { ti: ti, total: total, summary: summary, svcName: SVC_NAMES[s.svc], tierName: tier.name, days: tier.days, who: who, labels: labels, card: card,
       estimate: SVC_NAMES[s.svc] + " | " + summary + (labels.length ? " | add-ons: " + labels.join(", ") : "") + (card ? " | free: Character File card" : "") };
   }
   function saveEs() {
@@ -361,6 +361,21 @@
   });
   document.addEventListener("input", function (e) { if (e.target.id === "findNo" && C) renderQueue(); });
 
+  // after sending: show the estimated price for what was requested
+  function renderRecap(r) {
+    var box = $("formRecap"); if (!box) return;
+    if (!r) { box.hidden = true; return; }
+    var rows = [["Service", r.svcName], ["Package", r.tierName], [r.svcName === SVC_NAMES.rig ? "Rigger" : "Artist", r.who]];
+    if (r.labels.length) rows.push(["Add-ons", r.labels.join(", ")]);
+    if (r.days) rows.push(["Turnaround", r.days]);
+    box.innerHTML = '<p class="recap-h">Your estimate</p>' +
+      rows.map(function (x) { return '<div class="recap-row"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join("") +
+      (r.card ? '<div class="recap-row"><span>Character File card</span><b class="gold">Free</b></div>' : "") +
+      '<div class="recap-total"><span>Estimated total</span><strong>' + money(r.total) + '</strong></div>' +
+      '<p class="recap-note">50% (' + money(Math.ceil(r.total / 2)) + ') to start, the rest before files are delivered. This is an estimate: the final price comes with our quote.</p>';
+    box.hidden = false;
+  }
+
   /* ---------- request form → Supabase table "requests" ---------- */
   document.addEventListener("submit", async function (e) {
     if (e.target.id !== "requestForm") return;
@@ -374,6 +389,9 @@
     if (!form.querySelector('[name="agree_tos"]').checked) { err.textContent = "Please confirm you have read the Terms of Service."; return; }
     var refs = String(fd.get("references") || "").trim();
     if (refs && !/^https?:\/\//i.test(refs)) { err.textContent = "The reference link should start with https://"; return; }
+    // no estimate built yet: work one out from the form's artist and the default package
+    if (!readEst() && es) { es.art = String(fd.get("artist") || es.art); if (es.art === "x") { es.svc = "rig"; es.tier = 0; } saveEs(); fd = new FormData(form); }
+    var recap = es ? computeEst(es) : null;
     var btn = $("formSubmit"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       await window.EnigmaStore.submitRequest({
@@ -382,6 +400,7 @@
         notes: String(fd.get("notes") || "").slice(0, 4000), estimate: String(fd.get("estimate") || "").slice(0, 500)
       });
       form.reset(); form.classList.add("hidden"); $("formDone").classList.remove("hidden");
+      renderRecap(recap);
       renderEstimate();
     } catch (ex) {
       console.warn(ex);
