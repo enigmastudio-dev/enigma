@@ -391,3 +391,6 @@ body[data-gal="v"] .gal-grid:has(.v-main){display:grid;grid-template-columns:min
 .v-side .v-rail{position:static;grid-area:auto}
 .v-side-title{margin:0;font-family:var(--f-body);font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:var(--hi)}
 @media (max-width:1100px){.v-side{position:static;gap:0}.v-side-title{display:none}}
+/* sticky column hugs the top of the screen while scrolling (the header scrolls away) */
+.v-side{top:20px}
+.v-main figure{scroll-margin-top:24px}
