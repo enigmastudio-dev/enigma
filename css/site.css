@@ -222,7 +222,7 @@ button,input,select,textarea{font:inherit}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .field{display:grid;gap:6px}
 .field label,.form legend{font-size:14px;font-weight:600}
-.field input,.field textarea{min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line3);background:var(--bg);color:var(--hi);font-size:15px}
+.field input,.field textarea,.field select{min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line3);background:var(--bg);color:var(--hi);font-size:15px}
 .field textarea{padding:12px 14px;line-height:1.5;resize:vertical}
 .form fieldset{margin:0;padding:0;border:0;display:grid;gap:8px}
 .radios{display:flex;flex-wrap:wrap;gap:8px}
@@ -411,3 +411,10 @@ body[data-gal="v"] .gal-grid:has(.v-main){display:grid;grid-template-columns:min
 .contact-pop a[hidden]{display:none}
 button.float-contact{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
 button.float-contact:focus-visible i{outline:2px solid var(--accent-text);outline-offset:3px}
+/* request form: edit the estimate in place */
+button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
+.est-panel{display:grid;gap:14px;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--inner)}
+.est-panel[hidden]{display:none}
+.est-panel select{width:100%}
+.est-panel-l{font-size:14px;font-weight:600;color:var(--soft)}
+.est-adds{display:flex;flex-wrap:wrap;gap:8px}

@@ -261,17 +261,81 @@
     if ($("sumFiles")) $("sumFiles").textContent = { ill: "Full-res PNG", model: "Separated PSD + PNG", rig: ".moc3, textures, VTS files", pkg: "PSD, PNG, .moc3, VTS files" }[st.svc];
     var who = isRig ? title(nameOf("x")) : title(nameOf(key)) + (st.svc === "pkg" ? " + " + title(nameOf("x")) : "");
     var summary = tier.name + " · " + who + " · est. " + money(total);
-    writeEst({ summary: summary, estimate: svcName + " | " + summary + (lines.length ? " | add-ons: " + lines.map(function (l) { return l.label; }).join(", ") : "") + (card ? " | free: Character File card" : "") });
+    writeEst({ summary: summary, estimate: svcName + " | " + summary + (lines.length ? " | add-ons: " + lines.map(function (l) { return l.label; }).join(", ") : "") + (card ? " | free: Character File card" : ""),
+      state: { svc: st.svc, art: st.art, tier: ti, add: st.add } });
   }
 
-  // Contact page: show the estimate built on the price page, if any.
+  // Contact page: show the estimate from the price page and let it be edited right here.
+  var SVC_NAMES = { ill: "Anime illustration", pkg: "Art + rig bundle", model: "VTuber model art", rig: "Live2D rigging" };
+  var es = null;   // estimate choices on the request form: { svc, tier, add, art }
+  function formArtist() { var r = document.querySelector('#requestForm input[name="artist"]:checked'); return r ? r.value : "a"; }
+  function computeEst(s) {
+    var tiers = tiersFor(s.svc); if (!tiers.length) return null;
+    var ti = Math.min(s.tier, tiers.length - 1), tier = tiers[ti], base = tier.price, total = base, labels = [];
+    (C.addons[s.svc] || []).forEach(function (a, i) {
+      if (!s.add[i]) return;
+      total += a.type === "pct" ? Math.round(base * (+a.value) / 100) : +a.value; labels.push(a.label);
+    });
+    var who = s.svc === "rig" ? title(nameOf("x")) : (/^[abc]$/.test(s.art) ? title(nameOf(s.art)) : "Match me") + (s.svc === "pkg" ? " + " + title(nameOf("x")) : "");
+    var summary = tier.name + " · " + who + " · est. " + money(total), card = s.svc !== "ill";
+    return { ti: ti, total: total, summary: summary,
+      estimate: SVC_NAMES[s.svc] + " | " + summary + (labels.length ? " | add-ons: " + labels.join(", ") : "") + (card ? " | free: Character File card" : "") };
+  }
+  function saveEs() {
+    var r = computeEst(es); if (!r) return;
+    es.tier = r.ti;
+    writeEst({ summary: r.summary, estimate: r.estimate, state: { svc: es.svc, art: es.art, tier: es.tier, add: es.add } });
+    renderEstimate();
+  }
+  function renderEstPanel() {
+    if (!$("estPanel") || !es) return;
+    $("estSvc").innerHTML = Object.keys(SVC_NAMES).map(function (k) { return '<option value="' + k + '"' + (k === es.svc ? " selected" : "") + '>' + SVC_NAMES[k] + '</option>'; }).join("");
+    $("estTier").innerHTML = tiersFor(es.svc).map(function (t, i) { return '<option value="' + i + '"' + (i === es.tier ? " selected" : "") + '>' + esc(t.name) + ' · ' + money(t.price) + (t.days ? ' · ' + esc(t.days) : "") + '</option>'; }).join("");
+    var adds = C.addons[es.svc] || [];
+    $("estAdds").innerHTML = adds.length ? adds.map(function (a, i) {
+      var on = !!es.add[i];
+      return '<button type="button" class="chip" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span>' + esc(a.label) + '</span><span class="p">' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</span></button>';
+    }).join("") : '<span class="note">No add-ons for this service.</span>';
+  }
   function renderEstimate() {
     if (!$("formSummary")) return;
     var e = readEst();
+    if (!es) {   // first render on this page: take the price builder's choices, keep the form's artist in step
+      var s0 = e && e.state;
+      es = s0 ? { svc: s0.svc, tier: +s0.tier || 0, add: s0.add || {}, art: s0.svc === "rig" ? "x" : s0.art } : { svc: "ill", tier: 1, add: {}, art: formArtist() };
+      var r = document.querySelector('#requestForm input[name="artist"][value="' + es.art + '"]'); if (r && s0) r.checked = true;
+    }
     $("formSummary").textContent = e ? e.summary : "No estimate yet";
     $("estimateField").value = e ? e.estimate : "";
-    $("estEdit").textContent = e ? "Edit" : "Build one";
+    $("estEdit").textContent = $("estPanel") && !$("estPanel").hidden ? "Done" : (e ? "Edit" : "Build one");
   }
+  document.addEventListener("click", function (ev) {
+    if (!C || !$("estPanel")) return;
+    if (ev.target.closest("#estEdit")) {
+      ev.preventDefault();
+      var open = $("estPanel").hidden;
+      $("estPanel").hidden = !open; $("estEdit").setAttribute("aria-expanded", String(open));
+      if (open) { if (!readEst()) saveEs(); renderEstPanel(); }
+      renderEstimate(); return;
+    }
+    var c = ev.target.closest("[data-eadd]");
+    if (c) {
+      var ai = +c.dataset.eadd, list = C.addons[es.svc] || [], on = !es.add[ai];
+      if (on && list[ai] && list[ai].group) list.forEach(function (a, i) { if (i !== ai && a.group === list[ai].group) es.add[i] = false; });
+      es.add[ai] = on; saveEs(); renderEstPanel();
+    }
+  });
+  document.addEventListener("change", function (ev) {
+    if (!C || !es) return;
+    if (ev.target.id === "estSvc") { es.svc = ev.target.value; es.tier = es.svc === "ill" ? 1 : 0; es.add = {}; if (es.svc === "rig") { es.art = "x"; var rx = document.querySelector('#requestForm input[name="artist"][value="x"]'); if (rx) rx.checked = true; } saveEs(); renderEstPanel(); }
+    else if (ev.target.id === "estTier") { es.tier = +ev.target.value; saveEs(); }
+    else if (ev.target.name === "artist" && ev.target.closest("#requestForm")) {
+      es.art = ev.target.value;
+      if (es.art === "x" && es.svc !== "rig") { es.svc = "rig"; es.tier = 0; es.add = {}; }
+      else if (es.art !== "x" && es.svc === "rig") { es.svc = "pkg"; es.tier = 0; es.add = {}; }
+      if (readEst()) { saveEs(); renderEstPanel(); }
+    }
+  });
 
   // Price page opened from a team card: /prices#artist-a / -b / -c / -x
   function applyPick() {
@@ -432,7 +496,7 @@
       var nav = document.querySelector(".nav");
       if (nav && nav.classList.contains("open")) { nav.classList.remove("open"); var nb = $("navToggle"); if (nb) { nb.setAttribute("aria-expanded", "false"); nb.textContent = "Menu"; } }
       if (push) { try { history.pushState({ soft: 1 }, "", url.pathname + url.search + url.hash); } catch (e) {} }
-      st = { gal: document.body.dataset.gal || "v", svc: "ill", art: "a", tier: 1, add: {}, faq: 0 };
+      st = { gal: document.body.dataset.gal || "v", svc: "ill", art: "a", tier: 1, add: {}, faq: 0 }; es = null;
       if (C) renderAll();
       var target = url.hash && document.getElementById(url.hash.slice(1));
       if (target && !/^#artist-/.test(url.hash)) target.scrollIntoView(); else window.scrollTo(0, 0);
