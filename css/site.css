@@ -76,7 +76,7 @@ button,input,select,textarea{font:inherit}
 .hero-art::after{content:"";position:absolute;top:0;left:calc(-1 * var(--off));width:calc(100% + var(--off));aspect-ratio:1280/853;background:var(--bg);pointer-events:none;
   -webkit-mask:url(../assets/team-hero.webp) left top/100% 100% no-repeat,linear-gradient(180deg,#000 88%,transparent);-webkit-mask-composite:source-in;mask:url(../assets/team-hero.webp) left top/100% 100% no-repeat,linear-gradient(180deg,#000 88%,transparent);mask-composite:intersect}
 .hero-art .hero-team{z-index:1}
-.hero-art{--off:calc(max(0px,(100vw - 1360px) / 2) + max(16px,min(4vw,40px)))}
+.hero-art{--off:calc(max(0px,(var(--vw100,100vw) - 1360px) / 2) + max(16px,min(4vw,40px)))}
 .hero-art .hero-team{position:relative;display:block;margin-left:calc(-1 * var(--off));width:calc(100% + var(--off));height:auto;max-width:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.45) 85%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.45) 85%,transparent 100%)}
 .hero-copy{position:relative;z-index:2;flex:1 1 400px;min-width:0;display:grid;gap:16px;padding-block:16px 40px}
@@ -303,8 +303,8 @@ body[data-page] #explore{background:linear-gradient(180deg,transparent,color-mix
 /* footer clears the floating buttons (Contact Us on the left, music and theme on the right) */
 @media (min-width:701px){
   .footer .wrap{
-    padding-left:max(max(16px,min(4vw,40px)),calc(132px - max(0px, (100vw - 1360px) / 2)));
-    padding-right:max(max(16px,min(4vw,40px)),calc(96px - max(0px, (100vw - 1360px) / 2)));
+    padding-left:max(max(16px,min(4vw,40px)),calc(132px - max(0px, (var(--vw100,100vw) - 1360px) / 2)));
+    padding-right:max(max(16px,min(4vw,40px)),calc(96px - max(0px, (var(--vw100,100vw) - 1360px) / 2)));
   }
 }
 @media (max-width:700px){
