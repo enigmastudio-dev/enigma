@@ -63,7 +63,8 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
   </div>
 </footer>
 
-<a class="float-contact" href="/contact" aria-label="Contact us" aria-haspopup="menu" aria-expanded="false"><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i><b>CONTACT US</b></a>
+<button type="button" class="float-contact" popovertarget="contactPop" aria-label="Contact us: email or X"><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i><b>CONTACT US</b></button>
+<div id="contactPop" class="contact-pop" popover><p class="contact-pop-h">Contact us</p><a data-c="email" href="mailto:enigmvstudio@gmail.com"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Email</b><small>enigmvstudio@gmail.com</small></span></a><a data-c="x" href="https://x.com/enigmvstudio" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span><b>X</b><small>@enigmvstudio</small></span></a></div>
 <button type="button" class="theme-btn music-btn" id="musicBtn" aria-pressed="false" aria-label="Play background music"></button>
 <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme"></button>
 

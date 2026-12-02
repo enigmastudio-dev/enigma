@@ -180,6 +180,7 @@
     if ($("contactText")) $("contactText").textContent = text;
     $("footLinks").innerHTML = items.filter(function (i) { return i.k !== "email"; }).map(function (i) { return '<a href="' + esc(i.href) + '" target="_blank" rel="noopener">' + i.label + '</a>'; }).join("") + '<a href="/tos">TOS</a><a href="/tos#faq">FAQ</a>';
     document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = nameOf(el.dataset.name); });
+    if (typeof fillContactPop === "function") fillContactPop();
   }
 
   /* ---------- price builder ---------- */
@@ -374,36 +375,23 @@
     if (pref() === "on") { bgm.preload = "auto"; start(); }
   }
 
-  /* ---------- Contact Us button: small menu with email and X ---------- */
-  function contactPop() {
-    var c = C.contact, e = String(c.email || "").trim(), t = safeUrl(c.twitterUrl), out = [];
-    if (e) out.push('<a role="menuitem" href="mailto:' + esc(e) + '">' + ICON.email + '<span><b>Email</b><small>' + esc(e) + '</small></span></a>');
-    if (t) out.push('<a role="menuitem" href="' + esc(t) + '" target="_blank" rel="noopener">' + ICON.twitter + '<span><b>X</b><small>' + esc(c.twitterHandle || t.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "@")) + '</small></span></a>');
-    return out.join("");
-  }
-  function closePop() {
-    var p = $("contactPop"); if (p) p.remove();
-    document.querySelectorAll(".float-contact").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  /* ---------- Contact Us button: native popover with email and X (works even before this script runs) ---------- */
+  function fillContactPop() {
+    var pop = $("contactPop"); if (!pop || !C || !C.contact) return;
+    var c = C.contact, e = String(c.email || "").trim(), t = safeUrl(c.twitterUrl);
+    var em = pop.querySelector('[data-c="email"]'), xx = pop.querySelector('[data-c="x"]');
+    if (em) { em.hidden = !e; if (e) { em.href = "mailto:" + e; em.querySelector("small").textContent = e; } }
+    if (xx) { xx.hidden = !t; if (t) { xx.href = t; xx.querySelector("small").textContent = c.twitterHandle || t.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "@"); } }
   }
   document.addEventListener("click", function (ev) {
-    var btn = ev.target.closest && ev.target.closest(".float-contact");
-    if (btn) {
-      var items = contactPop();
-      if (!items) return;                       // nothing filled in: keep the plain link to the request form
-      ev.preventDefault();
-      if ($("contactPop")) { closePop(); return; }
-      var p = document.createElement("div");
-      p.id = "contactPop"; p.className = "contact-pop"; p.setAttribute("role", "menu"); p.setAttribute("aria-label", "Contact us");
-      p.innerHTML = '<p class="contact-pop-h">Contact us</p>' + items;
-      document.body.appendChild(p);
-      btn.setAttribute("aria-expanded", "true");
-      var first = p.querySelector("a"); if (first) first.focus({ preventScroll: true });
-      return;
+    var pop = $("contactPop"); if (!pop) return;
+    if (ev.target.closest && ev.target.closest("#contactPop a")) { try { pop.hidePopover(); } catch (e) { pop.classList.remove("open"); } return; }
+    // browsers without the popover attribute: toggle it by hand
+    if (!("popover" in HTMLElement.prototype)) {
+      if (ev.target.closest && ev.target.closest(".float-contact")) { pop.classList.toggle("open"); }
+      else if (!ev.target.closest("#contactPop")) pop.classList.remove("open");
     }
-    if ($("contactPop") && !ev.target.closest("#contactPop")) closePop();
-    else if (ev.target.closest && ev.target.closest("#contactPop a")) setTimeout(closePop, 0);
   });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && $("contactPop")) { closePop(); var b = document.querySelector(".float-contact"); if (b) b.focus(); } });
 
   /* ---------- mobile menu ---------- */
   var navBtn = $("navToggle");

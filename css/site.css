@@ -395,7 +395,7 @@ body[data-gal="v"] .gal-grid:has(.v-main){display:grid;grid-template-columns:min
 .v-side{top:20px}
 .v-main figure{scroll-margin-top:24px}
 /* Contact Us menu above the floating button */
-.contact-pop{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 100px);z-index:30;width:min(280px,calc(100vw - 40px));display:grid;gap:4px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:popIn .18s ease-out}
+.contact-pop{position:fixed;inset:auto auto calc(max(20px,env(safe-area-inset-bottom,0px)) + 100px) max(20px,env(safe-area-inset-left,0px));margin:0;color:inherit;z-index:30;width:min(280px,calc(100vw - 40px));gap:4px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:popIn .18s ease-out}
 .contact-pop-h{margin:2px 8px 4px;font-family:var(--f-hud);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
 .contact-pop a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:var(--hi);text-decoration:none;min-height:44px}
 .contact-pop a:hover,.contact-pop a:focus-visible{background:var(--inner);outline:none}
@@ -405,3 +405,9 @@ body[data-gal="v"] .gal-grid:has(.v-main){display:grid;grid-template-columns:min
 .contact-pop small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.contact-pop{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 88px)}}
+.contact-pop{display:none}
+.contact-pop.open{display:grid}
+.contact-pop:popover-open{display:grid}
+.contact-pop a[hidden]{display:none}
+button.float-contact{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+button.float-contact:focus-visible i{outline:2px solid var(--accent-text);outline-offset:3px}
