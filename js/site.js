@@ -166,7 +166,7 @@
 
   var ICON = {
     discord: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7c3-1.5 7-1.5 10 0l2 9c-2 2-4 2.5-5 2.5l-1-2M7 7L5 16c2 2 4 2.5 5 2.5l1-2"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/></svg>',
-    twitter: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>',
+    twitter: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
     email: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
   };
   function renderContact() {
@@ -176,7 +176,7 @@
     if (t) items.push({ k: "twitter", label: "X / Twitter", href: t });
     if (e) items.push({ k: "email", label: "Email", href: "mailto:" + e });
     if ($("socials")) $("socials").innerHTML = items.map(function (i) { return '<a href="' + esc(i.href) + '" aria-label="' + i.label + '"' + (i.k === "email" ? "" : ' target="_blank" rel="noopener"') + '>' + ICON[i.k] + '</a>'; }).join("");
-    var text = [c.discordHandle ? "Discord: " + c.discordHandle : "", c.twitterHandle ? "X: " + c.twitterHandle : "", e].filter(Boolean).join(" · ");
+    var text = [c.discordHandle && !/^\[/.test(c.discordHandle) ? "Discord: " + c.discordHandle : "", c.twitterHandle ? "X: " + c.twitterHandle : "", e].filter(Boolean).join(" · ");
     if ($("contactText")) $("contactText").textContent = text;
     $("footLinks").innerHTML = items.filter(function (i) { return i.k !== "email"; }).map(function (i) { return '<a href="' + esc(i.href) + '" target="_blank" rel="noopener">' + i.label + '</a>'; }).join("") + '<a href="/tos">TOS</a><a href="/tos#faq">FAQ</a>';
     document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = nameOf(el.dataset.name); });
@@ -373,6 +373,37 @@
     // Try to play as soon as the page opens; if the browser blocks sound, the first click or key press starts it.
     if (pref() === "on") { bgm.preload = "auto"; start(); }
   }
+
+  /* ---------- Contact Us button: small menu with email and X ---------- */
+  function contactPop() {
+    var c = C.contact, e = String(c.email || "").trim(), t = safeUrl(c.twitterUrl), out = [];
+    if (e) out.push('<a role="menuitem" href="mailto:' + esc(e) + '">' + ICON.email + '<span><b>Email</b><small>' + esc(e) + '</small></span></a>');
+    if (t) out.push('<a role="menuitem" href="' + esc(t) + '" target="_blank" rel="noopener">' + ICON.twitter + '<span><b>X</b><small>' + esc(c.twitterHandle || t.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "@")) + '</small></span></a>');
+    return out.join("");
+  }
+  function closePop() {
+    var p = $("contactPop"); if (p) p.remove();
+    document.querySelectorAll(".float-contact").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest && ev.target.closest(".float-contact");
+    if (btn) {
+      var items = contactPop();
+      if (!items) return;                       // nothing filled in: keep the plain link to the request form
+      ev.preventDefault();
+      if ($("contactPop")) { closePop(); return; }
+      var p = document.createElement("div");
+      p.id = "contactPop"; p.className = "contact-pop"; p.setAttribute("role", "menu"); p.setAttribute("aria-label", "Contact us");
+      p.innerHTML = '<p class="contact-pop-h">Contact us</p>' + items;
+      document.body.appendChild(p);
+      btn.setAttribute("aria-expanded", "true");
+      var first = p.querySelector("a"); if (first) first.focus({ preventScroll: true });
+      return;
+    }
+    if ($("contactPop") && !ev.target.closest("#contactPop")) closePop();
+    else if (ev.target.closest && ev.target.closest("#contactPop a")) setTimeout(closePop, 0);
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && $("contactPop")) { closePop(); var b = document.querySelector(".float-contact"); if (b) b.focus(); } });
 
   /* ---------- mobile menu ---------- */
   var navBtn = $("navToggle");

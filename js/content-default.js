@@ -11,9 +11,9 @@ window.ENIGMA_DEFAULT = {
   contact: {
     discordHandle: "[discord handle]",
     discordUrl: "",
-    twitterHandle: "",
-    twitterUrl: "",
-    email: "enigma.artstd@gmail.com"
+    twitterHandle: "@enigmvstudio",
+    twitterUrl: "https://x.com/enigmvstudio",
+    email: "enigmvstudio@gmail.com"
   },
   links: {
     trelloUrl: "",
@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 10,
+  contentVersion: 11,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -39,7 +39,8 @@ window.ENIGMA_DEFAULT = {
     7: ["team.a.name?XYN"],                                                                     // saved data had illustrator Xyn, now Comgi
     8: ["gallery.i?Character File card"],                                                       // first real piece (Axnons); replaces the untouched sample list
     9: ["gallery.v?Rig only"],                                                                  // first VTuber piece (Comgi); replaces the untouched sample list
-    10: ["toggles.items?Blush"]                                                                 // real toggle examples (Vivi); replaces the untouched sample list
+    10: ["toggles.items?Blush"],                                                                // real toggle examples (Vivi); replaces the untouched sample list
+    11: ["contact.email?artstd", "contact.twitterHandle", "contact.twitterUrl"]               // studio email and X: enigmvstudio
   },
   prices: {
     currency: "$",
