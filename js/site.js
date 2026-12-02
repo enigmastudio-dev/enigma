@@ -81,13 +81,29 @@
         (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
       return;
     }
-    $("galGrid").innerHTML = items.map(function (g) {
+    var figs = items.map(function (g, i) {
       var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
       var img = safeImg(g.img);
-      return '<figure><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' +
+      return '<figure id="art-' + st.gal + '-' + i + '"><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' +
         '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">' +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
-    }).join("");
+    });
+    if (st.gal !== "v") { $("galGrid").innerHTML = figs.join(""); return; }
+    // VTuber tab: big sheets on the left, a small list of every model on the right
+    $("galGrid").innerHTML = '<div class="v-main">' + figs.join("") + '</div>' +
+      '<aside class="v-rail" aria-label="All VTuber models"><p class="v-rail-h">All models <span>' + items.length + '</span></p>' +
+      items.map(function (g, i) {
+        return '<a class="v-thumb" href="#art-v-' + i + '" data-go="art-v-' + i + '"><img src="' + esc(safeImg(g.img)) + '" alt="" loading="lazy">' +
+          '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist)) + '</small></span></a>';
+      }).join("") + '</aside>';
+    $("galGrid").querySelectorAll(".v-thumb").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var t = document.getElementById(a.dataset.go); if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: "smooth", block: "center" });
+        t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+      });
+    });
   }
 
   function renderQueue() {
