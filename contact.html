@@ -50,6 +50,22 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
         <p class="lead">Tell us about your character. We reply with a quote and a start date within 48 hours (we work on GMT+7).</p>
         <div class="socials" id="socials"></div>
         <span class="mono" style="font-size:13px;color:var(--muted2)" id="contactText"></span>
+        <aside class="summary" id="estCard" aria-label="Your estimate" aria-live="polite">
+          <div class="top">
+            <div class="line"><span class="tag">◇ YOUR IDEA · DRAFT</span><span class="mono muted" id="sumCode"></span></div>
+            <b style="font-size:26px;line-height:1.1" id="sumSvc"></b>
+            <div style="display:flex;flex-wrap:wrap;gap:8px" id="sumTeam"></div>
+          </div>
+          <div id="sumLines"></div>
+          <div class="total">
+            <div class="line" style="align-items:baseline"><span class="muted">Estimated total</span><span class="big" id="sumTotal"></span></div>
+            <div class="line muted" style="font-size:13.5px"><span>Turnaround</span><strong id="sumDays" style="color:var(--on-inv)"></strong></div>
+            <div class="line muted" style="font-size:13.5px"><span>Payment</span><strong id="sumPay" style="color:var(--on-inv);text-align:right"></strong></div>
+            <div class="line muted" style="font-size:13.5px"><span>Revisions</span><strong id="sumRev" style="color:var(--on-inv);text-align:right"></strong></div>
+            <div class="line muted" style="font-size:13.5px"><span>Files</span><strong id="sumFiles" style="color:var(--on-inv);text-align:right"></strong></div>
+            <span class="muted" style="font-size:12.5px;line-height:1.5">Estimate only. Nothing is charged until you accept the final quote.</span>
+          </div>
+        </aside>
       </div>
 
       <div class="form hidden" id="formDone" role="status" style="align-content:center;justify-items:start">
@@ -64,14 +80,15 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
       <form class="form" id="requestForm" novalidate>
         <p class="hidden"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <input type="hidden" name="estimate" id="estimateField">
-        <div class="est"><span><small>YOUR ESTIMATE</small><strong id="formSummary"></strong></span><button type="button" id="estEdit" class="est-edit" aria-expanded="false" aria-controls="estPanel">Edit</button></div>
-        <div class="est-panel" id="estPanel" hidden>
+        <div class="est-panel" id="estPanel">
+          <span class="est-panel-h">01 · Your commission</span>
           <div class="f2">
             <div class="field"><label for="estSvc">Service</label><select id="estSvc"></select></div>
             <div class="field"><label for="estTier">Package</label><select id="estTier"></select></div>
           </div>
           <div class="field"><span class="est-panel-l">Add-ons</span><div class="est-adds" id="estAdds"></div></div>
-          <p class="note" style="margin:0">The artist follows your choice under Preferred artist below.</p>
+          <p class="note" style="margin:0">The artist follows your choice under Preferred artist below. Percent add-ons are worked out from the package price.</p>
+          <strong id="formSummary" class="sr-only"></strong>
         </div>
         <div class="f2">
           <div class="field"><label for="rq-name">Your name or handle</label><input id="rq-name" name="name" type="text" placeholder="e.g. Mika" required></div>

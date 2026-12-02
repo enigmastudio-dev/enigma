@@ -63,7 +63,7 @@
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
         '<p class="member-bio">' + esc(m.bio) + '</p>' +
         '<div class="tags">' + tags(m.tags).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
-        '<a class="btn btn-solid" style="border-radius:12px" href="/prices#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></article>';
+        '<a class="btn btn-solid" style="border-radius:12px" href="/contact#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></article>';
     }).join("");
   }
 
@@ -196,6 +196,30 @@
     });
   }
 
+  var SVC_INFO = [
+    { id: "ill", name: "Anime illustration", desc: "Fully rendered character art, bust up to full body or chibi" },
+    { id: "pkg", name: "Art + rig bundle", desc: "Model art by your artist, rigged by our rigger, ready for your debut" },
+    { id: "model", name: "VTuber model art", desc: "Rig-ready separated PSD + PNG for your own rigger" },
+    { id: "rig", name: "Live2D rigging", desc: "Our rigger rigs the separated PSD you already have" }
+  ];
+  // Price page: a menu. Each package opens the request form with it selected.
+  function renderMenu() {
+    if (!$("priceMenu")) return;
+    $("priceMenu").innerHTML = SVC_INFO.map(function (sv) {
+      var t = tiersFor(sv.id); if (!t.length) return "";
+      var desc = sv.desc.replace("our rigger", title(nameOf("x"))).replace("Our rigger", title(nameOf("x")));
+      var save = Math.max.apply(null, [0].concat(t.map(function (x) { return x.separate ? x.separate - x.price : 0; })));
+      var adds = C.addons[sv.id] || [];
+      return '<section class="menu-svc" id="svc-' + sv.id + '"><header><h2>' + esc(sv.name) + '</h2><p>' + esc(desc) + '</p>' + (save > 0 ? '<span class="badge">Save up to ' + money(save) + ' vs booking separately</span>' : "") + '</header>' +
+        '<div class="menu-rows">' + t.map(function (x, i) {
+          return '<a class="menu-row" href="/contact#order-' + sv.id + '-' + i + '"><span class="mr-main"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></span>' +
+            '<span class="mr-price">' + (x.separate > x.price ? '<s>' + money(x.separate) + '</s>' : "") + '<b>' + money(x.price) + '</b><small>' + esc(x.days) + '</small></span><span class="mr-go" aria-hidden="true">→</span></a>';
+        }).join("") + '</div>' +
+        (adds.length ? '<div class="menu-adds"><p>Add-ons</p><ul>' + adds.map(function (a) { return '<li><span>' + esc(a.label) + '</span><b>' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</b></li>'; }).join("") + '</ul></div>' : "") +
+        '</section>';
+    }).join("");
+  }
+
   function renderBuilder() {
     if (!$("svcOpts")) return;
     var P = C.prices;
@@ -271,19 +295,42 @@
   function formArtist() { var r = document.querySelector('#requestForm input[name="artist"]:checked'); return r ? r.value : "a"; }
   function computeEst(s) {
     var tiers = tiersFor(s.svc); if (!tiers.length) return null;
-    var ti = Math.min(s.tier, tiers.length - 1), tier = tiers[ti], base = tier.price, total = base, labels = [];
+    var ti = Math.min(s.tier, tiers.length - 1), tier = tiers[ti], base = tier.price, total = base, labels = [], lines = [];
     (C.addons[s.svc] || []).forEach(function (a, i) {
       if (!s.add[i]) return;
-      total += a.type === "pct" ? Math.round(base * (+a.value) / 100) : +a.value; labels.push(a.label);
+      var cost = a.type === "pct" ? Math.round(base * (+a.value) / 100) : +a.value;
+      total += cost; labels.push(a.label); lines.push({ label: a.label, cost: cost });
     });
     var who = s.svc === "rig" ? title(nameOf("x")) : (/^[abc]$/.test(s.art) ? title(nameOf(s.art)) : "Match me") + (s.svc === "pkg" ? " + " + title(nameOf("x")) : "");
     var summary = tier.name + " · " + who + " · est. " + money(total), card = s.svc !== "ill";
     return { ti: ti, total: total, summary: summary, svcName: SVC_NAMES[s.svc], tierName: tier.name, days: tier.days, who: who, labels: labels, card: card,
+      base: base, lines: lines, sep: s.svc === "pkg" && tier.separate > base ? tier.separate : 0,
       estimate: SVC_NAMES[s.svc] + " | " + summary + (labels.length ? " | add-ons: " + labels.join(", ") : "") + (card ? " | free: Character File card" : "") };
+  }
+  function renderSumCard(r) {
+    if (!$("estCard") || !r) return;
+    var isRig = es.svc === "rig", key = isRig ? "x" : (/^[abc]$/.test(es.art) ? es.art : "");
+    var team = [];
+    if (!isRig) team.push(key ? { n: title(nameOf(key)), r: "Illustration", c: COLOR[key] } : { n: "Match me", r: "Illustration", c: "var(--nav)" });
+    if (es.svc === "pkg" || isRig) team.push({ n: title(nameOf("x")), r: "Rigging", c: COLOR.x });
+    $("sumTeam").innerHTML = team.map(function (m) { return '<span class="team-chip"><i class="dot" style="background:' + m.c + '"></i><strong>' + esc(m.n) + '</strong><span class="muted">' + m.r + '</span></span>'; }).join("");
+    $("sumSvc").textContent = r.svcName;
+    $("sumCode").textContent = { ill: "ILL", pkg: "L2D", model: "ART", rig: "RIG" }[es.svc] + "-" + (key ? String(nameOf(key)).slice(0, 2).toUpperCase() : "MM") + "-0" + (r.ti + 1);
+    var html = '<div class="line"><span>' + esc(r.tierName) + (r.sep ? " (booked separately " + money(r.sep) + ")" : "") + '</span><span class="mono">' + money(r.sep || r.base) + '</span></div>';
+    if (r.sep) html += '<div class="line gold"><span>Bundle saving</span><span class="mono">−' + money(r.sep - r.base) + '</span></div>';
+    r.lines.forEach(function (l) { html += '<div class="line muted"><span>' + esc(l.label) + '</span><span class="mono">+' + money(l.cost) + '</span></div>'; });
+    if (r.card) html += '<div class="line muted"><span>Character File card</span><span class="mono gold">Free</span></div>';
+    $("sumLines").innerHTML = html;
+    $("sumTotal").textContent = money(r.total);
+    $("sumDays").textContent = r.days || "";
+    $("sumPay").textContent = "50% now, " + money(Math.ceil(r.total / 2)) + " before files";
+    $("sumRev").textContent = "2 major at sketch, 2 corrections";
+    $("sumFiles").textContent = { ill: "Full-res PNG", model: "Separated PSD + PNG", rig: ".moc3, textures, VTS files", pkg: "PSD, PNG, .moc3, VTS files" }[es.svc];
   }
   function saveEs() {
     var r = computeEst(es); if (!r) return;
     es.tier = r.ti;
+    renderSumCard(r);
     writeEst({ summary: r.summary, estimate: r.estimate, state: { svc: es.svc, art: es.art, tier: es.tier, add: es.add } });
     renderEstimate();
   }
@@ -298,26 +345,21 @@
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
   function renderEstimate() {
-    if (!$("formSummary")) return;
+    if (!$("estPanel")) return;
     var e = readEst();
-    if (!es) {   // first render on this page: take the price builder's choices, keep the form's artist in step
-      var s0 = e && e.state;
+    if (!es) {   // first render on this page: a menu link, a team card link, or the last estimate
+      var s0 = e && e.state, h = location.hash || "", m;
       es = s0 ? { svc: s0.svc, tier: +s0.tier || 0, add: s0.add || {}, art: s0.svc === "rig" ? "x" : s0.art } : { svc: "ill", tier: 1, add: {}, art: formArtist() };
-      var r = document.querySelector('#requestForm input[name="artist"][value="' + es.art + '"]'); if (r && s0) r.checked = true;
+      if ((m = /^#order-(ill|pkg|model|rig)-(\d+)$/.exec(h))) { es.svc = m[1]; es.tier = +m[2]; es.add = {}; if (es.svc === "rig") es.art = "x"; else if (es.art === "x") es.art = "a"; }
+      else if ((m = /^#artist-([abcx])$/.exec(h))) { es.art = m[1]; if (m[1] === "x") { es.svc = "rig"; es.tier = 0; es.add = {}; } else if (es.svc === "rig") { es.svc = "ill"; es.tier = 1; es.add = {}; } }
+      var r = document.querySelector('#requestForm input[name="artist"][value="' + es.art + '"]'); if (r) r.checked = true;
+      saveEs(); renderEstPanel(); return;
     }
-    $("formSummary").textContent = e ? e.summary : "No estimate yet";
+    $("formSummary").textContent = e ? e.summary : "";
     $("estimateField").value = e ? e.estimate : "";
-    $("estEdit").textContent = $("estPanel") && !$("estPanel").hidden ? "Done" : (e ? "Edit" : "Build one");
   }
   document.addEventListener("click", function (ev) {
     if (!C || !$("estPanel")) return;
-    if (ev.target.closest("#estEdit")) {
-      ev.preventDefault();
-      var open = $("estPanel").hidden;
-      $("estPanel").hidden = !open; $("estEdit").setAttribute("aria-expanded", String(open));
-      if (open) { if (!readEst()) saveEs(); renderEstPanel(); }
-      renderEstimate(); return;
-    }
     var c = ev.target.closest("[data-eadd]");
     if (c) {
       var ai = +c.dataset.eadd, list = C.addons[es.svc] || [], on = !es.add[ai];
@@ -390,7 +432,6 @@
     var refs = String(fd.get("references") || "").trim();
     if (refs && !/^https?:\/\//i.test(refs)) { err.textContent = "The reference link should start with https://"; return; }
     // no estimate built yet: work one out from the form's artist and the default package
-    if (!readEst() && es) { es.art = String(fd.get("artist") || es.art); if (es.art === "x") { es.svc = "rig"; es.tier = 0; } saveEs(); fd = new FormData(form); }
     var recap = es ? computeEst(es) : null;
     var btn = $("formSubmit"); btn.disabled = true; btn.textContent = "Sending…";
     try {
@@ -542,7 +583,7 @@
 
   function renderAll() {
     applyPick();
-    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
+    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
   }
 
   $("year").textContent = new Date().getFullYear();

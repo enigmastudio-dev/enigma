@@ -431,3 +431,31 @@ button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
 .recap-total span{font-weight:600;color:var(--soft)}
 .recap-total strong{font-size:28px;font-weight:800;color:var(--hi)}
 .recap-note{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted2)}
+/* price page as a menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.menu-svc{display:grid;gap:14px;align-content:start;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line2);border-radius:0 0 32px 0;background:var(--card);scroll-margin-top:24px}
+.menu-svc header{display:grid;gap:6px;justify-items:start}
+.menu-svc h2{margin:0;font-family:var(--f-body);font-weight:700;font-size:22px;color:var(--hi)}
+.menu-svc header p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.menu-rows{display:grid}
+.menu-row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid var(--border);color:inherit;text-decoration:none;border-radius:8px;transition:background .2s}
+.menu-row:first-child{border-top:0}
+.menu-row:hover,.menu-row:focus-visible{background:var(--inner)}
+.mr-main{flex:1 1 auto;min-width:0;display:grid;gap:3px}
+.mr-main b{font-size:16px;font-weight:700;color:var(--hi)}
+.mr-main small{font-size:13px;line-height:1.45;color:var(--muted)}
+.mr-price{display:grid;justify-items:end;gap:2px;text-align:right;white-space:nowrap}
+.mr-price b{font-size:22px;font-weight:800;color:var(--hi);line-height:1}
+.mr-price small{font-size:12.5px;color:var(--muted2)}
+.mr-price s{font-size:12.5px;color:var(--muted2)}
+.mr-go{color:var(--accent-text);font-weight:700;padding-left:4px}
+.menu-adds{padding-top:12px;border-top:1px dashed var(--line3)}
+.menu-adds p{margin:0 0 6px;font-family:var(--f-hud);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.menu-adds ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px}
+.menu-adds li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);padding:3px 0}
+.menu-adds li b{color:var(--hi);font-weight:600;white-space:nowrap}
+/* request form: estimate card on the side, commission picker always open */
+.contact-side .summary{position:sticky;top:24px;flex:none;margin-top:10px}
+.est-panel-h{font-family:var(--f-hud);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1000px){.contact-side{flex:0 1 380px;align-self:stretch}}

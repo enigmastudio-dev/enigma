@@ -47,34 +47,10 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
       <div style="display:grid;gap:8px;max-width:720px">
         <span class="eyebrow">◇ PRICE</span>
         <h1 class="h2">Build your ideas</h1>
-        <p class="lead">Choose a service, an artist, and a tier to see your estimate in USD. Your final quote comes after we read your brief.</p>
+        <p class="lead">Our price list in USD. Pick a package to open the request form with it selected, and see your estimate there.</p>
       </div>
-      <div class="builder">
-        <p class="closed-banner hidden" id="closedBanner" role="status"></p>
-        <div class="steps">
-          <fieldset class="step"><legend>01 · SERVICE</legend><div class="opt-grid" id="svcOpts"></div></fieldset>
-          <fieldset class="step"><legend id="step2Title">02 · ARTIST</legend><div id="step2"></div></fieldset>
-          <fieldset class="step"><legend>03 · TIER</legend><div style="display:grid;gap:12px" id="tierOpts"></div></fieldset>
-          <fieldset class="step"><legend>04 · ADD-ONS</legend><div class="chips" id="addOpts"></div><p class="note">Percent add-ons are calculated from the tier price.</p></fieldset>
-        </div>
-        <aside class="summary" aria-label="Your estimate" aria-live="polite">
-          <div class="top">
-            <div class="line"><span class="tag">◇ YOUR IDEA · DRAFT</span><span class="mono muted" id="sumCode"></span></div>
-            <b style="font-size:26px;line-height:1.1" id="sumSvc"></b>
-            <div style="display:flex;flex-wrap:wrap;gap:8px" id="sumTeam"></div>
-          </div>
-          <div id="sumLines"></div>
-          <div class="total">
-            <div class="line" style="align-items:baseline"><span class="muted">Estimated total</span><span class="big" id="sumTotal"></span></div>
-            <div class="line muted" style="font-size:13.5px"><span>Turnaround</span><strong id="sumDays" style="color:var(--on-inv)"></strong></div>
-            <div class="line muted" style="font-size:13.5px"><span>Payment</span><strong id="sumPay" style="color:var(--on-inv);text-align:right"></strong></div>
-            <div class="line muted" style="font-size:13.5px"><span>Revisions</span><strong id="sumRev" style="color:var(--on-inv);text-align:right"></strong></div>
-            <div class="line muted" style="font-size:13.5px"><span>Files</span><strong id="sumFiles" style="color:var(--on-inv);text-align:right"></strong></div>
-            <a class="cta" href="/contact">Request this commission</a>
-            <span class="muted" style="font-size:12.5px;line-height:1.5">Estimate only. Nothing is charged until you accept the final quote.</span>
-          </div>
-        </aside>
-      </div>
+      <p class="closed-banner hidden" id="closedBanner" role="status"></p>
+      <div class="menu" id="priceMenu"></div>
     </div>
   </section>
   <section class="wrap section" aria-labelledby="notesTitle">
