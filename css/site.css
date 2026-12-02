@@ -463,3 +463,18 @@ button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
 body[data-gal="v"] .gal-grid:has(.v-main){grid-template-columns:minmax(0,1fr) clamp(260px,22%,380px)}
 body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
 .gal-grid figure.wide:only-child{max-width:none}
+/* home hero fills the first screen: Explore starts below the fold on every desktop size */
+@media (min-width:901px){
+  .hero{min-height:calc(100svh - var(--hdr-h,92px));align-items:center;padding-bottom:24px}
+  .hero-art{align-self:center}
+}
+/* wider than 1600px: hero copy keeps the proportions it has on a 1600px screen, so the right side is not left empty */
+@media (min-width:1601px){
+  .hero h1{font-size:6.25vw}
+  .hero p{font-size:1.875vw}
+  .hero p.hero-sub{font-size:1.0625vw}
+  .hero-copy{gap:1vw}
+  .hero-cta{gap:.75vw}
+  .hero-cta .btn{font-size:1vw;min-height:3vw;padding:0 1.4vw}
+  .hero-art{flex-grow:1.45}
+}
