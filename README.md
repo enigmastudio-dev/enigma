@@ -87,7 +87,7 @@ insert into public.admins (email) values ('admin2@contoh.com');
 - **Gambar galeri:** isi "Link gambar" dengan URL gambar yang sudah diunggah, misalnya dari Supabase Storage (bucket publik).
 - **Font:** Space Age hanya untuk nama studio (judul hero, logo header, footer). Semua teks lain memakai Montserrat dari Google Fonts. Diatur lewat `--f-title` dan `--f-body` di `css/site.css`.
 - **Lisensi Space Age:** file font hanya bertuliskan "Distribute freely" tanpa izin komersial yang jelas. Pastikan studio punya lisensi komersial. Kalau tidak, hapus `assets/space-age.ttf`; judul otomatis memakai Montserrat.
-- **Notifikasi request:** belum ada email otomatis. Cek menu Request masuk secara berkala, atau minta dibuatkan notifikasi email/Discord sebagai langkah berikutnya.
+- **Notifikasi request:** setiap request baru dikirim ke email studio lewat Resend. Lihat bagian "Email untuk setiap request" di bawah.
 
 ## SEO, preview link, dan domain
 
