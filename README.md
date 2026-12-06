@@ -99,3 +99,14 @@ insert into public.admins (email) values ('admin2@contoh.com');
 - `contentVersion` di `js/content-default.js`: kalau isi di kode harus menimpa isi yang tersimpan dari admin, naikkan angkanya dan tulis kunci yang diganti di `resetOnUpgrade` di bawah nomor versi baru. Hanya kunci dari versi yang belum pernah tersimpan yang diganti. Tulis `kunci?teks` kalau kunci hanya boleh diganti selama isinya masih memuat teks itu. Versi 4 memakai `queue?#0142`: antrean contoh dikosongkan, antrean asli dari admin tetap. Versi 5 sampai 7 menyusun tim: ilustrator Comgi, Axnons, Mandalu, rigger Dyrave. Versi 11 memasang email dan X studio (enigmvstudio). Versi 8 sampai 10 mengganti daftar contoh galeri dan toggle dengan karya asli; item tanpa gambar tidak ditampilkan.
 - Musik latar: `assets/bgm.mp3` (60 detik, diputar berulang, volume 35%). Mulai saat pengunjung pertama kali klik atau menekan tombol keyboard, bisa dimatikan lewat tombol not di kanan bawah. Pilihannya diingat di browser pengunjung. Diatur di bagian "background music" di `js/site.js`.
 - Navigasi halus: klik link internal mengganti isi `<main>` tanpa memuat ulang halaman (bagian "soft navigation" di `js/site.js`), jadi musik latar tidak terputus. Tombol Back dan Forward tetap jalan, dan kalau ada yang gagal web kembali ke pemuatan biasa.
+
+
+## Email untuk setiap request
+
+Setiap request yang berhasil tersimpan juga dikirim ke inbox studio lewat `api/notify-request.js` (Resend).
+
+- `RESEND_API_KEY` dibuat otomatis oleh integrasi Resend di Vercel Marketplace.
+- `NOTIFY_TO` (opsional) inbox tujuan. Bawaan: enigmvstudio@gmail.com.
+- `NOTIFY_FROM` (opsional) alamat pengirim di domain yang sudah diverifikasi di Resend. Bawaan: request@enigmvstudio.com. Kalau domain belum terverifikasi, fungsi mencoba pengirim uji Resend (onboarding@resend.dev), yang hanya bisa mengirim ke email pemilik akun Resend.
+- Kalau klien menulis email di kolom kontak, tombol Reply di Gmail langsung membalas ke klien.
+- Kalau email gagal terkirim, request tetap tersimpan dan tampil di /admin. Penyebab gagal terlihat di log fungsi di dashboard Vercel.

@@ -435,11 +435,18 @@
     var recap = es ? computeEst(es) : null;
     var btn = $("formSubmit"); btn.disabled = true; btn.textContent = "Sending…";
     try {
-      await window.EnigmaStore.submitRequest({
+      var reqData = {
         name: name.slice(0, 120), contact: contact.slice(0, 200),
         artist: String(fd.get("artist") || ""), references: refs.slice(0, 500),
         notes: String(fd.get("notes") || "").slice(0, 4000), estimate: String(fd.get("estimate") || "").slice(0, 500)
-      });
+      };
+      await window.EnigmaStore.submitRequest(reqData);
+      // email the studio inbox; the request is already saved, so a failed email never blocks the client
+      try {
+        var an = reqData.artist === "match" ? "Match me" : (/^[abcx]$/.test(reqData.artist) ? title(nameOf(reqData.artist)) : reqData.artist);
+        fetch("/api/notify-request", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({ artistName: an }, reqData)) }).catch(function () {});
+      } catch (x) {}
       form.reset(); form.classList.add("hidden"); $("formDone").classList.remove("hidden");
       renderRecap(recap);
       renderEstimate();
