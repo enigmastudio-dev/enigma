@@ -146,7 +146,8 @@
     }).join("");
     // only examples with a picture are shown
     $("togGrid").innerHTML = (T.items || []).filter(function (t) { return safeImg(t.img); }).map(function (t) {
-      return '<div class="tog-card"><div class="th"><img src="' + esc(safeImg(t.img)) + '" alt="' + esc(t.name) + ' ' + (t.kind === "EXPR" ? "expression" : "toggle") + ' example" loading="lazy"></div><div><b>' + esc(t.name) + '</b><small>' + esc(t.kind) + '</small></div></div>';
+      var lab = t.name + ' ' + (t.kind === "EXPR" ? "expression" : t.kind === "PROP" ? "prop" : "toggle") + ' example';
+      return '<div class="tog-card"><div class="th">' + (isVid(t.img) ? vidTag(safeImg(t.img), "", lab) : '<img src="' + esc(safeImg(t.img)) + '" alt="' + esc(lab) + '" loading="lazy">') + '</div><div><b>' + esc(t.name) + '</b><small>' + esc(t.kind) + '</small></div></div>';
     }).join("");
   }
 

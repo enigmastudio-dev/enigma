@@ -150,7 +150,8 @@ window.ENIGMA_DEFAULT = {
     items: [
       { name: "Confused", kind: "EXPR", img: "/assets/toggles/vivi-confused.webp" },
       { name: "Nervous", kind: "EXPR", img: "/assets/toggles/vivi-nervous.webp" },
-      { name: "Sweat drop", kind: "TOGGLE", img: "/assets/toggles/vivi-sweat.webp" }
+      { name: "Sweat drop", kind: "TOGGLE", img: "/assets/toggles/vivi-sweat.webp" },
+      { name: "Popcorn (animated)", kind: "PROP", img: "/assets/toggles/vivi-popcorn.gif" }
     ]
   },
   tos: [

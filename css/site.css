@@ -483,3 +483,5 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
 .gal-grid figure.vid .gal-box{aspect-ratio:var(--ar,1.24)!important;height:auto!important;background:#fff!important}
 .v-main figure.vid{max-width:760px}
 video.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.tog-card .th:has(video){border:0;overflow:hidden;background:#fff}
+.tog-card .th video{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
