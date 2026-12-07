@@ -122,7 +122,8 @@ window.ENIGMA_DEFAULT = {
     v: [
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" },
       { title: "Yuii", artist: "b", rig: false, img: "/assets/gallery/axnons-yuii-model-sheet.webp" },
-      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" }
+      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" },
+      { title: "Vivi · Live2D rigging", artist: "x", rig: false, img: "/assets/gallery/dyrave-vivi-rig.mp4" }
     ],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },

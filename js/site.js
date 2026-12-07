@@ -9,6 +9,14 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var safeUrl = function (u) { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
   // images may also be files on this site ("/assets/..."), never protocol-relative "//"
+  // short looping clips (.mp4/.webm) play like a GIF; a .jpg with the same name is their poster
+  var isVid = function (u) { return /\.(mp4|webm)(\?|#|$)/i.test(String(u || "")); };
+  var posterOf = function (u) { return String(u).replace(/\.(mp4|webm)(?=\?|#|$)/i, ".jpg"); };
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function vidTag(src, cls, label) {
+    return '<video' + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src) + '" poster="' + esc(posterOf(src)) + '" muted loop playsinline preload="metadata"' + (REDUCED ? "" : " autoplay") +
+      ' aria-label="' + esc(label) + '" onloadedmetadata="this.parentNode.style.setProperty(\'--ar\',this.videoWidth/this.videoHeight)"></video>';
+  }
   var safeImg = function (u) { u = String(u || "").trim(); return /^\/(?!\/)/.test(u) ? u : safeUrl(u); };
   var COLOR = { a: "var(--c-a)", b: "var(--c-b)", c: "var(--c-c)", x: "var(--c-x)" };
   var title = function (s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase(); };
@@ -57,7 +65,7 @@
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
       return '<article class="member"><div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
-        (sampleOf(k) ? '<img class="member-img" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">' : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
+        (sampleOf(k) ? (isVid(sampleOf(k)) ? vidTag(sampleOf(k), "member-img", title(n) + " rig demo") : '<img class="member-img" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">') : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
         '<span class="slots">' + esc(m.slots) + '</span></div>' +
         '<div class="member-body"><div style="display:grid;gap:4px"><span class="member-name"><span style="color:' + COLOR[k] + '">' + esc(n.charAt(0)) + '</span>' + esc(n.slice(1)) + '</span>' +
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
@@ -84,8 +92,9 @@
     var figs = items.map(function (g, i) {
       var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
       var img = safeImg(g.img);
-      return '<figure id="art-' + st.gal + '-' + i + '"><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' +
-        '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">' +
+      var media = isVid(img) ? vidTag(img, "", g.title + " by " + by)
+        : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">';
+      return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' + media +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });
     if (st.gal !== "v") { $("galGrid").innerHTML = figs.join(""); return; }
@@ -93,7 +102,7 @@
     $("galGrid").innerHTML = '<div class="v-main">' + figs.join("") + '</div>' +
       '<aside class="v-side" aria-label="All VTuber models"><h2 class="v-side-title">VTuber Model</h2><div class="v-rail"><p class="v-rail-h">All models <span>' + items.length + '</span></p>' +
       items.map(function (g, i) {
-        return '<a class="v-thumb" href="#art-v-' + i + '" data-go="art-v-' + i + '"><img src="' + esc(safeImg(g.img)) + '" alt="" loading="lazy">' +
+        return '<a class="v-thumb" href="#art-v-' + i + '" data-go="art-v-' + i + '"><img src="' + esc(isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) + '" alt="" loading="lazy">' +
           '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist)) + '</small></span></a>';
       }).join("") + '</div></aside>';
     $("galGrid").querySelectorAll(".v-thumb").forEach(function (a) {
