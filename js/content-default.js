@@ -23,7 +23,7 @@ window.ENIGMA_DEFAULT = {
     a: { name: "COMGI", role: "Illustrator", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color" },
     b: { name: "AXNONS", role: "Illustrator", slots: "2 slots open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow", sample: "/assets/gallery/axnons-christmas-snow-globe.webp" },
     c: { name: "MANDALU", role: "Illustrator", slots: "2 slots open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses" },
-    x: { name: "DYRAVE", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS" }
+    x: { name: "DYRAVE", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS", sample: "/assets/gallery/dyrave-vivi-rig.mp4" }
   },
   // Price list, ToS and turnaround from the Nov 2026 draft price list (PDF).
   // When defaults below must override what was saved in the admin panel, bump
@@ -122,8 +122,7 @@ window.ENIGMA_DEFAULT = {
     v: [
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" },
       { title: "Yuii", artist: "b", rig: false, img: "/assets/gallery/axnons-yuii-model-sheet.webp" },
-      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" },
-      { title: "Vivi · Live2D rigging", artist: "x", rig: false, img: "/assets/gallery/dyrave-vivi-rig.mp4" }
+      { title: "Korn", artist: "a", rig: false, img: "/assets/gallery/comgi-korn-model-sheet.webp" }
     ],
     i: [
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
