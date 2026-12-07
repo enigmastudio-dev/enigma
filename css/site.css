@@ -485,3 +485,7 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
 video.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .tog-card .th:has(video){border:0;overflow:hidden;background:#fff}
 .tog-card .th video{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+/* toggle cards in a row share one height; the caption sits centred under the picture */
+.tog-grid{align-items:stretch}
+.tog-grid .tog-card{grid-template-rows:auto 1fr;align-content:stretch}
+.tog-grid .tog-card div:last-child{align-items:center;min-height:2.6em}
