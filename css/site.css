@@ -417,7 +417,7 @@ button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
 .est-panel[hidden]{display:none}
 .est-panel select{width:100%}
 .est-panel-l{font-size:14px;font-weight:600;color:var(--soft)}
-.est-adds{display:flex;flex-wrap:wrap;gap:8px}
+.est-adds{display:grid;gap:14px}
 /* estimate recap after the request is sent */
 .recap{width:100%;display:grid;gap:2px;padding:16px 18px;border-radius:0 0 24px 0;border:1px solid var(--border);background:var(--inner)}
 .recap[hidden]{display:none}
@@ -485,4 +485,32 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
   .float-contact i{width:44px;height:44px;border-width:1px}
   .float-contact b{display:none}
   .contact-pop{inset:auto max(20px,env(safe-area-inset-right,0px)) calc(max(20px,env(safe-area-inset-bottom,0px)) + 154px) auto}
+}
+
+/* request form: add-ons as full-width rows under small group titles */
+.add-group{display:grid;gap:8px}
+.add-group-h{font-family:var(--f-hud);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+.chip.add-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;width:100%;min-height:48px;padding:8px 14px;border-radius:14px;text-align:left;line-height:1.35}
+.chip.add-row .p{white-space:nowrap}
+
+/* team: a model sheet used as a card photo is cropped to its large portrait */
+.member-img.sheet{inset:auto;left:-75.6%;top:-11.8%;width:205%;height:auto;max-width:none;object-fit:fill}
+
+/* phones: queue stages stack; an empty stage is one thin row */
+@media (max-width:600px){
+  .board{overflow-x:visible}
+  .board-grid{grid-auto-flow:row;grid-auto-columns:auto;min-width:0;gap:10px}
+  .col:has(.q-empty){padding-block:12px}
+  .col:has(.q-empty) h3{color:var(--muted2)}
+  .col .q-empty{display:none}
+}
+
+/* price page: jump row to each service, sticks to the top while scrolling (phones and tablets) */
+.price-jump{display:none}
+@media (max-width:900px){
+  .price-jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;margin-inline:calc(-1 * max(16px,min(4vw,40px)));padding:10px max(16px,min(4vw,40px));background:var(--bg)}
+  .price-jump::-webkit-scrollbar{display:none}
+  .price-jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line3);color:var(--hi);text-decoration:none;font-size:14px;font-weight:600}
+  .price-jump a.on{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
+  .menu-svc,#notes{scroll-margin-top:76px}
 }

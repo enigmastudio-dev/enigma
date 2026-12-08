@@ -57,7 +57,7 @@
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
       return '<article class="member"><div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
-        (sampleOf(k) ? '<img class="member-img" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">' : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
+        (sampleOf(k) ? '<img class="member-img' + (/model-sheet/.test(sampleOf(k)) ? " sheet" : "") + '" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">' : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
         '<span class="slots">' + esc(m.slots) + '</span></div>' +
         '<div class="member-body"><div style="display:grid;gap:4px"><span class="member-name"><span style="color:' + COLOR[k] + '">' + esc(n.charAt(0)) + '</span>' + esc(n.slice(1)) + '</span>' +
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
@@ -203,6 +203,25 @@
     { id: "rig", name: "Live2D rigging", desc: "Our rigger rigs the separated PSD you already have" }
   ];
   // Price page: a menu. Each package opens the request form with it selected.
+  // price page jump row: the chip of the section in view turns white
+  var jumpObs = null;
+  function watchPriceJump() {
+    if (jumpObs) { jumpObs.disconnect(); jumpObs = null; }
+    var row = $("priceJump");
+    if (!row || !window.IntersectionObserver) return;
+    var links = [].slice.call(row.querySelectorAll("a"));
+    jumpObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.classList.toggle("on", on);
+          if (on && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+        });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) jumpObs.observe(t); });
+  }
   function renderMenu() {
     if (!$("priceMenu")) return;
     $("priceMenu").innerHTML = SVC_INFO.map(function (sv) {
@@ -339,9 +358,16 @@
     $("estSvc").innerHTML = Object.keys(SVC_NAMES).map(function (k) { return '<option value="' + k + '"' + (k === es.svc ? " selected" : "") + '>' + SVC_NAMES[k] + '</option>'; }).join("");
     $("estTier").innerHTML = tiersFor(es.svc).map(function (t, i) { return '<option value="' + i + '"' + (i === es.tier ? " selected" : "") + '>' + esc(t.name) + ' · ' + money(t.price) + (t.days ? ' · ' + esc(t.days) : "") + '</option>'; }).join("");
     var adds = C.addons[es.svc] || [];
-    $("estAdds").innerHTML = adds.length ? adds.map(function (a, i) {
+    // add-ons as full-width rows under small group titles; one pick per group (bg, use, rush), the rest under Extras
+    var GROUPS = [["bg", "Background"], ["use", "Use"], ["rush", "Speed"], ["", "Extras"]];
+    var row = function (a, i) {
       var on = !!es.add[i];
-      return '<button type="button" class="chip" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span>' + esc(a.label) + '</span><span class="p">' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</span></button>';
+      return '<button type="button" class="chip add-row" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="l">' + esc(a.label) + '</span><span class="p">' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</span></button>';
+    };
+    $("estAdds").innerHTML = adds.length ? GROUPS.map(function (g) {
+      var known = function (a) { return GROUPS.some(function (x) { return x[0] && x[0] === a.group; }); };
+      var items = adds.map(function (a, i) { return [a, i]; }).filter(function (p) { return g[0] ? p[0].group === g[0] : !known(p[0]); });
+      return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
   function renderEstimate() {
@@ -580,7 +606,7 @@
     if (!a || a.target || a.hasAttribute("download")) return;
     var url = new URL(a.getAttribute("href"), location.href);
     if (url.origin !== location.origin || pageKey(url.pathname) === null) return;   // other sites, admin, files
-    if (url.pathname === location.pathname && url.hash && url.hash === location.hash) return;
+    if (url.pathname === location.pathname && url.hash) return;                    // same page: let the browser jump to the section
     e.preventDefault();
     softGo(url, true).catch(function (err) { console.warn(err); location.href = url.href; });
   });
@@ -590,7 +616,7 @@
 
   function renderAll() {
     applyPick();
-    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
+    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
   }
 
   $("year").textContent = new Date().getFullYear();
