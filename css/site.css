@@ -234,8 +234,8 @@ button,input,select,textarea{font:inherit}
 /* footer + floating */
 .footer{border-top:1px solid var(--line)}
 .footer .wrap{padding-block:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;font-size:14px;color:var(--muted2)}
-.footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-.footer nav a{color:var(--soft2);display:inline-flex;align-items:center;min-height:44px}
+.footer nav{display:flex;flex-wrap:wrap;gap:6px 6px}
+.footer nav a{color:var(--soft2);display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:8px}
 .footer b{font-family:var(--f-title);font-weight:400}
 .float-contact{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:20;display:grid;justify-items:center;gap:4px;text-decoration:none}
 .float-contact i{width:64px;height:64px;border-radius:50%;background:#2B1FD0;border:1.5px solid #fff;overflow:hidden;box-shadow:0 6px 18px rgba(59,40,232,.4)}
@@ -460,7 +460,7 @@ button.est-edit{background:none;border:0;cursor:pointer;font-family:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (min-width:1000px){.contact-side{flex:0 1 380px;align-self:stretch}}
 /* wide screens: the layout grows with the window (same 85% width as a 1600px screen), nothing is scaled up */
-body[data-gal="v"] .gal-grid:has(.v-main){grid-template-columns:minmax(0,1fr) clamp(260px,22%,380px)}
+@media (min-width:1101px){body[data-gal="v"] .gal-grid:has(.v-main){grid-template-columns:minmax(0,1fr) clamp(260px,22%,380px)}}
 body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
 .gal-grid figure.wide:only-child{max-width:none}
 /* home hero fills the first screen: Explore starts below the fold on every desktop size */
@@ -477,4 +477,12 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
   .hero-cta{gap:.75vw}
   .hero-cta .btn{font-size:1vw;min-height:3vw;padding:0 1.4vw}
   .hero-art{flex-grow:1.45}
+}
+
+/* phones: Contact Us becomes a 44px icon stacked on the right above music and theme, so it no longer covers content on the left */
+@media (max-width:600px){
+  .float-contact{left:auto;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 100px)}
+  .float-contact i{width:44px;height:44px;border-width:1px}
+  .float-contact b{display:none}
+  .contact-pop{inset:auto max(20px,env(safe-area-inset-right,0px)) calc(max(20px,env(safe-area-inset-bottom,0px)) + 154px) auto}
 }
