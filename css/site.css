@@ -478,12 +478,19 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
   .hero-art{flex-grow:1.45}
 }
 
-/* phones: Contact Us becomes a 44px icon stacked on the right above music and theme, so it no longer covers content on the left */
+/* phones: music and theme sit in the header beside Menu and scroll away with it; only the Contact Us icon floats, bottom right */
 @media (max-width:600px){
-  .float-contact{left:auto;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 100px)}
+  .theme-btn{position:absolute;top:14px;bottom:auto;right:103px;width:40px;height:40px}
+  .theme-btn.music-btn{bottom:auto;right:151px}
+  .float-contact{left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
   .float-contact i{width:44px;height:44px;border-width:1px}
   .float-contact b{display:none}
-  .contact-pop{inset:auto max(20px,env(safe-area-inset-right,0px)) calc(max(20px,env(safe-area-inset-bottom,0px)) + 154px) auto}
+  .contact-pop{inset:auto max(16px,env(safe-area-inset-right,0px)) calc(max(16px,env(safe-area-inset-bottom,0px)) + 54px) auto}
+  .footer .wrap{padding-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px)}
+}
+@media (max-width:340px){
+  .theme-btn{width:34px;height:34px;top:17px;right:98px}
+  .theme-btn.music-btn{right:136px}
 }
 
 /* request form: add-ons as full-width rows under small group titles */
