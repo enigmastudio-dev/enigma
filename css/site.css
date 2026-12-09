@@ -94,8 +94,14 @@ button,input,select,textarea{font:inherit}
 @media (min-width:1100px){.explore-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .explore-card{position:relative;display:grid;gap:8px;align-content:start;min-height:150px;padding:24px 24px 48px;border:1px solid var(--border);border-radius:0 0 32px 0;background:var(--card);text-decoration:none;color:var(--hi);transition:border-color .25s,transform .25s,box-shadow .25s,background-color .25s}
 .explore-card i{transition:transform .25s}
-/* the card under the pointer (or keyboard focus) lifts above the others before it is clicked */
-@media (hover:hover){.explore-card:hover{transform:translateY(-8px);border-color:var(--accent-text);background:var(--card2);box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 0 0 1px var(--accent-text),0 10px 30px -10px color-mix(in srgb,var(--accent) 70%,transparent)}.explore-card:hover i{transform:translateX(6px)}}
+/* the card under the pointer (or keyboard focus) lifts above the others before it is clicked: Explore, team, toggles, ToS and Before you book cards */
+.member,.tog-card,.tos-card{transition:border-color .25s,transform .25s,box-shadow .25s,background-color .25s}
+@media (hover:hover){
+  .explore-card:hover,.member:hover,.tog-card:hover,.tos-card:hover{transform:translateY(-8px);border-color:var(--accent-text);background:var(--card2);box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 0 0 1px var(--accent-text),0 10px 30px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+  .tog-card:hover{transform:translateY(-6px)}
+  .explore-card:hover i{transform:translateX(6px)}
+}
+.member:focus-within{border-color:var(--accent-text)}
 .explore-card:focus-visible{transform:translateY(-8px);border-color:var(--accent-text);background:var(--card2);box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 10px 30px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
 .explore-card:active{transform:translateY(-3px)}
 .explore-card b{font-family:var(--f-body);font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.005em}
