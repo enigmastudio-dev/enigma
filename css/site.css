@@ -512,3 +512,15 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
   .price-jump a.on{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
   .menu-svc,#notes{scroll-margin-top:76px}
 }
+
+/* looping rig clips: keep their own shape, never cropped */
+.gal-box video{width:100%;height:100%;object-fit:cover;display:block}
+.gal-grid figure.vid .gal-box{aspect-ratio:var(--ar,1.24)!important;height:auto!important;background:#fff!important}
+.v-main figure.vid{max-width:760px}
+video.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.tog-card .th:has(video){border:0;overflow:hidden;background:#fff}
+.tog-card .th video{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+/* toggle cards in a row share one height; the caption sits centred under the picture */
+.tog-grid{align-items:stretch}
+.tog-grid .tog-card{grid-template-rows:auto 1fr;align-content:stretch}
+.tog-grid .tog-card div:last-child{align-items:center;min-height:2.6em}

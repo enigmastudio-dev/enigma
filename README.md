@@ -110,3 +110,8 @@ Setiap request yang berhasil tersimpan juga dikirim ke inbox studio lewat `api/n
 - `NOTIFY_FROM` (opsional) alamat pengirim di domain yang sudah diverifikasi di Resend. Bawaan: request@enigmvstudio.com. Kalau domain belum terverifikasi, fungsi mencoba pengirim uji Resend (onboarding@resend.dev), yang hanya bisa mengirim ke email pemilik akun Resend.
 - Kalau klien menulis email di kolom kontak, tombol Reply di Gmail langsung membalas ke klien.
 - Kalau email gagal terkirim, request tetap tersimpan dan tampil di /admin. Penyebab gagal terlihat di log fungsi di dashboard Vercel.
+
+
+## Klip video di galeri
+
+Isi "Link gambar" dengan file `.mp4` atau `.webm` (misalnya `/assets/gallery/nama-klip.mp4`) dan klip itu diputar seperti GIF: otomatis, tanpa suara, berulang. Siapkan juga gambar `.jpg` dengan nama yang sama sebagai poster (dipakai di daftar model dan saat pengunjung mematikan animasi). Klip pertama milik seorang anggota tim otomatis tampil di kartunya di Our Team.
