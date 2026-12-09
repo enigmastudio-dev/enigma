@@ -91,7 +91,7 @@ insert into public.admins (email) values ('admin2@contoh.com');
 ## SEO, preview link, dan domain
 
 - `robots.txt`, `sitemap.xml`, dan `404.html` ada di akar folder. `assets/og.jpg` dipakai sebagai gambar preview saat link dibagikan, `assets/favicon-32.png` dan `assets/apple-touch-icon.png` sebagai ikon tab.
-- Semua link internal memakai alamat bersih (`/team`, `/contact`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Request Form, Queue, ToS & FAQ. Halaman Price sudah dihapus karena harga dan estimasi ada di Request Form; `/prices` dialihkan ke `/contact` lewat `vercel.json`. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
+- Semua link internal memakai alamat bersih (`/team`, `/contact`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Request Form, Queue, ToS & FAQ. Halaman Price sudah dihapus karena harga dan estimasi ada di Request Form; `/prices` dialihkan ke `/contact` lewat `vercel.json`. Kartu "Before you book" (isi `priceNotes`, diubah di panel admin) tampil di bawah form Request. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
 - Alamat lengkap `https://www.enigmvstudio.com` tertulis di tag canonical, og:url, og:image (semua halaman publik), `robots.txt`, dan `sitemap.xml`. `enigmvstudio.com` dialihkan Vercel ke `www`. Kalau domain berganti, ganti alamat itu di semua tempat tersebut.
 - `.vercelignore` mencegah `README.md` dan folder `supabase/` ikut tayang di web.
 - Harga, add-on, kartu "Before you book", ToS, FAQ, dan harga toggles mengikuti price list Nov 2026. Semuanya bisa diubah di panel admin.
