@@ -17,7 +17,6 @@ Hosting di **Vercel**, data dan login di **Supabase**. Selama Supabase belum ter
 | `index.html` | Home: hero dan kartu menuju tiap halaman |
 | `team.html` | Our Team (`/team`) |
 | `gallery.html`, `gallery-illustrations.html` | Gallery tab Vtuber (`/gallery`) dan Illustrations (`/gallery-illustrations`) |
-| `prices.html` | Price builder (`/prices`); estimasi dibawa otomatis ke form Contact |
 | `queue.html` | Antrean, cari nomor order (`/queue`) |
 | `toggles.html` | Expressions & toggles (`/toggles`) |
 | `tos.html` | Terms of Service dan FAQ dalam satu halaman (`/tos`). Alamat lama `/faq` dialihkan ke `/tos#faq` lewat `vercel.json` |
@@ -92,7 +91,7 @@ insert into public.admins (email) values ('admin2@contoh.com');
 ## SEO, preview link, dan domain
 
 - `robots.txt`, `sitemap.xml`, dan `404.html` ada di akar folder. `assets/og.jpg` dipakai sebagai gambar preview saat link dibagikan, `assets/favicon-32.png` dan `assets/apple-touch-icon.png` sebagai ikon tab.
-- Semua link internal memakai alamat bersih (`/team`, `/prices`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Price, Request Form, Queue, ToS & FAQ. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
+- Semua link internal memakai alamat bersih (`/team`, `/contact`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Request Form, Queue, ToS & FAQ. Halaman Price sudah dihapus karena harga dan estimasi ada di Request Form; `/prices` dialihkan ke `/contact` lewat `vercel.json`. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
 - Alamat lengkap `https://www.enigmvstudio.com` tertulis di tag canonical, og:url, og:image (semua halaman publik), `robots.txt`, dan `sitemap.xml`. `enigmvstudio.com` dialihkan Vercel ke `www`. Kalau domain berganti, ganti alamat itu di semua tempat tersebut.
 - `.vercelignore` mencegah `README.md` dan folder `supabase/` ikut tayang di web.
 - Harga, add-on, kartu "Before you book", ToS, FAQ, dan harga toggles mengikuti price list Nov 2026. Semuanya bisa diubah di panel admin.

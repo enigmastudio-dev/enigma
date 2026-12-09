@@ -31,6 +31,16 @@
       "source": "/faq.html",
       "destination": "/tos#faq",
       "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/prices.html",
+      "destination": "/contact",
+      "permanent": true
     }
   ]
 }

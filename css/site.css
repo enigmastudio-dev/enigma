@@ -503,15 +503,6 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
   .col .q-empty{display:none}
 }
 
-/* price page: jump row to each service, sticks to the top while scrolling (phones and tablets) */
-.price-jump{display:none}
-@media (max-width:900px){
-  .price-jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;margin-inline:calc(-1 * max(16px,min(4vw,40px)));padding:10px max(16px,min(4vw,40px));background:var(--bg)}
-  .price-jump::-webkit-scrollbar{display:none}
-  .price-jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line3);color:var(--hi);text-decoration:none;font-size:14px;font-weight:600}
-  .price-jump a.on{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
-  .menu-svc,#notes{scroll-margin-top:76px}
-}
 
 /* looping rig clips: keep their own shape, never cropped */
 .gal-box video{width:100%;height:100%;object-fit:cover;display:block}
