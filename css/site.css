@@ -45,7 +45,6 @@ button,input,select,textarea{font:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,min(4vw,40px));padding-right:max(16px,min(4vw,40px))}
 .band{border-top:1px solid var(--line);background:var(--bg2)}
 .section{padding-block:clamp(48px,6vw,72px);display:grid;gap:28px}
-.eyebrow{font-family:var(--f-hud);font-weight:700;font-size:12.5px;letter-spacing:.2em;color:var(--accent-text)}
 .h2{margin:0;font-family:var(--f-body);font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-.01em;color:var(--hi);text-wrap:balance}
 .lead{margin:0;font-size:17px;line-height:1.5;color:var(--muted);max-width:60ch}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -94,7 +93,6 @@ button,input,select,textarea{font:inherit}
 .explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .explore-card{position:relative;display:grid;gap:8px;align-content:start;min-height:150px;padding:24px 24px 48px;border:1px solid var(--border);border-radius:0 0 32px 0;background:var(--card);text-decoration:none;color:var(--hi);transition:border-color .2s}
 .explore-card:hover{border-color:var(--border-strong)}
-.explore-card small{font-family:var(--f-hud);font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--accent-text)}
 .explore-card b{font-family:var(--f-body);font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.005em}
 .explore-card span{font-size:15px;line-height:1.5;color:var(--muted)}
 .explore-card i{position:absolute;right:24px;bottom:16px;font-style:normal;font-size:22px;color:var(--accent-text)}
