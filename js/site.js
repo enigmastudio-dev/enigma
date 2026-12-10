@@ -498,6 +498,46 @@
     $("formDone").classList.add("hidden"); $("requestForm").classList.remove("hidden");
   });
 
+  /* ---------- black hole burst on "Request a commission" ----------
+     A click opens a tiny black hole at the pointer: sparks spiral in, the core collapses,
+     and a ring flashes outward. The layer lives on <body>, so it keeps playing while the
+     next page swaps in. Skipped when the visitor asks for reduced motion. */
+  function blackHole(x, y) {
+    var T = "translate(-50%,-50%) ";
+    var root = document.createElement("div");
+    root.className = "bh"; root.setAttribute("aria-hidden", "true");
+    root.style.left = x + "px"; root.style.top = y + "px";
+    root.style.viewTransitionName = "bh" + (++bhSeq);   // its own layer, so the page swap doesn't freeze it
+    var mk = function (cls) { var e = document.createElement("i"); e.className = cls; root.appendChild(e); return e; };
+    var ring = mk("bh-ring"), core = mk("bh-core"), wave = mk("bh-wave");
+    var sparks = [];
+    for (var i = 0; i < 12; i++) sparks.push(mk("bh-p"));
+    document.body.appendChild(root);
+    core.animate([{ transform: T + "scale(0)" }, { transform: T + "scale(1)", offset: 0.45 }, { transform: T + "scale(1.15)", offset: 0.62 }, { transform: T + "scale(0)" }],
+      { duration: 680, easing: "ease-in-out", fill: "forwards" });
+    ring.animate([{ transform: T + "scale(.3) rotate(0deg)", opacity: 0 }, { transform: T + "scale(1) rotate(220deg)", opacity: 1, offset: 0.4 }, { transform: T + "scale(.15) rotate(600deg)", opacity: 0 }],
+      { duration: 680, easing: "ease-in", fill: "forwards" });
+    sparks.forEach(function (p, i) {
+      var a = i * 30 + Math.random() * 20, d = 38 + Math.random() * 30;
+      p.animate([{ transform: T + "rotate(" + a + "deg) translateX(" + d + "px) scale(1)", opacity: 0 },
+                 { opacity: 1, offset: 0.2 },
+                 { transform: T + "rotate(" + (a + 140) + "deg) translateX(0px) scale(.2)", opacity: 0 }],
+        { duration: 460, delay: Math.random() * 90, easing: "cubic-bezier(.55,0,1,.45)", fill: "forwards" });
+    });
+    wave.animate([{ transform: T + "scale(0)", opacity: 1 }, { transform: T + "scale(5.5)", opacity: 0 }],
+      { duration: 420, delay: 430, easing: "cubic-bezier(.2,.8,.3,1)", fill: "both" });
+    setTimeout(function () { root.remove(); }, 1000);
+  }
+  var bhSeq = 0;
+  var bhReduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".hero-cta .btn");
+    if (!b || bhReduce || !Element.prototype.animate) return;
+    var r = b.getBoundingClientRect();
+    var x = e.detail ? e.clientX : r.left + r.width / 2, y = e.detail ? e.clientY : r.top + r.height / 2;   // keyboard: the button's centre
+    blackHole(x, y);
+  }, true);
+
   /* ---------- estimate card position ----------
      Side by side, the estimate sits next to the form. Once the form wraps under it
      (phones, small tablets), the card moves down to just above Send request. */

@@ -640,3 +640,12 @@ html.lb-open{overflow:hidden}
 .hero-cta .btn:focus-visible{transform:translateY(-4px) scale(1.05)}
 .hero-cta .btn:active{transform:translateY(-2px) scale(1.02);transition-duration:.1s}
 @media (prefers-reduced-motion:reduce){.hero-cta .btn{transition:none}}
+
+/* black hole burst (site.js blackHole) */
+.bh{position:fixed;width:0;height:0;z-index:70;pointer-events:none}
+.bh > i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%) scale(0)}
+.bh-core{width:30px;height:30px;background:radial-gradient(circle,#000 0 52%,#120a2e 64%,transparent 70%);box-shadow:0 0 10px 3px rgba(110,85,240,.85),0 0 24px 8px rgba(242,168,255,.35)}
+.bh-ring{width:58px;height:58px;background:conic-gradient(from 0deg,transparent 0 10%,#B3A6FF 22%,#F2A8FF 30%,transparent 46%,#6E55F0 64%,#fff 70%,transparent 82%);
+  -webkit-mask:radial-gradient(circle,transparent 0 46%,#000 50% 62%,transparent 68%);mask:radial-gradient(circle,transparent 0 46%,#000 50% 62%,transparent 68%);filter:blur(.4px)}
+.bh-wave{width:22px;height:22px;border:2px solid rgba(179,166,255,.95);box-shadow:0 0 12px rgba(242,168,255,.6),inset 0 0 8px rgba(110,85,240,.6)}
+.bh-p{width:4px;height:4px;background:#fff;box-shadow:0 0 6px 1px #B3A6FF}
