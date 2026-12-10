@@ -94,7 +94,8 @@
       var img = safeImg(g.img);
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by)
         : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">';
-      return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')">' + media +
+      return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
+        (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });
     if (st.gal !== "v") { $("galGrid").innerHTML = figs.join(""); return; }
@@ -495,6 +496,82 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest("#formAgain")) return;
     $("formDone").classList.add("hidden"); $("requestForm").classList.remove("hidden");
+  });
+
+  /* ---------- full screen viewer for gallery art ----------
+     Tap or click a gallery picture to see it full screen. Arrows, the keyboard
+     (left/right, Esc) and a sideways swipe move through the pictures on the page. */
+  var lb = null, lbList = [], lbAt = 0;
+  function lbBuild() {
+    lb = document.createElement("dialog");
+    lb.className = "lightbox"; lb.setAttribute("aria-label", "Artwork viewer");
+    lb.innerHTML = '<figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>' +
+      '<button class="lb-btn lb-close" type="button" aria-label="Close">\u2715</button>' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="Previous picture">\u2039</button>' +
+      '<button class="lb-btn lb-next" type="button" aria-label="Next picture">\u203A</button>' +
+      '<p class="lb-count" aria-live="polite"></p>';
+    document.body.appendChild(lb);
+    lb.querySelector(".lb-close").addEventListener("click", lbClose);
+    lb.querySelector(".lb-prev").addEventListener("click", function () { lbShow(lbAt - 1); });
+    lb.querySelector(".lb-next").addEventListener("click", function () { lbShow(lbAt + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "FIGURE") lbClose(); });
+    lb.addEventListener("cancel", function (e) { e.preventDefault(); lbClose(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") lbShow(lbAt - 1);
+      else if (e.key === "ArrowRight") lbShow(lbAt + 1);
+    });
+    var x0 = null, y0 = 0;
+    lb.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbShow(lbAt + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) lbClose();          // swipe down closes
+    }, { passive: true });
+  }
+  function lbShow(i) {
+    if (!lbList.length) return;
+    lbAt = (i + lbList.length) % lbList.length;
+    var it = lbList[lbAt], img = lb.querySelector("img");
+    img.classList.remove("in"); void img.offsetWidth;
+    img.src = it.src; img.alt = it.alt;
+    img.classList.add("in");
+    lb.querySelector("figcaption b").textContent = it.title;
+    lb.querySelector("figcaption span").textContent = it.by;
+    lb.querySelector(".lb-count").textContent = lbList.length > 1 ? (lbAt + 1) + " / " + lbList.length : "";
+    lb.classList.toggle("single", lbList.length < 2);
+  }
+  function lbOpen(box) {
+    var boxes = [].slice.call(document.querySelectorAll('#galGrid .gal-box[role="button"]'));
+    lbList = boxes.map(function (b) {
+      var im = b.querySelector("img"), cap = b.parentNode.querySelector("figcaption");
+      return { src: im ? im.currentSrc || im.src : "", alt: im ? im.alt : "", title: cap ? cap.querySelector("b").textContent : "", by: cap ? cap.querySelector("span").textContent : "" };
+    });
+    if (!lb) lbBuild();
+    lbShow(Math.max(0, boxes.indexOf(box)));
+    document.documentElement.classList.add("lb-open");
+    lb.classList.remove("closing");
+    if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+    lb.querySelector(".lb-close").focus({ preventScroll: true });
+    lb._from = box;
+  }
+  function lbClose() {
+    if (!lb || !lb.open) return;
+    lb.classList.add("closing");
+    setTimeout(function () {
+      lb.classList.remove("closing");
+      if (lb.close) lb.close(); else lb.removeAttribute("open");
+      document.documentElement.classList.remove("lb-open");
+      if (lb._from && document.contains(lb._from)) lb._from.focus({ preventScroll: true });
+    }, reduceMotionLb ? 0 : 200);
+  }
+  var reduceMotionLb = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", function (e) {
+    var box = e.target.closest && e.target.closest('#galGrid .gal-box[role="button"]');
+    if (box && box.querySelector("img")) lbOpen(box);
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('#galGrid .gal-box[role="button"]')) { e.preventDefault(); lbOpen(e.target); }
   });
 
   /* ---------- twinkling stars ----------
