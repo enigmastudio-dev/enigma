@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -67,35 +67,35 @@
     <div class="brand">ENIGMA STUDIO <small>ADMIN</small> <span class="mode" id="modeBadge"></span></div>
     <div class="top-actions">
       <span id="whoami"></span>
-      <a class="btn" href="/" target="_blank" rel="noopener">Lihat situs</a>
-      <button type="button" class="btn hidden" id="logoutBtn">Keluar</button>
+      <a class="btn" href="/" target="_blank" rel="noopener">View site</a>
+      <button type="button" class="btn hidden" id="logoutBtn">Log out</button>
     </div>
   </div>
 </header>
 
 <section class="wrap login" id="loginView">
   <form id="loginForm" novalidate>
-    <h1>Masuk ke panel</h1>
-    <div class="msg info hidden" id="demoInfo">Supabase belum diatur di <code>js/config.js</code>, jadi panel berjalan dalam <strong>mode demo</strong>. Perubahan hanya tersimpan di browser ini dan tidak terlihat pengunjung lain.</div>
+    <h1>Log in to the panel</h1>
+    <div class="msg info hidden" id="demoInfo">Supabase is not set up in <code>js/config.js</code>, so the panel runs in <strong>demo mode</strong>. Changes are saved only in this browser and other visitors do not see them.</div>
     <label class="f"><span>Email</span><input id="loginEmail" type="email" autocomplete="username" required></label>
     <label class="f"><span>Password</span><input id="loginPass" type="password" autocomplete="current-password" required></label>
     <div class="msg err hidden" id="loginErr" role="alert"></div>
-    <button type="submit" class="btn btn-solid" id="loginBtn" style="min-height:50px">Masuk</button>
-    <button type="button" class="btn hidden" id="demoBtn">Coba mode demo</button>
+    <button type="submit" class="btn btn-solid" id="loginBtn" style="min-height:50px">Log in</button>
+    <button type="button" class="btn hidden" id="demoBtn">Try demo mode</button>
   </form>
 </section>
 
 <div class="wrap layout hidden" id="appView">
-  <nav class="side" id="sideNav" aria-label="Bagian"></nav>
+  <nav class="side" id="sideNav" aria-label="Sections"></nav>
   <main class="panel" id="panel"></main>
 </div>
 
-<div class="savebar" id="saveBar" role="region" aria-label="Simpan perubahan">
+<div class="savebar" id="saveBar" role="region" aria-label="Save changes">
   <div class="wrap">
-    <span id="saveMsg">Ada perubahan yang belum disimpan.</span>
+    <span id="saveMsg">You have unsaved changes.</span>
     <span style="display:flex;gap:10px;flex-wrap:wrap">
-      <button type="button" class="ghost" id="discardBtn">Batalkan</button>
-      <button type="button" class="primary" id="saveBtn">Simpan &amp; terbitkan</button>
+      <button type="button" class="ghost" id="discardBtn">Discard</button>
+      <button type="button" class="primary" id="saveBtn">Save &amp; publish</button>
     </span>
   </div>
 </div>

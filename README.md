@@ -2,7 +2,7 @@
 
 Website commission Enigma Studio dengan panel admin di `/enigma-artist`. Admin login dengan email dan password, lalu bisa:
 
-- melihat dan mengelola **request masuk** dari form di halaman utama (status: baru, sudah dibalas, diterima, ditolak)
+- melihat dan mengelola **request masuk** dari form di halaman utama (status: New, Replied, Accepted, Declined)
 - mengubah link kontak Discord, X/Twitter, email, dan link tombol **Open Trello board**
 - mengubah harga ilustrasi, model art, rig, paket, diskon bundle, dan add-on
 - mengubah status buka/tutup, tagline, data tim, antrean **Where's my file?**, ToS, FAQ, toggles, dan galeri
@@ -76,8 +76,9 @@ insert into public.admins (email) values ('admin2@contoh.com');
 
 ## Memakai panel admin
 
-- **Request masuk:** semua kiriman form di halaman Contact tampil di sini. Ganti status atau hapus langsung, tanpa tombol Simpan.
-- **Bagian lain:** ubah isinya, lalu tekan **Simpan & terbitkan**. Pengunjung melihat isi baru saat membuka atau memuat ulang halaman. Tidak perlu deploy ulang.
+- Panel admin memakai bahasa Inggris.
+- **Requests:** semua kiriman form di halaman Request Form tampil di sini. Ganti status atau hapus langsung, tanpa tombol Save.
+- **Bagian lain:** ubah isinya, lalu tekan **Save & publish**. Pengunjung melihat isi baru saat membuka atau memuat ulang halaman. Tidak perlu deploy ulang.
 - **Backup:** unduh file JSON sebelum perubahan besar.
  
 ## Catatan
