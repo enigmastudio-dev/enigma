@@ -81,17 +81,15 @@
     if (!$("teamGrid")) return;
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
-      return '<article class="member"><div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
+      var tab = galFor(k === "x" ? "v" : "i", k).length ? (k === "x" ? "v" : "i") : galFor("v", k).length ? "v" : galFor("i", k).length ? "i" : "";
+      return '<article class="member' + (tab ? " has-link" : "") + '">' + (tab ? '<a class="member-link" href="' + galHref(tab, k) + '" aria-label="See ' + esc(title(n)) + "'s work\"></a>" : "") + '<div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
         (sampleOf(k) ? (isVid(sampleOf(k)) ? vidTag(sampleOf(k), "member-img", title(n) + " rig demo") : '<img class="member-img' + (/model-sheet/.test(sampleOf(k)) ? " sheet" : "") + '" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">') : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
         '<span class="slots">' + esc(m.slots) + '</span></div>' +
         '<div class="member-body"><div style="display:grid;gap:4px"><span class="member-name"><span style="color:' + COLOR[k] + '">' + esc(n.charAt(0)) + '</span>' + esc(n.slice(1)) + '</span>' +
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
         '<p class="member-bio">' + esc(m.bio) + '</p>' +
         '<div class="tags">' + tags(m.tags).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
-        '<div class="member-cta">' + (function () {
-          var tab = galFor(k === "x" ? "v" : "i", k).length ? (k === "x" ? "v" : "i") : galFor("v", k).length ? "v" : galFor("i", k).length ? "i" : "";
-          return tab ? '<a class="btn" style="border-radius:12px" href="' + galHref(tab, k) + '">See ' + esc(title(n)) + "'s work</a>" : "";
-        })() +
+        '<div class="member-cta">' +
         '<a class="btn btn-solid" style="border-radius:12px" href="/contact#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></div></article>';
     }).join("");
   }

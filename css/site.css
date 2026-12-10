@@ -665,3 +665,7 @@ html.vt-theme::view-transition-new(root){z-index:2}
 .gal-chip:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .gal-chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .member-cta{display:grid;gap:8px;margin-top:auto}
+/* whole team card opens the artist's gallery; Price button stays on top */
+.member-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.member-link:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
+.member.has-link .member-cta{position:relative;z-index:2}
