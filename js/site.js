@@ -497,6 +497,25 @@
     $("formDone").classList.add("hidden"); $("requestForm").classList.remove("hidden");
   });
 
+  /* ---------- twinkling stars ----------
+     A few small stars over the static starfield, each with its own rhythm and delay,
+     so they never blink together. Skipped when the visitor asks for reduced motion. */
+  (function () {
+    if (!document.body.hasAttribute("data-page") || document.querySelector(".twinkles")) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div");
+    box.className = "twinkles"; box.setAttribute("aria-hidden", "true");
+    var n = Math.min(60, Math.max(18, Math.round(innerWidth * innerHeight / 22000)));
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    for (var i = 0; i < n; i++) {
+      var d = rnd(2.4, 8), size = rnd(1, 2.4), el = document.createElement("i");
+      el.style.cssText = "left:" + rnd(0, 100).toFixed(2) + "%;top:" + rnd(0, 100).toFixed(2) + "%;width:" + size.toFixed(1) + "px;height:" + size.toFixed(1) + "px;" +
+        "--peak:" + rnd(0.45, 0.95).toFixed(2) + ";animation-duration:" + d.toFixed(2) + "s;animation-delay:-" + rnd(0, d).toFixed(2) + "s";
+      box.appendChild(el);
+    }
+    document.body.appendChild(box);
+  })();
+
   /* ---------- background music ----------
      Browsers block sound until the visitor interacts with the page, so music starts on the
      first click or key press (or right away if the browser allows it). The choice and the

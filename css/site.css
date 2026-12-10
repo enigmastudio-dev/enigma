@@ -542,10 +542,9 @@ video.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cov
 /* page titles sit closer to the header: the first section of each page gets a shorter top gap */
 main > section.section:first-child,main > section:first-child > .section{padding-top:clamp(20px,2.5vw,36px)}
 
-/* gentle twinkle: the two star layers fade a little, out of step, so some stars dim while others brighten */
-body[data-page]{--so:.7}
-:root[data-theme="light"] body[data-page]{--so:.385}
-@keyframes twinkle{0%,100%{opacity:var(--so)}50%{opacity:calc(var(--so) * .45)}}
-body[data-page]::before{animation:twinkle 5.5s ease-in-out infinite}
-body[data-page]::after{animation:twinkle 3.8s ease-in-out -1.9s infinite}
-@media (prefers-reduced-motion:reduce){body[data-page]::before,body[data-page]::after{animation:none}}
+/* twinkling stars: small dots placed by site.js, each with its own duration and delay; the tiled star layers stay still */
+.twinkles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.twinkles i{position:absolute;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 4px rgba(255,255,255,.6);animation:twinkle-dot ease-in-out infinite}
+:root[data-theme="light"] .twinkles i{background:var(--accent);box-shadow:none}
+@keyframes twinkle-dot{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--peak,.8);transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.twinkles{display:none}}
