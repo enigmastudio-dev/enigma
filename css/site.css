@@ -647,3 +647,10 @@ html.lb-open{overflow:hidden}
 .float-contact i{width:40px;height:40px;border-width:1px}
 @media (min-width:601px){.float-contact b{font-size:11px}.contact-pop{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 76px)}}
 @media (max-width:600px){.contact-pop{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 50px)}}
+
+/* theme switch spreading from the theme button (site.js): during it the page is one snapshot */
+html.vt-theme :is(main,.footer,header,.float-contact,.theme-btn){view-transition-name:none}
+html.vt-theme *,html.vt-theme *::before,html.vt-theme *::after{transition:none!important}
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-theme::view-transition-old(root){z-index:1}
+html.vt-theme::view-transition-new(root){z-index:2}

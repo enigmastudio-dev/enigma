@@ -32,12 +32,29 @@
     $("themeBtn").innerHTML = light ? MOON : SUN;
     $("themeBtn").setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
   }
+  // Theme switch: the new theme spreads out in a circle from the theme button.
+  // Uses a view transition where the browser has one; otherwise (or with reduced motion) it switches at once.
+  var themeBusy = false;
   $("themeBtn").addEventListener("click", function () {
-    var light = document.documentElement.getAttribute("data-theme") === "light";
-    var next = light ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("enigma-theme", next); } catch (e) {}
-    paintThemeBtn();
+    var root = document.documentElement, btn = $("themeBtn");
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    var apply = function () {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("enigma-theme", next); } catch (e) {}
+      paintThemeBtn();
+    };
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || still || themeBusy) { apply(); return; }
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    themeBusy = true;
+    root.classList.add("vt-theme");                      // one whole-page snapshot, no CSS colour fades inside it
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + far + "px at " + x + "px " + y + "px)"] },
+        { duration: 900, easing: "cubic-bezier(.45,0,.25,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () {});
+    vt.finished.finally(function () { root.classList.remove("vt-theme"); themeBusy = false; });
   });
 
   /* ---------- static-ish sections ---------- */
