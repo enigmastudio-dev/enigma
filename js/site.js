@@ -505,7 +505,7 @@
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var box = document.createElement("div");
     box.className = "twinkles"; box.setAttribute("aria-hidden", "true");
-    var n = Math.min(60, Math.max(18, Math.round(innerWidth * innerHeight / 22000)));
+    var n = Math.min(60, Math.max(14, Math.round(innerWidth * innerHeight / (innerWidth <= 600 ? 44000 : 22000))));
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     for (var i = 0; i < n; i++) {
       var d = rnd(2.4, 8), size = rnd(1, 2.4), el = document.createElement("i");
@@ -588,6 +588,20 @@
     navBtn.textContent = open ? "Close" : "Menu";
   });
 
+  /* ---------- contact button stays out of the hero ----------
+     On phones the round contact button would sit on top of the hero illustration,
+     so it waits until the hero has scrolled away (the CSS limits this to small screens). */
+  var heroObs = null;
+  function watchHeroFab() {
+    if (heroObs) { heroObs.disconnect(); heroObs = null; }
+    var hero = document.querySelector("main .hero");
+    document.body.classList.toggle("in-hero", !!hero);
+    if (!hero || !("IntersectionObserver" in window)) { document.body.classList.remove("in-hero"); return; }
+    heroObs = new IntersectionObserver(function (en) { document.body.classList.toggle("in-hero", en[0].isIntersecting); });
+    heroObs.observe(hero);
+  }
+  watchHeroFab();
+
   /* ---------- soft navigation ----------
      Internal links swap the page content in place instead of loading a new document,
      so the background music keeps playing without a break. The slide direction follows
@@ -620,6 +634,7 @@
       if (push) { try { history.pushState({ soft: 1 }, "", url.pathname + url.search + url.hash); } catch (e) {} }
       st = { gal: document.body.dataset.gal || "v", svc: "ill", art: "a", tier: 1, add: {}, faq: 0 }; es = null;
       if (C) renderAll();
+      watchHeroFab();
       var target = url.hash && document.getElementById(url.hash.slice(1));
       if (target && !/^#artist-/.test(url.hash)) target.scrollIntoView(); else window.scrollTo(0, 0);
       var h = document.querySelector("main h1");

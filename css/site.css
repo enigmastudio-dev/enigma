@@ -548,3 +548,18 @@ main > section.section:first-child,main > section:first-child > .section{padding
 :root[data-theme="light"] .twinkles i{background:var(--accent);box-shadow:none}
 @keyframes twinkle-dot{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--peak,.8);transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.twinkles{display:none}}
+
+/* calmer home screen on phones */
+@media (max-width:600px){
+  /* header buttons: outlined like Menu, so the CTA is the only solid white block */
+  .theme-btn{background:transparent;color:var(--hi);border:1px solid var(--border-strong)}
+  .music-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* the name is already in the logo: a smaller title lets the tagline lead */
+  .hero h1{font-size:clamp(28px,8.6vw,34px);line-height:1.15}
+  /* soft veil behind the hero text so stars don't sit between letters */
+  .hero-copy::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 90% at 40% 50%,var(--bg) 55%,transparent 100%);opacity:.9}
+  /* the contact button waits until the hero has scrolled away */
+  .float-contact{transition:opacity .25s,transform .25s}
+  body.in-hero .float-contact{opacity:0;transform:translateY(12px);pointer-events:none}
+}
