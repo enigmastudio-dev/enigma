@@ -127,8 +127,7 @@
     },
     faq: function () { return '<h2>FAQ</h2>' + list("faq", function (p) { return inp("Question", p + ".q") + area("Answer", p + ".a", 3); }, "faq", "Add question"); },
     galeri: function () {
-      var row = function (p) { return '<div class="grid2">' + inp("Title", p + ".title") + sel("Artist", p + ".artist", artists(true)) + inp("Picture link (required, pieces without one are hidden)", p + ".img", { ph: "https://... or /assets/gallery/..." }) + '</div>' + chk("Rigged by " + esc(tName("x")), p + ".rig") +
-        (p.indexOf("gallery.i") === 0 ? chk("Full width, on its own at the bottom", p + ".banner") : ""); };
+      var row = function (p) { return '<div class="grid2">' + inp("Title", p + ".title") + sel("Artist", p + ".artist", artists(true)) + inp("Picture link (required, pieces without one are hidden)", p + ".img", { ph: "https://... or /assets/gallery/..." }) + '</div>' + chk("Rigged by " + esc(tName("x")), p + ".rig"); };
       return '<h2>Gallery</h2><p class="hint">Picture links can come from any image host (for example Imgur or Supabase Storage).</p>' +
         '<div class="box"><h3>VTuber tab</h3>' + list("gallery.v", row, "gal", "Add piece") + '</div><div class="box"><h3>Illustrations tab</h3>' + list("gallery.i", row, "gal", "Add piece") + '</div>';
     },

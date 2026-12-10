@@ -84,8 +84,6 @@
     }
     if (!$("galGrid")) return;
     var items = galItems(st.gal), other = st.gal === "v" ? "i" : "v";
-    // illustrations marked "banner" close the tab: alone on the last row, edge to edge
-    if (st.gal === "i") items = items.filter(function (g) { return !g.banner; }).concat(items.filter(function (g) { return g.banner; }));
     if (!items.length) {
       $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : "Illustrations coming soon.") + '</p>' +
         (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
@@ -95,9 +93,8 @@
       var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
       var img = safeImg(g.img);
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by)
-        : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2&&!this.closest(\'.banner\'))this.closest(\'figure\').classList.add(\'wide\')">';
-      var banner = st.gal === "i" && g.banner && !isVid(img);
-      return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : banner ? ' class="banner"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
+        : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">';
+      return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
         (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });

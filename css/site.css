@@ -625,16 +625,8 @@ html.lb-open{overflow:hidden}
 @media (hover:hover){
   .gal-grid figure:hover{z-index:2;transform:translateY(-10px) scale(1.06)}
   .gal-grid figure:hover .gal-box{border-color:var(--accent-text);box-shadow:0 28px 50px -16px rgba(0,0,0,.7),0 0 0 1px var(--accent-text),0 14px 40px -10px color-mix(in srgb,var(--accent) 75%,transparent)}
-  .gal-grid:has(figure:not(.banner):hover) figure:not(:hover){transform:scale(.96);filter:blur(2.5px);opacity:.6}
-  .gal-grid figure.banner:hover{transform:none}
-  .gal-grid figure.banner:hover .gal-box{box-shadow:none}
+  .gal-grid:has(figure:hover) figure:not(:hover){transform:scale(.96);filter:blur(2.5px);opacity:.6}
   .v-main figure:hover{transform:translateY(-6px) scale(1.02)}
   .v-main:has(figure:hover) figure:not(:hover){transform:scale(.98)}
 }
 @media (prefers-reduced-motion:reduce){.gal-grid figure{transition:none}}
-
-/* illustrations: a "banner" piece sits alone on the last row, running to both screen edges */
-.gal-grid figure.banner{grid-column:1/-1;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);margin-top:clamp(12px,3vw,40px)}
-.gal-grid figure.banner .gal-box{aspect-ratio:auto!important;height:auto!important;border:0;border-radius:0;background:transparent!important}
-.gal-grid figure.banner .gal-box img{width:100%;height:auto;object-fit:cover;display:block}
-.gal-grid figure.banner figcaption{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:max(16px,min(4vw,40px));box-sizing:border-box}

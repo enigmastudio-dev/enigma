@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 16,
+  contentVersion: 15,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -55,7 +55,7 @@ window.ENIGMA_DEFAULT = {
     ] }
   },
   // Fields changed on saved list items at a version. An item is found by its img and changed
-  // only while its saved title still contains "when", if given (so an edit made in the admin panel stays).
+  // only while its saved title still contains "when" (so an edit made in the admin panel stays).
   // Saved list items moved to the front at a version, in this order (found by img); the rest keep their order.
   frontOnUpgrade: {
     14: { "gallery.i": ["/assets/gallery/axnons-christmas-snow-globe.webp", "/assets/gallery/comgi-high-roller.webp", "/assets/gallery/comgi-red-wine.webp", "/assets/gallery/comgi-cat-maid.webp"] }
@@ -65,8 +65,7 @@ window.ENIGMA_DEFAULT = {
     15: { "gallery.i": [["/assets/gallery/comgi-yellow-ribbons.webp", "/assets/gallery/axnons-christmas-snow-globe.webp"]] }
   },
   editOnUpgrade: {
-    13: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", when: "Three characters", set: { title: "Enigma Artists" } } ] },
-    16: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", set: { banner: true } } ] }   // Enigma Artists: full-width last row
+    13: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", when: "Three characters", set: { title: "Enigma Artists" } } ] }
   },
   prices: {
     currency: "$",
@@ -155,11 +154,11 @@ window.ENIGMA_DEFAULT = {
       { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
       { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
       { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
+      { title: "Enigma Artists", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
       { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
       { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
       { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" },
-      { title: "Pink & Blue", artist: "a", rig: false, img: "/assets/gallery/comgi-pink-embrace.webp" },
-      { title: "Enigma Artists", artist: "b", rig: false, banner: true, img: "/assets/gallery/axnons-team-group.webp" }
+      { title: "Pink & Blue", artist: "a", rig: false, img: "/assets/gallery/comgi-pink-embrace.webp" }
     ]
   },
   queue: [
