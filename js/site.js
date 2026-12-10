@@ -88,11 +88,47 @@
         '<span class="member-role">' + esc(m.role) + '</span></div>' +
         '<p class="member-bio">' + esc(m.bio) + '</p>' +
         '<div class="tags">' + tags(m.tags).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
-        '<a class="btn btn-solid" style="border-radius:12px" href="/contact#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></article>';
+        '<div class="member-cta">' + (function () {
+          var tab = galFor(k === "x" ? "v" : "i", k).length ? (k === "x" ? "v" : "i") : galFor("v", k).length ? "v" : galFor("i", k).length ? "i" : "";
+          return tab ? '<a class="btn" style="border-radius:12px" href="' + galHref(tab, k) + '">See ' + esc(title(n)) + "'s work</a>" : "";
+        })() +
+        '<a class="btn btn-solid" style="border-radius:12px" href="/contact#artist-' + k + '">' + "Price with " + esc(title(n)) + '</a></div></div></article>';
     }).join("");
   }
 
   // only pieces with an image are shown; a tab without any points to the other tab
+  /* ---------- gallery by artist ----------
+     ?artist=<name> on a gallery page shows one artist's pieces. The rigger's pieces are
+     everything they rigged. Chips above the grid switch artist; the tabs keep the choice. */
+  var ARTISTS = ["a", "b", "c", "x"];
+  function artistSlug(k) { return String((C.team[k] && C.team[k].name) || k).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+  function artistFromUrl() {
+    var q = (new URLSearchParams(location.search).get("artist") || "").toLowerCase();
+    if (!q) return "";
+    for (var i = 0; i < ARTISTS.length; i++) if (artistSlug(ARTISTS[i]) === q || ARTISTS[i] === q) return ARTISTS[i];
+    return "";
+  }
+  function byArtist(g, k) { return k === "x" ? (g.artist === "x" || !!g.rig) : g.artist === k; }
+  function galFor(tab, k) { return galItems(tab).filter(function (g) { return !k || byArtist(g, k); }); }
+  function galHref(tab, k) { return (tab === "i" ? "/gallery-illustrations" : "/gallery") + (k ? "?artist=" + artistSlug(k) : ""); }
+  function renderGalFilter(k) {
+    var box = $("galFilter"); if (!box) return;
+    var who = ARTISTS.filter(function (a) { return galFor("i", a).length || galFor("v", a).length; });
+    box.innerHTML = '<button type="button" class="gal-chip" data-artist="" aria-pressed="' + !k + '">All</button>' + who.map(function (a) {
+      return '<button type="button" class="gal-chip" data-artist="' + a + '" aria-pressed="' + (a === k) + '"><i class="dot" style="background:' + COLOR[a] + '"></i>' + esc(title(nameOf(a))) + '</button>';
+    }).join("");
+    document.querySelectorAll('.tabs a[href^="/gallery"]').forEach(function (t) {
+      t.setAttribute("href", galHref(/illustrations/.test(t.getAttribute("href")) ? "i" : "v", k));
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("#galFilter .gal-chip"); if (!c) return;
+    var k = c.dataset.artist, u = new URL(location.href);
+    if (k) u.searchParams.set("artist", artistSlug(k)); else u.searchParams.delete("artist");
+    try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (err) {}
+    renderGallery();
+  });
+
   function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
   function renderGallery() {
     // while the VTuber tab is empty, links to the gallery open the illustrations tab
@@ -100,7 +136,15 @@
       document.querySelectorAll('a[href="/gallery"]').forEach(function (a) { if (!a.closest(".tabs")) a.setAttribute("href", "/gallery-illustrations"); });
     }
     if (!$("galGrid")) return;
-    var items = galItems(st.gal), other = st.gal === "v" ? "i" : "v";
+    var ak = artistFromUrl(), other = st.gal === "v" ? "i" : "v";
+    var items = galFor(st.gal, ak);
+    renderGalFilter(ak);
+    if (!items.length && ak) {
+      var there = galFor(other, ak).length;
+      $("galGrid").innerHTML = '<div class="gal-empty"><p>No ' + (st.gal === "v" ? "VTuber models" : "illustrations") + " by " + esc(title(nameOf(ak))) + ' yet.</p>' +
+        (there ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + esc(title(nameOf(ak))) + "'s " + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+      return;
+    }
     if (!items.length) {
       $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : "Illustrations coming soon.") + '</p>' +
         (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
