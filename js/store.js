@@ -39,6 +39,19 @@
         o[k] = clone(d[k]);
       });
     });
+    // DEF.addOnUpgrade: items appended to a saved list once, skipping any whose img is already there
+    var adds = DEF.addOnUpgrade || {};
+    Object.keys(adds).forEach(function (v) {
+      if (saved >= +v) return;
+      Object.keys(adds[v]).forEach(function (path) {
+        var keys = path.split("."), o = out;
+        for (var i = 0; i < keys.length - 1; i++) o = o[keys[i]] = o[keys[i]] || {};
+        var k = keys[keys.length - 1], list = Array.isArray(o[k]) ? o[k] : (o[k] = []);
+        adds[v][path].forEach(function (item) {
+          if (!list.some(function (x) { return x && x.img === item.img; })) list.push(clone(item));
+        });
+      });
+    });
     out.contentVersion = DEF.contentVersion;
     return out;
   }

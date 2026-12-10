@@ -20,7 +20,7 @@ window.ENIGMA_DEFAULT = {
     tosUrl: ""
   },
   team: {
-    a: { name: "COMGI", role: "Illustrator", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color" },
+    a: { name: "COMGI", role: "Illustrator", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color", sample: "/assets/gallery/comgi-high-roller.webp" },
     b: { name: "AXNONS", role: "Illustrator", slots: "2 slots open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow", sample: "/assets/gallery/axnons-christmas-snow-globe.webp" },
     c: { name: "MANDALU", role: "Illustrator", slots: "2 slots open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses" },
     x: { name: "DYRAVE", role: "Live2D Rigger", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS", sample: "/assets/gallery/dyrave-vivi-rig.mp4" }
@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 11,
+  contentVersion: 12,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -40,7 +40,19 @@ window.ENIGMA_DEFAULT = {
     8: ["gallery.i?Character File card"],                                                       // first real piece (Axnons); replaces the untouched sample list
     9: ["gallery.v?Rig only"],                                                                  // first VTuber piece (Comgi); replaces the untouched sample list
     10: ["toggles.items?Blush"],                                                                // real toggle examples (Vivi); replaces the untouched sample list
-    11: ["contact.email?artstd", "contact.twitterHandle", "contact.twitterUrl"]               // studio email and X: enigmvstudio
+    11: ["contact.email?artstd", "contact.twitterHandle", "contact.twitterUrl"],              // studio email and X: enigmvstudio
+    12: ["team.a.sample"]                                                                       // Comgi's card photo: High Roller
+  },
+  // Items added to a saved list at a version, without touching what the admin already has.
+  // Each item is added once, at the end, unless the list already holds the same img.
+  addOnUpgrade: {
+    12: { "gallery.i": [                                                                        // Comgi's portfolio
+      { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
+      { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
+      { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
+      { title: "Yellow Ribbons", artist: "a", rig: false, img: "/assets/gallery/comgi-yellow-ribbons.webp" },
+      { title: "Pink & Blue", artist: "a", rig: false, img: "/assets/gallery/comgi-pink-embrace.webp" }
+    ] }
   },
   prices: {
     currency: "$",
@@ -128,7 +140,12 @@ window.ENIGMA_DEFAULT = {
       { title: "Group piece · Three characters", artist: "b", rig: false, img: "/assets/gallery/axnons-team-group.webp" },
       { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
       { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
-      { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" }
+      { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" },
+      { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
+      { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
+      { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
+      { title: "Yellow Ribbons", artist: "a", rig: false, img: "/assets/gallery/comgi-yellow-ribbons.webp" },
+      { title: "Pink & Blue", artist: "a", rig: false, img: "/assets/gallery/comgi-pink-embrace.webp" }
     ]
   },
   queue: [
