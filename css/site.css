@@ -564,3 +564,7 @@ main > section.section:first-child,main > section:first-child > .section{padding
   .float-contact{transition:opacity .25s,transform .25s}
   body.in-hero .float-contact{opacity:0;transform:translateY(12px);pointer-events:none}
 }
+/* phones: the team art runs edge to edge, left and right */
+@media (max-width:700px){
+  .hero-art .hero-team,.hero-art::after{width:calc(100% + 2 * var(--off))}
+}
