@@ -52,6 +52,20 @@
         });
       });
     });
+    // DEF.editOnUpgrade: change fields of saved list items, found by img, while the old title is still there
+    var edits = DEF.editOnUpgrade || {};
+    Object.keys(edits).forEach(function (v) {
+      if (saved >= +v) return;
+      Object.keys(edits[v]).forEach(function (path) {
+        var o = out; path.split(".").forEach(function (k) { o = o && o[k]; });
+        if (!Array.isArray(o)) return;
+        edits[v][path].forEach(function (e) {
+          o.forEach(function (x) {
+            if (x && x.img === e.img && String(x.title || "").indexOf(e.when) >= 0) Object.keys(e.set).forEach(function (k) { x[k] = e.set[k]; });
+          });
+        });
+      });
+    });
     out.contentVersion = DEF.contentVersion;
     return out;
   }
