@@ -66,6 +66,19 @@
         });
       });
     });
+    // DEF.frontOnUpgrade: move saved list items (found by img) to the front, in the given order
+    var fronts = DEF.frontOnUpgrade || {};
+    Object.keys(fronts).forEach(function (v) {
+      if (saved >= +v) return;
+      Object.keys(fronts[v]).forEach(function (path) {
+        var keys = path.split("."), o = out;
+        for (var i = 0; i < keys.length - 1; i++) o = o && o[keys[i]];
+        var k = keys[keys.length - 1]; if (!o || !Array.isArray(o[k])) return;
+        var list = o[k], head = [];
+        fronts[v][path].forEach(function (img) { var j = list.findIndex(function (x) { return x && x.img === img; }); if (j >= 0) head.push(list.splice(j, 1)[0]); });
+        o[k] = head.concat(list);
+      });
+    });
     out.contentVersion = DEF.contentVersion;
     return out;
   }
