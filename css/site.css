@@ -669,3 +669,12 @@ html.vt-theme::view-transition-new(root){z-index:2}
 .member-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .member-link:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
 .member.has-link .member-cta{position:relative;z-index:2}
+/* artist chips: only the grid slides, same timing as page navigation */
+html.vt-gal #galGrid{view-transition-name:gal-grid}
+html:active-view-transition-type(gal-forward,gal-back)::view-transition-old(*),
+html:active-view-transition-type(gal-forward,gal-back)::view-transition-new(*),
+html:active-view-transition-type(gal-forward,gal-back)::view-transition-group(*){animation:none}
+html:active-view-transition-type(gal-forward)::view-transition-old(gal-grid){animation:vt-out-left .18s cubic-bezier(.4,0,1,1) both}
+html:active-view-transition-type(gal-forward)::view-transition-new(gal-grid){animation:vt-in-right .24s cubic-bezier(0,0,.2,1) .16s both}
+html:active-view-transition-type(gal-back)::view-transition-old(gal-grid){animation:vt-out-right .18s cubic-bezier(.4,0,1,1) both}
+html:active-view-transition-type(gal-back)::view-transition-new(gal-grid){animation:vt-in-left .24s cubic-bezier(0,0,.2,1) .16s both}

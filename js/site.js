@@ -123,8 +123,21 @@
     var c = e.target.closest && e.target.closest("#galFilter .gal-chip"); if (!c) return;
     var k = c.dataset.artist, u = new URL(location.href);
     if (k) u.searchParams.set("artist", artistSlug(k)); else u.searchParams.delete("artist");
-    try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (err) {}
-    renderGallery();
+    if (c.getAttribute("aria-pressed") === "true") return;
+    var chips = [].slice.call(document.querySelectorAll("#galFilter .gal-chip")),
+        from = chips.findIndex(function (x) { return x.getAttribute("aria-pressed") === "true"; }), to = chips.indexOf(c);
+    var update = function () {
+      try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (err) {}
+      renderGallery();
+      var imgs = [].slice.call(document.querySelectorAll("#galGrid img")).slice(0, 6);
+      imgs.forEach(function (i) { i.loading = "eager"; });
+      return Promise.race([Promise.all(imgs.map(function (i) { return i.decode().catch(function () {}); })), new Promise(function (r) { setTimeout(r, 300); })]);
+    };
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || !(window.ViewTransition && "types" in ViewTransition.prototype) || still) { update(); return; }
+    var root = document.documentElement; root.classList.add("vt-gal");
+    var vt = document.startViewTransition({ update: update, types: [to > from ? "gal-forward" : "gal-back"] });
+    vt.finished.finally(function () { root.classList.remove("vt-gal"); });
   });
 
   function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
