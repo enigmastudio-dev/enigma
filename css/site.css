@@ -538,3 +538,6 @@ video.member-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cov
 .tog-grid .tog-card{grid-template-rows:auto 1fr;align-content:stretch}
 .tog-grid .tog-card div:last-child{align-items:center;min-height:2.6em}
 @media (min-width:1100px){#priceNotes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* page titles sit closer to the header: the first section of each page gets a shorter top gap */
+main > section.section:first-child,main > section:first-child > .section{padding-top:clamp(20px,2.5vw,36px)}
