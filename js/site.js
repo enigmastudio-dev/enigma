@@ -592,14 +592,16 @@
      On phones (the CSS limits this) the round contact button would sit on top of the content,
      so it starts hidden, stays hidden while the visitor scrolls down, and comes back
      as soon as they scroll up a little. */
-  var fabY = window.scrollY, fabUp = 0;
+  var fabY = window.scrollY, fabUp = 0, fabDown = 0;
   function watchFab(reset) {
-    var y = window.scrollY;
+    var root = document.documentElement, max = root.scrollHeight - innerHeight;
+    var y = Math.min(Math.max(window.scrollY, 0), Math.max(max, 0));   // ignore the iPhone bounce past either end
     // a page too short to scroll keeps the button, or there would be no way to bring it back
-    if (reset === true) { document.body.classList.toggle("fab-hide", document.documentElement.scrollHeight > innerHeight + 40); fabY = y; fabUp = 0; return; }
+    if (reset === true) { document.body.classList.toggle("fab-hide", max > 40); fabY = y; fabUp = fabDown = 0; return; }
     var d = y - fabY; fabY = y;
-    if (d > 0) { fabUp = 0; document.body.classList.add("fab-hide"); }
-    else if (d < 0) { fabUp -= d; if (fabUp > 24 || y <= 0) document.body.classList.remove("fab-hide"); }
+    // small moves either way are ignored so the button doesn't flicker
+    if (d > 0) { fabUp = 0; fabDown += d; if (fabDown > 16) document.body.classList.add("fab-hide"); }
+    else if (d < 0) { fabDown = 0; fabUp -= d; if (fabUp > 24 || y <= 0) document.body.classList.remove("fab-hide"); }
   }
   window.addEventListener("scroll", watchFab, { passive: true });
   watchFab(true);

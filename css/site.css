@@ -562,8 +562,10 @@ main > section.section:first-child,main > section:first-child > .section{padding
   .hero-copy::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;pointer-events:none;
     background:radial-gradient(120% 90% at 40% 50%,var(--bg) 55%,transparent 100%);opacity:.9}
   /* the contact button hides while scrolling down and returns on scroll up (site.js) */
-  .float-contact{transition:opacity .25s,transform .25s}
-  body.fab-hide .float-contact{opacity:0;transform:translateY(12px);pointer-events:none}
+  /* coming back: a soft rise with a gentle settle; going away: a quicker, quiet sink */
+  .float-contact{transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+  body.fab-hide .float-contact{opacity:0;transform:translateY(24px) scale(.85);pointer-events:none;
+    transition:opacity .3s cubic-bezier(.4,0,1,1),transform .35s cubic-bezier(.4,0,1,1)}
 }
 /* phones: the team art runs edge to edge, left and right */
 @media (max-width:700px){
