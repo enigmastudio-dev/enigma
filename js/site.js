@@ -595,7 +595,8 @@
   var fabY = window.scrollY, fabUp = 0;
   function watchFab(reset) {
     var y = window.scrollY;
-    if (reset === true) { document.body.classList.add("fab-hide"); fabY = y; fabUp = 0; return; }
+    // a page too short to scroll keeps the button, or there would be no way to bring it back
+    if (reset === true) { document.body.classList.toggle("fab-hide", document.documentElement.scrollHeight > innerHeight + 40); fabY = y; fabUp = 0; return; }
     var d = y - fabY; fabY = y;
     if (d > 0) { fabUp = 0; document.body.classList.add("fab-hide"); }
     else if (d < 0) { fabUp -= d; if (fabUp > 24) document.body.classList.remove("fab-hide"); }
