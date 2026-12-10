@@ -61,7 +61,7 @@
         if (!Array.isArray(o)) return;
         edits[v][path].forEach(function (e) {
           o.forEach(function (x) {
-            if (x && x.img === e.img && String(x.title || "").indexOf(e.when) >= 0) Object.keys(e.set).forEach(function (k) { x[k] = e.set[k]; });
+            if (x && x.img === e.img && (!e.when || String(x.title || "").indexOf(e.when) >= 0)) Object.keys(e.set).forEach(function (k) { x[k] = e.set[k]; });
           });
         });
       });
