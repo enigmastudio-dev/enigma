@@ -516,15 +516,16 @@ body[data-gal="v"] .gal-grid .v-main figure.wide{max-width:none}
 /* team: a model sheet used as a card photo is cropped to its large portrait */
 .member-img.sheet{inset:auto;left:-75.6%;top:-11.8%;width:205%;height:auto;max-width:none;object-fit:fill}
 
-/* phones: queue stages stack; an empty stage is one thin row */
+/* phones: team cards and queue stages scroll sideways; the next card peeks in so it's clear there is more */
 @media (max-width:600px){
-  .board{overflow-x:visible}
-  .board-grid{grid-auto-flow:row;grid-auto-columns:auto;min-width:0;gap:10px}
-  .col:has(.q-empty){padding-block:12px}
-  .col:has(.q-empty) h3{color:var(--muted2)}
-  .col .q-empty{display:none}
+  .team-grid,.board{margin-inline:calc(-1 * max(16px,min(4vw,40px)));padding-inline:max(16px,min(4vw,40px));scroll-padding-inline:max(16px,min(4vw,40px));
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .team-grid::-webkit-scrollbar,.board::-webkit-scrollbar{display:none}
+  .team-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;gap:14px;padding-block:4px}
+  .team-grid > .member{scroll-snap-align:start}
+  .board-grid{grid-auto-columns:78vw;gap:12px}
+  .board-grid > .col{scroll-snap-align:start}
 }
-
 
 /* looping rig clips: keep their own shape, never cropped */
 .gal-box video{width:100%;height:100%;object-fit:cover;display:block}

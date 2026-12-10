@@ -588,18 +588,14 @@
     navBtn.textContent = open ? "Close" : "Menu";
   });
 
-  /* ---------- contact button stays out of the hero ----------
-     On phones the round contact button would sit on top of the hero illustration,
-     so it waits until the hero has scrolled away (the CSS limits this to small screens). */
-  var heroObs = null;
+  /* ---------- contact button waits for a small scroll on the home page ----------
+     At the top of the home page the round contact button would sit on the hero
+     illustration, so it shows once the visitor has scrolled a little (CSS limits this to phones). */
   function watchHeroFab() {
-    if (heroObs) { heroObs.disconnect(); heroObs = null; }
-    var hero = document.querySelector("main .hero");
-    document.body.classList.toggle("in-hero", !!hero);
-    if (!hero || !("IntersectionObserver" in window)) { document.body.classList.remove("in-hero"); return; }
-    heroObs = new IntersectionObserver(function (en) { document.body.classList.toggle("in-hero", en[0].isIntersecting); });
-    heroObs.observe(hero);
+    var on = !!document.querySelector("main .hero") && window.scrollY < 80;
+    document.body.classList.toggle("in-hero", on);
   }
+  window.addEventListener("scroll", watchHeroFab, { passive: true });
   watchHeroFab();
 
   /* ---------- soft navigation ----------
