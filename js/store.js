@@ -79,6 +79,20 @@
         o[k] = head.concat(list);
       });
     });
+    // DEF.swapOnUpgrade: two saved list items (found by img) trade places
+    var swaps = DEF.swapOnUpgrade || {};
+    Object.keys(swaps).forEach(function (v) {
+      if (saved >= +v) return;
+      Object.keys(swaps[v]).forEach(function (path) {
+        var o = out; path.split(".").forEach(function (k) { o = o && o[k]; });
+        if (!Array.isArray(o)) return;
+        swaps[v][path].forEach(function (pair) {
+          var at = function (img) { return o.findIndex(function (x) { return x && x.img === img; }); };
+          var i = at(pair[0]), j = at(pair[1]);
+          if (i >= 0 && j >= 0) { var t = o[i]; o[i] = o[j]; o[j] = t; }
+        });
+      });
+    });
     out.contentVersion = DEF.contentVersion;
     return out;
   }
