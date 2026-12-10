@@ -618,3 +618,15 @@ html.lb-open{overflow:hidden}
     cursor:url(../assets/cursor/click.png) 2 2,pointer;cursor:image-set(url(../assets/cursor/click.png) 1x,url(../assets/cursor/click@2x.png) 2x) 2 2,pointer}
   html :is(input:not([type="checkbox"],[type="radio"],[type="submit"],[type="button"],[type="range"],[type="color"],[type="file"]),textarea,[contenteditable="true"]){cursor:text}
 }
+/* gallery: the same pop as the team cards; the picture under the mouse lifts, the others shrink and blur.
+   The big VTuber sheets move less so they don't run into the side list. */
+.gal-grid figure{position:relative;transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s,opacity .3s}
+.gal-grid figure .gal-box{transition:box-shadow .3s,border-color .3s}
+@media (hover:hover){
+  .gal-grid figure:hover{z-index:2;transform:translateY(-10px) scale(1.06)}
+  .gal-grid figure:hover .gal-box{border-color:var(--accent-text);box-shadow:0 28px 50px -16px rgba(0,0,0,.7),0 0 0 1px var(--accent-text),0 14px 40px -10px color-mix(in srgb,var(--accent) 75%,transparent)}
+  .gal-grid:has(figure:hover) figure:not(:hover){transform:scale(.96);filter:blur(2.5px);opacity:.6}
+  .v-main figure:hover{transform:translateY(-6px) scale(1.02)}
+  .v-main:has(figure:hover) figure:not(:hover){transform:scale(.98)}
+}
+@media (prefers-reduced-motion:reduce){.gal-grid figure{transition:none}}
