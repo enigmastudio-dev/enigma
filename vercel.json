@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/admin",
+      "source": "/enigma-artist",
       "headers": [
         {
           "key": "X-Robots-Tag",

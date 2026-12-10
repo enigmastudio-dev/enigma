@@ -73,7 +73,7 @@ module.exports = async (req, res) => {
   ];
   const text = "New commission request from enigmvstudio.com\n\n" +
     rows.map(([k, v]) => k + ": " + v).join("\n\n") +
-    "\n\nAll requests are also listed in /admin.";
+    "\n\nAll requests are also listed in /enigma-artist.";
   const html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#16151c;max-width:620px">' +
     '<p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;color:#6E55F0;font-weight:bold">NEW COMMISSION REQUEST</p>' +
@@ -87,7 +87,7 @@ module.exports = async (req, res) => {
     "</table>" +
     '<p style="margin:18px 0 0;font-size:13px;color:#6b6878">' +
     (isEmail(f.contact) ? "Reply to this email to answer the client directly. " : "") +
-    "All requests are also listed in /admin.</p></div>";
+    "All requests are also listed in /enigma-artist.</p></div>";
 
   const payload = {
     from: process.env.NOTIFY_FROM || DEFAULT_FROM,

@@ -1,6 +1,6 @@
 # Enigma Studio · Website + Panel Admin (Vercel)
 
-Website commission Enigma Studio dengan panel admin di `/admin`. Admin login dengan email dan password, lalu bisa:
+Website commission Enigma Studio dengan panel admin di `/enigma-artist`. Admin login dengan email dan password, lalu bisa:
 
 - melihat dan mengelola **request masuk** dari form di halaman utama (status: baru, sudah dibalas, diterima, ditolak)
 - mengubah link kontak Discord, X/Twitter, email, dan link tombol **Open Trello board**
@@ -21,9 +21,9 @@ Hosting di **Vercel**, data dan login di **Supabase**. Selama Supabase belum ter
 | `toggles.html` | Expressions & toggles (`/toggles`) |
 | `tos.html` | Terms of Service dan FAQ dalam satu halaman (`/tos`). Alamat lama `/faq` dialihkan ke `/tos#faq` lewat `vercel.json` |
 | `contact.html` | Form request (`/contact`) |
-| `admin.html` | Panel admin (dibuka di `/admin`) |
+| `enigma-artist.html` | Panel admin (dibuka di `/enigma-artist`). Alamat lama `/admin` sudah tidak ada |
 | `api/config.js` | Vercel Function: membaca kunci Supabase dari Environment Variables |
-| `vercel.json` | Pengaturan Vercel (URL bersih, `/admin` tidak diindeks Google) |
+| `vercel.json` | Pengaturan Vercel (URL bersih, `/enigma-artist` tidak diindeks Google) |
 | `js/config.js` | Isian manual kunci Supabase, hanya kalau tidak memakai Vercel |
 | `js/content-default.js` | Isi awal / contoh |
 | `js/store.js`, `js/site.js`, `js/admin.js` | Logika situs, form, dan panel (`site.js` dipakai semua halaman publik dan hanya mengisi bagian yang ada di halaman itu) |
@@ -66,7 +66,7 @@ Jangan pernah menaruh kunci **service_role** di file situs. Kunci anon aman dipa
 1. Di Supabase buka **SQL Editor → New query**, tempel isi `supabase/setup.sql`, ganti email di bagian paling bawah dengan email admin, lalu **Run**.
 2. Buka **Authentication → Users → Add user**. Buat user dengan email yang sama dan password yang kuat (centang auto-confirm jika ada).
 3. Di pengaturan Authentication, **matikan pendaftaran user baru** supaya orang lain tidak bisa membuat akun sendiri.
-4. Buka `https://domainkamu.vercel.app/admin`, login, dan cek label di kiri atas sudah berbunyi **LIVE · Supabase**.
+4. Buka `https://www.enigmvstudio.com/enigma-artist`, login, dan cek label di kiri atas sudah berbunyi **LIVE · Supabase**.
 
 Untuk menambah admin lain: buat user baru di Supabase lalu jalankan
 
@@ -90,6 +90,7 @@ insert into public.admins (email) values ('admin2@contoh.com');
 
 ## SEO, preview link, dan domain
 
+- `robots.txt` sengaja tidak menyebut alamat panel admin supaya alamatnya tidak terbaca orang; halaman admin tetap tidak diindeks lewat tag `noindex` dan header `X-Robots-Tag`.
 - `robots.txt`, `sitemap.xml`, dan `404.html` ada di akar folder. `assets/og.jpg` dipakai sebagai gambar preview saat link dibagikan, `assets/favicon-32.png` dan `assets/apple-touch-icon.png` sebagai ikon tab.
 - Semua link internal memakai alamat bersih (`/team`, `/contact`, ...). Urutan menu: Home, Our Team, Gallery, Toggles, Request Form, Queue, ToS & FAQ. Halaman Price sudah dihapus karena harga dan estimasi ada di Request Form; `/prices` dialihkan ke `/contact` lewat `vercel.json`. Kartu "Before you book" (isi `priceNotes`, diubah di panel admin) tampil di bawah form Request. `cleanUrls` di `vercel.json` mengalihkan alamat lama `.html` ke alamat bersih.
 - Alamat lengkap `https://www.enigmvstudio.com` tertulis di tag canonical, og:url, og:image (semua halaman publik), `robots.txt`, dan `sitemap.xml`. `enigmvstudio.com` dialihkan Vercel ke `www`. Kalau domain berganti, ganti alamat itu di semua tempat tersebut.
@@ -108,7 +109,7 @@ Setiap request yang berhasil tersimpan juga dikirim ke inbox studio lewat `api/n
 - `NOTIFY_TO` (opsional) inbox tujuan. Bawaan: enigmvstudio@gmail.com.
 - `NOTIFY_FROM` (opsional) alamat pengirim di domain yang sudah diverifikasi di Resend. Bawaan: request@enigmvstudio.com. Kalau domain belum terverifikasi, fungsi mencoba pengirim uji Resend (onboarding@resend.dev), yang hanya bisa mengirim ke email pemilik akun Resend.
 - Kalau klien menulis email di kolom kontak, tombol Reply di Gmail langsung membalas ke klien.
-- Kalau email gagal terkirim, request tetap tersimpan dan tampil di /admin. Penyebab gagal terlihat di log fungsi di dashboard Vercel.
+- Kalau email gagal terkirim, request tetap tersimpan dan tampil di /enigma-artist. Penyebab gagal terlihat di log fungsi di dashboard Vercel.
 
 
 ## Klip video di galeri
