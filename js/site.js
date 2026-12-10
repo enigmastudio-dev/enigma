@@ -599,7 +599,7 @@
     if (reset === true) { document.body.classList.toggle("fab-hide", document.documentElement.scrollHeight > innerHeight + 40); fabY = y; fabUp = 0; return; }
     var d = y - fabY; fabY = y;
     if (d > 0) { fabUp = 0; document.body.classList.add("fab-hide"); }
-    else if (d < 0) { fabUp -= d; if (fabUp > 24) document.body.classList.remove("fab-hide"); }
+    else if (d < 0) { fabUp -= d; if (fabUp > 24 || y <= 0) document.body.classList.remove("fab-hide"); }
   }
   window.addEventListener("scroll", watchFab, { passive: true });
   watchFab(true);
@@ -663,6 +663,7 @@
   function renderAll() {
     applyPick();
     renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
+    if (window.scrollY === 0) watchFab(true);   // page height may have changed now the content is in
   }
 
   $("year").textContent = new Date().getFullYear();
