@@ -498,6 +498,19 @@
     $("formDone").classList.add("hidden"); $("requestForm").classList.remove("hidden");
   });
 
+  /* ---------- estimate card position ----------
+     Side by side, the estimate sits next to the form. Once the form wraps under it
+     (phones, small tablets), the card moves down to just above Send request. */
+  function placeEstCard() {
+    var card = $("estCard"), form = $("requestForm"), side = document.querySelector(".contact-side"), row = $("submitRow");
+    if (!card || !form || !side || !row) return;
+    var stacked = form.offsetTop > side.offsetTop + 5;
+    if (stacked && card.parentNode !== form) form.insertBefore(card, row);
+    else if (!stacked && card.parentNode !== side) side.appendChild(card);
+  }
+  var estRaf = 0;
+  window.addEventListener("resize", function () { cancelAnimationFrame(estRaf); estRaf = requestAnimationFrame(placeEstCard); });
+
   /* ---------- full screen viewer for gallery art ----------
      Tap or click a gallery picture to see it full screen. Arrows, the keyboard
      (left/right, Esc) and a sideways swipe move through the pictures on the page. */
@@ -741,7 +754,7 @@
 
   function renderAll() {
     applyPick();
-    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate();
+    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate(); placeEstCard();
     if (window.scrollY === 0) watchFab(true);   // page height may have changed now the content is in
   }
 

@@ -630,3 +630,6 @@ html.lb-open{overflow:hidden}
   .v-main:has(figure:hover) figure:not(:hover){transform:scale(.98)}
 }
 @media (prefers-reduced-motion:reduce){.gal-grid figure{transition:none}}
+
+/* estimate card moved into the form (narrow screens, see placeEstCard in site.js) */
+.form .summary{position:static;flex:none;margin:6px 0 2px}
