@@ -607,3 +607,14 @@ html.lb-open{overflow:hidden}
   .lightbox figcaption{padding-inline:56px;min-height:42px;align-content:center}
 }
 @media (prefers-reduced-motion:reduce){.lightbox,.lightbox.closing,.lightbox img.in{animation:none}}
+
+/* custom cursor (mouse and trackpad only): a purple pen everywhere, the Enigma mask on anything clickable.
+   Sources: assets/cursor/*.svg. The hotspot is the tip of the triangle. */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url(../assets/cursor/pen.png) 4 4,auto;cursor:image-set(url(../assets/cursor/pen.png) 1x,url(../assets/cursor/pen@2x.png) 2x) 4 4,auto}
+  html :is(a[href],button:not(:disabled),[role="button"],summary,select,label[for],input[type="checkbox"],input[type="radio"],input[type="submit"],input[type="button"],
+    .btn,.tabs button,.opt,.chip,.faq-item button,.radios label,.theme-btn,.nav-toggle,.float-contact,.est-edit,.lb-btn),
+  html #galGrid .gal-box[role="button"]{
+    cursor:url(../assets/cursor/click.png) 4 4,pointer;cursor:image-set(url(../assets/cursor/click.png) 1x,url(../assets/cursor/click@2x.png) 2x) 4 4,pointer}
+  html :is(input:not([type="checkbox"],[type="radio"],[type="submit"],[type="button"],[type="range"],[type="color"],[type="file"]),textarea,[contenteditable="true"]){cursor:text}
+}

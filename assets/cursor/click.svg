@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+ <radialGradient id="face" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#5B45FF"/><stop offset=".6" stop-color="#3424D6"/><stop offset="1" stop-color="#1E1490"/></radialGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6" result="b"/><feFlood flood-color="#F2A8FF"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.2" dy="1.6" stdDeviation=".6" flood-color="#000" flood-opacity=".45"/></filter>
+<filter id="halo" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#F4F0FF"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="1" dy="1.5" stdDeviation=".7" flood-color="#000" flood-opacity=".5" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#halo)" transform="translate(2 2) scale(.94)">
+<g>
+ <path d="M39 17 C51 17 59 25 60 35 C60.4 39 61 41 63 43.5 C58.5 44.5 57 47.5 55 51.5 C51 58 45.5 62 39 62 C32.5 62 27 58 23 51.5 C21 47.5 19.5 44.5 15 43.5 C17 41 17.6 39 18 35 C19 25 27 17 39 17 Z" fill="url(#face)" stroke="#140F24" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M27 26 C31 22 36 21 41 21.5" fill="none" stroke="#8F7BFF" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+ <path d="M39 50 L39 60" stroke="#140F24" stroke-width="1.2" opacity=".35"/>
+ <g filter="url(#glow)" fill="#FFFFFF">
+  <path d="M22.5 34.5 C27.5 35.5 33 38.5 36 43.5 C30 44.5 24.5 41.5 22.5 34.5 Z"/>
+  <path d="M55.5 34.5 C50.5 35.5 45 38.5 42 43.5 C48 44.5 53.5 41.5 55.5 34.5 Z"/>
+ </g>
+ <circle cx="47" cy="27" r=".9" fill="#fff" opacity=".9"/><circle cx="30" cy="52" r=".7" fill="#fff" opacity=".8"/><circle cx="51" cy="48" r=".6" fill="#fff" opacity=".7"/>
+</g>
+<path d="M4 4 L22 9.5 L9.5 22 Z" fill="#C9B8FF" stroke="#140F24" stroke-width="2.6" stroke-linejoin="round"/>
+</g></svg>
