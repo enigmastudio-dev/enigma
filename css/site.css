@@ -609,13 +609,13 @@ html.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lightbox,.lightbox.closing,.lightbox img.in{animation:none}}
 
 /* custom cursor (mouse and trackpad only): a purple pen everywhere, the Enigma mask on anything clickable.
-   18px, sources in assets/cursor/*.svg. Hotspot: the pen's nib, and the tip of the mask's triangle. */
+   18px, sources in assets/cursor/*.svg. Assets are cached for a week, so a changed cursor gets a new file name. Hotspot: the pen's nib, and the tip of the mask's triangle. */
 @media (hover:hover) and (pointer:fine){
-  html{cursor:url(../assets/cursor/pen.png) 2 2,auto;cursor:image-set(url(../assets/cursor/pen.png) 1x,url(../assets/cursor/pen@2x.png) 2x) 2 2,auto}
+  html{cursor:url(../assets/cursor/pen-18.png) 2 2,auto;cursor:image-set(url(../assets/cursor/pen-18.png) 1x,url(../assets/cursor/pen-18@2x.png) 2x) 2 2,auto}
   html :is(a[href],button:not(:disabled),[role="button"],summary,select,label[for],input[type="checkbox"],input[type="radio"],input[type="submit"],input[type="button"],
     .btn,.tabs button,.opt,.chip,.faq-item button,.radios label,.theme-btn,.nav-toggle,.float-contact,.est-edit,.lb-btn),
   html #galGrid .gal-box[role="button"]{
-    cursor:url(../assets/cursor/click.png) 2 2,pointer;cursor:image-set(url(../assets/cursor/click.png) 1x,url(../assets/cursor/click@2x.png) 2x) 2 2,pointer}
+    cursor:url(../assets/cursor/click-18.png) 2 2,pointer;cursor:image-set(url(../assets/cursor/click-18.png) 1x,url(../assets/cursor/click-18@2x.png) 2x) 2 2,pointer}
   html :is(input:not([type="checkbox"],[type="radio"],[type="submit"],[type="button"],[type="range"],[type="color"],[type="file"]),textarea,[contenteditable="true"]){cursor:text}
 }
 /* gallery: the same pop as the team cards; the picture under the mouse lifts, the others shrink and blur.
