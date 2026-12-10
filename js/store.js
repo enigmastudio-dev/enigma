@@ -93,6 +93,17 @@
         });
       });
     });
+    // DEF.removeOnUpgrade: drop saved list items (found by img)
+    var removes = DEF.removeOnUpgrade || {};
+    Object.keys(removes).forEach(function (v) {
+      if (saved >= +v) return;
+      Object.keys(removes[v]).forEach(function (path) {
+        var keys = path.split("."), o = out;
+        for (var i = 0; i < keys.length - 1; i++) o = o && o[keys[i]];
+        var k = keys[keys.length - 1]; if (!o || !Array.isArray(o[k])) return;
+        o[k] = o[k].filter(function (x) { return !(x && removes[v][path].indexOf(x.img) >= 0); });
+      });
+    });
     out.contentVersion = DEF.contentVersion;
     return out;
   }
