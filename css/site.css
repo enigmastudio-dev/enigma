@@ -643,10 +643,10 @@ html.lb-open{overflow:hidden}
 /* light theme, laptop/desktop layout only (card beside the form): the estimate card a little lighter
    than the near-black buttons. On phones, where it sits inside the form, it keeps the original near-black. */
 :root[data-theme="light"] .contact-side .summary{--inv:#332E42;--inv-line:#474159;--inv-dash:#565069;--inv-chip:#433D54}
-/* contact button: 40px on every screen; its pop-up opens just above it */
-.float-contact i{width:40px;height:40px;border-width:1px}
-@media (min-width:601px){.float-contact b{font-size:11px}.contact-pop{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 76px)}}
-@media (max-width:600px){.contact-pop{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 50px)}}
+/* contact button: 48px on every screen; its pop-up opens just above it */
+.float-contact i{width:48px;height:48px;border-width:1px}
+@media (min-width:601px){.float-contact b{font-size:11px}.contact-pop{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 84px)}}
+@media (max-width:600px){.contact-pop{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 58px)}}
 
 /* theme switch spreading from the theme button (site.js): during it the page is one snapshot */
 html.vt-theme :is(main,.footer,header,.float-contact,.theme-btn){view-transition-name:none}
