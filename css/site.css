@@ -632,3 +632,11 @@ html.lb-open{overflow:hidden}
 
 /* estimate card moved into the form (narrow screens, see placeEstCard in site.js) */
 .form .summary{position:static;flex:none;margin:6px 0 2px}
+/* home hero: "Request a commission" pops forward on hover, like the team cards */
+.hero-cta .btn{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background-color .2s,color .2s}
+@media (hover:hover){
+  .hero-cta .btn:hover{transform:translateY(-6px) scale(1.08);box-shadow:0 18px 34px -12px rgba(0,0,0,.7),0 0 0 1px var(--accent-text),0 12px 36px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+}
+.hero-cta .btn:focus-visible{transform:translateY(-4px) scale(1.05)}
+.hero-cta .btn:active{transform:translateY(-2px) scale(1.02);transition-duration:.1s}
+@media (prefers-reduced-motion:reduce){.hero-cta .btn{transition:none}}
