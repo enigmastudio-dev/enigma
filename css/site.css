@@ -561,9 +561,9 @@ main > section.section:first-child,main > section:first-child > .section{padding
   /* soft veil behind the hero text so stars don't sit between letters */
   .hero-copy::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;pointer-events:none;
     background:radial-gradient(120% 90% at 40% 50%,var(--bg) 55%,transparent 100%);opacity:.9}
-  /* the contact button waits until the hero has scrolled away */
+  /* the contact button hides while scrolling down and returns on scroll up (site.js) */
   .float-contact{transition:opacity .25s,transform .25s}
-  body.in-hero .float-contact{opacity:0;transform:translateY(12px);pointer-events:none}
+  body.fab-hide .float-contact{opacity:0;transform:translateY(12px);pointer-events:none}
 }
 /* phones: the team art runs edge to edge, left and right */
 @media (max-width:700px){

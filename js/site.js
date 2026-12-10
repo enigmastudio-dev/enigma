@@ -588,21 +588,20 @@
     navBtn.textContent = open ? "Close" : "Menu";
   });
 
-  /* ---------- home page contact button: hides while scrolling down, returns on scroll up ----------
-     On phones (the CSS limits this) the round contact button would cover the home page art,
+  /* ---------- contact button: hides while scrolling down, returns on scroll up ----------
+     On phones (the CSS limits this) the round contact button would sit on top of the content,
      so it starts hidden, stays hidden while the visitor scrolls down, and comes back
      as soon as they scroll up a little. */
   var fabY = window.scrollY, fabUp = 0;
-  function watchHeroFab(reset) {
-    var home = !!document.querySelector("main .hero"), y = window.scrollY;
-    if (!home) { document.body.classList.remove("in-hero"); fabY = y; return; }
-    if (reset === true) { document.body.classList.add("in-hero"); fabY = y; fabUp = 0; return; }
+  function watchFab(reset) {
+    var y = window.scrollY;
+    if (reset === true) { document.body.classList.add("fab-hide"); fabY = y; fabUp = 0; return; }
     var d = y - fabY; fabY = y;
-    if (d > 0) { fabUp = 0; document.body.classList.add("in-hero"); }
-    else if (d < 0) { fabUp -= d; if (fabUp > 24) document.body.classList.remove("in-hero"); }
+    if (d > 0) { fabUp = 0; document.body.classList.add("fab-hide"); }
+    else if (d < 0) { fabUp -= d; if (fabUp > 24) document.body.classList.remove("fab-hide"); }
   }
-  window.addEventListener("scroll", watchHeroFab, { passive: true });
-  watchHeroFab(true);
+  window.addEventListener("scroll", watchFab, { passive: true });
+  watchFab(true);
 
   /* ---------- soft navigation ----------
      Internal links swap the page content in place instead of loading a new document,
@@ -638,7 +637,7 @@
       if (C) renderAll();
       var target = url.hash && document.getElementById(url.hash.slice(1));
       if (target && !/^#artist-/.test(url.hash)) target.scrollIntoView(); else window.scrollTo(0, 0);
-      watchHeroFab(true);
+      watchFab(true);
       var h = document.querySelector("main h1");
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     };
