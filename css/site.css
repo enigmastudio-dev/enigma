@@ -640,3 +640,7 @@ html.lb-open{overflow:hidden}
 .hero-cta .btn:focus-visible{transform:translateY(-4px) scale(1.05)}
 .hero-cta .btn:active{transform:translateY(-2px) scale(1.02);transition-duration:.1s}
 @media (prefers-reduced-motion:reduce){.hero-cta .btn{transition:none}}
+/* light theme: the estimate card a little lighter than the near-black buttons, so it doesn't weigh on the page */
+:root[data-theme="light"] .summary{--inv:#332E42;--inv-line:#474159;--inv-dash:#565069;--inv-chip:#433D54}
+/* contact button a little smaller on desktop (phones already use 44px) */
+@media (min-width:601px){.float-contact i{width:52px;height:52px}.float-contact b{font-size:11px}}
