@@ -678,3 +678,11 @@ html:active-view-transition-type(gal-forward)::view-transition-old(gal-grid){ani
 html:active-view-transition-type(gal-forward)::view-transition-new(gal-grid){animation:vt-in-right .24s cubic-bezier(0,0,.2,1) .16s both}
 html:active-view-transition-type(gal-back)::view-transition-old(gal-grid){animation:vt-out-right .18s cubic-bezier(.4,0,1,1) both}
 html:active-view-transition-type(gal-back)::view-transition-new(gal-grid){animation:vt-in-left .24s cubic-bezier(0,0,.2,1) .16s both}
+/* home motion (GSAP, site.js): hidden until the intro starts; cards drop the transform transition so the tween stays smooth */
+html.gs body[data-page="home"] :is(.hero-art,.hero-copy > *,#explore .h2,.explore-card){visibility:hidden}
+body[data-page="home"] .explore-card{transition:border-color .3s,background-color .3s}
+/* Lenis smooth scroll (site.js): Lenis does the easing, so the native smooth behaviour is off while it runs */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
