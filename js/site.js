@@ -889,8 +889,8 @@
           gsap.to(".hero-art .rotor svg", { rotation: wide ? 120 : 80, ease: "none", transformOrigin: "50% 50%", scrollTrigger: st });
           gsap.to(".hero-art .glow", { scale: 1.35, autoAlpha: .55, ease: "none", scrollTrigger: st });
           if (wide) {
-            gsap.to(".hero-art", { yPercent: 14, ease: "none", scrollTrigger: st });
-            gsap.to(".hero-copy", { y: -70, autoAlpha: .25, ease: "none", scrollTrigger: st });
+            gsap.to(".hero-art", { yPercent: 7, ease: "none", scrollTrigger: st });
+            gsap.to(".hero-copy", { y: -48, ease: "none", scrollTrigger: st });
           } else {
             gsap.to(".hero-art", { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".hero-art", start: "top bottom", end: "bottom top", scrub: .6 } });
           }
