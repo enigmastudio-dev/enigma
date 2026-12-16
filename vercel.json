@@ -23,6 +23,16 @@
   ],
   "redirects": [
     {
+      "source": "/team",
+      "destination": "/#team",
+      "permanent": true
+    },
+    {
+      "source": "/team.html",
+      "destination": "/#team",
+      "permanent": true
+    },
+    {
       "source": "/faq",
       "destination": "/tos#faq",
       "permanent": true

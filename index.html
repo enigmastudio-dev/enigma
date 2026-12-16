@@ -36,7 +36,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
 <header class="wrap">
   <nav class="nav" aria-label="Main">
-    <div class="nav-links" id="navLinks"><a href="/" aria-current="page">HOME</a><a href="/team">OUR TEAM</a><a href="/gallery">GALLERY</a><a href="/toggles">TOGGLES</a><a href="/contact">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos">TOS &amp; FAQ</a></div>
+    <div class="nav-links" id="navLinks"><a href="/" aria-current="page">HOME</a><a href="/gallery">GALLERY</a><a href="/toggles">TOGGLES</a><a href="/contact">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos">TOS &amp; FAQ</a></div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <a class="logo" href="/"><b>ENIGMA<br>STUDIO</b><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i></a>
   </nav>
@@ -67,11 +67,20 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
   
 
+  <section id="team" class="band">
+    <div class="wrap section">
+      <div class="team-head" style="display:grid;gap:8px;justify-items:center;text-align:center">
+        <h2 class="h2">Meet our artists</h2>
+        <p class="lead">Three illustrators, each with a signature style, and one rigger who brings them to life. Tap a card to see their work.</p>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
   <section id="explore" class="band">
     <div class="wrap section">
       <div style="display:grid;gap:8px"><h2 class="h2">Explore our studio</h2></div>
       <div class="explore-grid">
-        <a class="explore-card" href="/team"><b>Meet our artists</b><span>Three illustrators and one Live2D rigger.</span><i aria-hidden="true">→</i></a>
         <a class="explore-card" href="/gallery"><b>Art files</b><span>VTuber models and illustrations we have made.</span><i aria-hidden="true">→</i></a>
         <a class="explore-card" href="/toggles"><b>Expressions &amp; toggles</b><span>Extra looks you switch on stream with a hotkey.</span><i aria-hidden="true">→</i></a>
         <a class="explore-card" href="/contact"><b>Send a request</b><span>Tell us about your character. We reply within 48 hours.</span><i aria-hidden="true">→</i></a>

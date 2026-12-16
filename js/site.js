@@ -895,6 +895,15 @@
             gsap.to(".hero-art", { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".hero-art", start: "top bottom", end: "bottom top", scrub: .6 } });
           }
         });
+        /* Our team: heading, then the artist cards one after another (hover pop transition paused while they rise) */
+        gsap.from("#team .team-head > *", { autoAlpha: 0, y: 36, duration: .8, ease: "power3.out", stagger: .1, scrollTrigger: { trigger: "#team", start: "top 85%", once: true } });
+        gsap.set("#teamGrid .member", { autoAlpha: 0, y: 64 });
+        gsap.utils.toArray("#teamGrid .member").forEach(function (m) { m.classList.add("gs-rise"); });
+        window.ScrollTrigger.batch("#teamGrid .member", {
+          start: "top 92%", once: true,
+          onEnter: function (els) { gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1, overwrite: true, clearProps: "transform,opacity,visibility",
+            onComplete: function () { els.forEach(function (m) { m.classList.remove("gs-rise"); }); } }); }
+        });
         /* Explore: heading, then cards one after another */
         gsap.from("#explore .h2", { autoAlpha: 0, y: 36, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "#explore", start: "top 85%", once: true } });
         gsap.set(".explore-card", { autoAlpha: 0, y: 56 });

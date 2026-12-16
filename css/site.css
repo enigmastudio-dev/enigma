@@ -91,7 +91,7 @@ button,input,select,textarea{font:inherit}
 /* home: links to each page */
 #explore{border-top:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 160px)}
 .explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-@media (min-width:1100px){.explore-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1100px){.explore-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .explore-card{position:relative;display:grid;gap:8px;align-content:start;min-height:150px;padding:24px 24px 48px;border:1px solid var(--border);border-radius:0 0 32px 0;background:var(--card);text-decoration:none;color:var(--hi);transition:border-color .25s,transform .25s,box-shadow .25s,background-color .25s}
 .explore-card i{transition:transform .25s}
 /* hover pop (team and toggle cards): the card under the pointer pops forward; the others in its grid shrink a little, dim and blur.
@@ -686,3 +686,8 @@ html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
+/* home: Our team sits right under the hero, Explore follows as a normal band */
+body[data-page] #team{border-top:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg2) 55%,transparent) 160px)}
+body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+#teamGrid .member.gs-rise{transition:none}
+html.gs body[data-page="home"] :is(#team .team-head > *,#teamGrid .member){visibility:hidden}
