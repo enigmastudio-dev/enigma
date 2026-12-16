@@ -423,7 +423,14 @@
       estimate: SVC_NAMES[s.svc] + " | " + summary + (labels.length ? " | add-ons: " + labels.join(", ") : "") + (card ? " | free: Character File card" : "") };
   }
   function renderSumCard(r) {
-    if (!$("estCard") || !r) return;
+    if (!$("estCard")) return;
+    $("estCard").classList.toggle("est-empty", !r);
+    if (!r) {
+      $("sumCode").textContent = "ESTIMATE"; $("sumSvc").textContent = "Pick a service"; $("sumTeam").innerHTML = "";
+      $("sumLines").innerHTML = '<div class="line muted"><span>Choose VTuber or Illustration in the form to see your price.</span></div>';
+      $("sumTotal").textContent = "—"; ["sumDays", "sumPay", "sumRev", "sumFiles"].forEach(function (id) { if ($(id)) $(id).textContent = "—"; });
+      return;
+    }
     var isRig = es.svc === "rig", key = isRig ? "x" : (/^[abc]$/.test(es.art) ? es.art : "");
     var team = [];
     if (!isRig) team.push(key ? { n: title(nameOf(key)), r: "Illustration", c: COLOR[key] } : { n: "Match me", r: "Illustration", c: "var(--nav)" });
@@ -443,19 +450,21 @@
     $("sumFiles").textContent = { ill: "Full-res PNG", model: "Separated PSD + PNG", rig: ".moc3, textures, VTS files", pkg: "PSD, PNG, .moc3, VTS files" }[es.svc];
   }
   function saveEs() {
+    if (!es.picked) { renderSumCard(null); renderEstimate(); return; }
     var r = computeEst(es); if (!r) return;
     es.tier = r.ti;
     renderSumCard(r);
-    writeEst({ summary: r.summary, estimate: r.estimate, state: { svc: es.svc, art: es.art, tier: es.tier, add: es.add } });
+    writeEst({ summary: r.summary, estimate: r.estimate, state: { svc: es.svc, art: es.art, tier: es.tier, add: es.add, picked: true } });
     renderEstimate();
   }
   function renderEstPanel() {
     if (!$("estPanel") || !es) return;
     var vt = es.svc !== "ill";
-    document.querySelectorAll("#estPanel [data-etype]").forEach(function (b) { b.setAttribute("aria-checked", String((b.dataset.etype === "v") === vt)); });
+    if ($("requestForm")) $("requestForm").classList.toggle("svc-unpicked", !es.picked);
+    document.querySelectorAll("#estPanel [data-etype]").forEach(function (b) { b.setAttribute("aria-checked", String(es.picked && (b.dataset.etype === "v") === vt)); });
     document.querySelectorAll("#estPanel [data-esvc]").forEach(function (b) { b.setAttribute("aria-checked", String(b.dataset.esvc === es.svc)); });
-    $("vtKindWrap").hidden = !vt;
-    if ($("toggles")) $("toggles").hidden = !vt;
+    $("vtKindWrap").hidden = !es.picked || !vt;
+    if ($("toggles")) $("toggles").hidden = !es.picked || !vt;
     $("estNote").textContent = es.svc === "rig" ? title(nameOf("x")) + " rigs the separated PSD you already have." :
       es.svc === "pkg" ? "Your artist draws the model and " + title(nameOf("x")) + " rigs it. Percent add-ons are worked out from the package price." :
       "Pick your artist under Preferred artist below. Percent add-ons are worked out from the package price.";
@@ -515,8 +524,9 @@
     if ($("artistLegend")) $("artistLegend").textContent = rig ? "Your rigger" : "Preferred artist";
   }
   function setSvc(svc) {
-    if (svc === es.svc) return;
-    es.svc = svc; es.tier = svc === "ill" ? 1 : 0; es.add = {};
+    if (svc === es.svc && es.picked) return;
+    if (svc !== es.svc) { es.add = {}; es.tier = svc === "ill" ? 1 : 0; }
+    es.picked = true; es.svc = svc; es.tier = svc === "ill" ? 1 : 0; es.add = {};
     syncArtists(); saveEs(); renderEstPanel();
   }
   function renderEstimate() {
@@ -524,11 +534,13 @@
     var e = readEst();
     if (!es) {   // first render on this page: a menu link, a team card link, or the last estimate
       var s0 = e && e.state, h = location.hash || "", m;
-      es = s0 ? { svc: s0.svc, tier: +s0.tier || 0, add: s0.add || {}, art: s0.svc === "rig" ? "x" : s0.art } : { svc: "ill", tier: 1, add: {}, art: formArtist() };
-      if ((m = /^#order-(ill|pkg|model|rig)-(\d+)$/.exec(h))) { es.svc = m[1]; es.tier = +m[2]; es.add = {}; if (es.svc === "rig") es.art = "x"; else if (es.art === "x") es.art = "a"; }
-      else if (h === "#toggles" && es.svc === "ill") { es.svc = "pkg"; es.tier = 0; es.add = {}; }
-      else if ((m = /^#artist-([abcx])$/.exec(h))) { es.art = m[1]; if (m[1] === "x") { es.svc = "rig"; es.tier = 0; es.add = {}; } else if (es.svc === "rig") { es.svc = "ill"; es.tier = 1; es.add = {}; } }
+      es = s0 ? { svc: s0.svc, tier: +s0.tier || 0, add: s0.add || {}, art: s0.svc === "rig" ? "x" : s0.art, picked: !!s0.picked } : { svc: "ill", tier: 1, add: {}, art: formArtist(), picked: false };
+      if ((m = /^#order-(ill|pkg|model|rig)-(\d+)$/.exec(h))) { es.svc = m[1]; es.tier = +m[2]; es.add = {}; if (es.svc === "rig") es.art = "x"; else if (es.art === "x") es.art = "a"; es.picked = true; }
+      else if (h === "#toggles") { if (!es.picked || es.svc === "ill") { es.svc = "pkg"; es.tier = 0; es.add = {}; } es.picked = true; }
+      else if ((m = /^#artist-([abcx])$/.exec(h))) { es.art = m[1]; if (m[1] === "x") { es.svc = "rig"; es.tier = 0; es.add = {}; es.picked = true; } else if (es.svc === "rig") { es.svc = "ill"; es.tier = 1; es.add = {}; } }
       var r = document.querySelector('#requestForm input[name="artist"][value="' + es.art + '"]'); if (r) r.checked = true;
+      if (/^[abc]$/.test(es.art)) lastArt = es.art;
+      if (!es.picked) { try { sessionStorage.removeItem(EST_KEY); } catch (err) {} }
       saveEs(); renderEstPanel(); return;
     }
     $("formSummary").textContent = e ? e.summary : "";
@@ -603,6 +615,7 @@
     err.textContent = "";
     if (fd.get("website")) return;                       // honeypot: bots fill hidden fields
     var name = String(fd.get("name") || "").trim(), contact = String(fd.get("contact") || "").trim();
+    if (es && !es.picked) { err.textContent = "Please choose VTuber or Illustration service first."; var ep = $("estPanel"); if (ep) ep.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (!name || !contact) { err.textContent = "Please add your name and where we should reply."; return; }
     if (!form.querySelector('[name="agree_tos"]').checked) { err.textContent = "Please confirm you have read the Terms of Service."; return; }
     var refs = String(fd.get("references") || "").trim();

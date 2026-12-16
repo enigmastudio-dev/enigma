@@ -773,3 +773,6 @@ body > header{width:100%;box-sizing:border-box}
 .hero-cta .btn{font-size:18px;min-height:58px;padding:0 32px}
 @media (min-width:1601px){.hero-cta .btn{font-size:1.15vw;min-height:3.5vw;padding:0 1.7vw}}
 @media (max-width:600px){.hero-cta .btn{font-size:17px;min-height:54px;padding:0 26px}}
+/* request form before a service is picked: package, add-ons, toggles and artist wait for the choice */
+#requestForm.svc-unpicked :is(.field:has(#estTier),.field:has(#estAdds),#estNote,fieldset:has(#artistLegend)){display:none}
+.summary.est-empty .big{opacity:.5}
