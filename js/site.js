@@ -148,7 +148,8 @@
       var card = box.children[t[1]], list = galItems(t[0]), g = list[0];
       if (!card) return;
       card.hidden = !list.length;
-      var src = g ? (isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) : "";
+      var cover = safeImg((C.galleryCover || {})[t[0]] || "");
+      var src = cover || (g ? (isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) : "");
       card.querySelector(".pick-img").innerHTML = src ? '<img src="' + esc(src) + '" alt="" loading="eager">' : "";
       card.querySelector("small").textContent = list.length + (t[0] === "v" ? (list.length === 1 ? " model" : " models") : (list.length === 1 ? " illustration" : " illustrations"));
     });

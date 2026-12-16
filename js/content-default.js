@@ -151,6 +151,8 @@ window.ENIGMA_DEFAULT = {
     { title: "BOOKING & UPDATES", body: "Your slot is confirmed once the first payment arrives. Work starts on the agreed date, and progress is shared at the sketch, final art, and rigging stages for your approval." },
     { title: "GOOD TO KNOW", body: "Character design from scratch (no existing reference) is quoted before booking. Rigging needs a properly separated PSD; PSD repairs can be quoted after review. Streaming and monetised content use is included for VTuber models." }
   ],
+  // cover image of each category card on /gallery; empty = the first piece of that category
+  galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },
   gallery: {
     v: [
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" },
