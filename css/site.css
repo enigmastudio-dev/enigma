@@ -744,18 +744,6 @@ body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(i
 .svc-card[aria-checked="true"] b,.svc-opt[aria-checked="true"] b{color:#fff}
 .svc-card[aria-checked="true"] small,.svc-opt[aria-checked="true"] small{color:rgba(255,255,255,.82)}
 @media (prefers-reduced-motion:reduce){.svc-art{transition:none;transform:none}}
-/* /gallery v2: no heading block, the label sits above each square image; both squares fit the first screen */
-.pick-grid{max-width:min(960px,calc((100svh - var(--hdr-h,92px) - 190px) * 2 + 24px));margin-top:8px}
-.pick-card{aspect-ratio:auto;display:grid;gap:14px;overflow:visible;border:0;border-radius:0;background:transparent;color:var(--hi)}
-.pick-card::after{content:none}
-.pick-label{position:static;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.pick-label small{opacity:1;color:var(--muted)}
-.pick-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;border:1px solid var(--border);border-radius:0 0 48px 0;background:var(--card);
-  transition:border-color .3s,box-shadow .3s}
-@media (hover:hover){
-  .pick-card:hover{transform:translateY(-8px);border-color:transparent;box-shadow:none}
-  .pick-card:hover .pick-img{border-color:var(--accent-text);box-shadow:0 28px 50px -16px rgba(0,0,0,.7),0 0 0 1px var(--accent-text),0 14px 40px -10px color-mix(in srgb,var(--accent) 75%,transparent)}
-}
-.pick-card:focus-visible{outline:0}
-.pick-card:focus-visible .pick-img{outline:2px solid var(--accent-text);outline-offset:3px}
-@media (max-width:600px){.pick-grid{max-width:none}.pick-label{display:grid;gap:2px}.pick-label b{font-size:22px}.pick-img{border-radius:0 0 28px 0}}
+/* /gallery: both squares fit the first screen */
+.pick-grid{max-width:min(960px,calc((100svh - var(--hdr-h,92px) - 120px) * 2 + 24px));margin-top:8px}
+@media (max-width:600px){.pick-grid{max-width:none}}
