@@ -904,13 +904,6 @@
           onEnter: function (els) { gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1, overwrite: true, clearProps: "transform,opacity,visibility",
             onComplete: function () { els.forEach(function (m) { m.classList.remove("gs-rise"); }); } }); }
         });
-        /* Explore: heading, then cards one after another */
-        gsap.from("#explore .h2", { autoAlpha: 0, y: 36, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "#explore", start: "top 85%", once: true } });
-        gsap.set(".explore-card", { autoAlpha: 0, y: 56 });
-        window.ScrollTrigger.batch(".explore-card", {
-          start: "top 92%", once: true,
-          onEnter: function (els) { gsap.to(els, { autoAlpha: 1, y: 0, duration: .8, ease: "power3.out", stagger: .09, overwrite: true, clearProps: "transform,opacity,visibility" }); }
-        });
       }, main);
       // images and fonts can still move things: recompute the trigger points once they settle
       setTimeout(function () { window.ScrollTrigger.refresh(); }, 700);
