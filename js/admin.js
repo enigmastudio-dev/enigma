@@ -93,7 +93,7 @@
         '<div class="box"><h3>VTuber model art</h3>' + list("prices.model", tier, "tier", "Add tier") + '</div>' +
         '<div class="box"><h3>Live2D rigging (' + esc(tName("x")) + ')</h3>' + list("prices.rig", tier, "tier", "Add tier") + '</div>' +
         '<div class="box"><h3>Art + rig bundle</h3>' + list("prices.pkg", tier, "tier", "Add bundle") + '</div>' +
-        '<div class="box"><h3>"Before you book" cards under the Request Form</h3>' + list("priceNotes", function (p) { return inp("Title", p + ".title") + area("Text", p + ".body", 3); }, "note", "Add card") + '</div>';
+        '<div class="box"><h3>"Before you book" cards under the Request Form</h3>' + list("priceNotes", function (p) { return inp("Title", p + ".title") + area("Points (one per line)", p + ".body", 3); }, "note", "Add card") + '</div>';
     },
     addons: function () {
       var row = function (p) { return '<div class="grid2">' + inp("Name", p + ".label") + sel("Type", p + ".type", [["flat", "Fixed price"], ["pct", "Percent of the tier"]]) + inp("Value", p + ".value", { num: true }) + inp("Group (optional, one pick per group: bg, use, rush)", p + ".group", { ph: "rush" }) + '</div>'; };

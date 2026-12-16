@@ -42,7 +42,7 @@ window.ENIGMA_DEFAULT = {
     10: ["toggles.items?Blush"],                                                                // real toggle examples (Vivi); replaces the untouched sample list
     11: ["contact.email?artstd", "contact.twitterHandle", "contact.twitterUrl"],              // studio email and X: enigmvstudio
     12: ["team.a.sample"],                                                                      // Comgi's card photo: High Roller
-    20: ["tos"]                                                                                 // ToS rewritten as short bullet points
+    20: ["tos", "priceNotes"]                                                                   // ToS and "Before you book" rewritten as short bullet points
   },
   // Items added to a saved list at a version, without touching what the admin already has.
   // Each item is added once, at the end, unless the list already holds the same img.
@@ -142,12 +142,12 @@ window.ENIGMA_DEFAULT = {
     ]
   },
   priceNotes: [
-    { title: "STARTING PRICES", body: "All prices are in USD and are fixed starting prices for standard complexity. Highly detailed designs may cost more, and any increase is confirmed with you before work begins. Payment by PayPal invoice or Wise." },
-    { title: "TURNAROUND", body: "Illustration 1–3 weeks. Model art only 4–6 weeks. Rigging only 4–6 weeks. Art + rig bundle 8–12 weeks. Counted from the start of work." },
-    { title: "RUSH ORDERS", body: "Available when the schedule allows: +30% for a shortened deadline, or +50% to halve the standard turnaround. Rush rigging under 2 weeks is not accepted." },
-    { title: "HOW TO ORDER", body: "Send your character reference (or your idea if you don't have one yet), the service you want, and your deadline if you have one. We confirm the final quote, the slot, and the start date before any payment." },
-    { title: "BOOKING & UPDATES", body: "Your slot is confirmed once the first payment arrives. Work starts on the agreed date, and progress is shared at the sketch, final art, and rigging stages for your approval." },
-    { title: "GOOD TO KNOW", body: "Character design from scratch (no existing reference) is quoted before booking. Rigging needs a properly separated PSD; PSD repairs can be quoted after review. Streaming and monetised content use is included for VTuber models." }
+    { title: "STARTING PRICES", body: "Prices in USD, for standard complexity\nHighly detailed designs may cost more; confirmed before work starts\nPayPal invoice or Wise" },
+    { title: "TURNAROUND", body: "Illustration: 1–3 weeks\nModel art only: 4–6 weeks\nRigging only: 4–6 weeks\nArt + rig bundle: 8–12 weeks" },
+    { title: "RUSH ORDERS", body: "+30%: shortened deadline\n+50%: half the turnaround\nNo rush rigging under 2 weeks" },
+    { title: "HOW TO ORDER", body: "Send your reference (or idea), service, and deadline\nWe confirm quote, slot, and start date before you pay" },
+    { title: "BOOKING & UPDATES", body: "Slot confirmed after the first payment\nProgress shared at sketch, final art, and rigging for your approval" },
+    { title: "GOOD TO KNOW", body: "Design from scratch: quoted before booking\nRigging needs a separated PSD; repairs quoted after review\nVTuber models: streaming and monetised use included" }
   ],
   // cover image of each category card on /gallery; empty = the first piece of that category
   galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },

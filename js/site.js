@@ -238,7 +238,8 @@
   function renderPriceNotes() {
     if (!$("priceNotes")) return;
     $("priceNotes").innerHTML = (C.priceNotes || []).map(function (n) {
-      return '<article class="tos-card"><h3>' + esc(n.title) + '</h3><p>' + esc(n.body) + '</p></article>';
+      var lines = String(n.body || "").split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+      return '<article class="tos-card"><h3>' + esc(n.title) + '</h3>' + (lines.length > 1 ? '<ul>' + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul>' : '<p>' + esc(n.body) + '</p>') + '</article>';
     }).join("");
   }
 
