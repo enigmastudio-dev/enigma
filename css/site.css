@@ -720,3 +720,14 @@ body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(i
 .tog-block .price-box{margin-top:0}
 .tog-block .tog-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 @media (max-width:600px){.svc-sub{grid-template-columns:1fr}.svc-card{padding:14px}.svc-card b{font-size:15.5px}}
+/* toggles inside the request form: image fills its square, name above kind, lift only (no blur on the others) */
+.tog-block .tog-card{gap:8px;padding:8px;min-width:0}
+.tog-block .tog-card .th{width:100%;overflow:hidden}
+.tog-block .tog-card .th img,.tog-block .tog-card .th video{width:100%;height:100%;object-fit:cover;display:block}
+.tog-block .tog-card div:last-child{display:grid;gap:2px;justify-content:start}
+.tog-block .tog-card b{font-size:13px;line-height:1.3}
+.tog-block .tog-card small{font-size:10.5px}
+@media (hover:hover){
+  .tog-block .tog-card:hover{transform:translateY(-4px) scale(1.04)}
+  .tog-block .tog-grid:has(.tog-card:hover) .tog-card:not(:hover){transform:none;filter:none;opacity:1}
+}
