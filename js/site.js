@@ -221,8 +221,8 @@
   function renderToggles() {
     var T = C.toggles;
     if (!$("togGrid")) return;
-    $("togIntro").textContent = T.intro;
-    $("togPrices").innerHTML = (T.pricing || []).map(function (p) {
+    if ($("togIntro")) $("togIntro").textContent = T.intro;
+    if ($("togPrices")) $("togPrices").innerHTML = (T.pricing || []).map(function (p) {
       // "Extra toggle (accessory, pose, item)" -> name + note; "$25 each" -> amount + unit
       var l = String(p.label || "").match(/^(.*?)\s*\((.*)\)\s*$/), pr = String(p.price || "").match(/^(\S+)\s+(.+)$/);
       return '<div class="pb-row"><span class="pb-name">' + esc(l ? l[1] : p.label) + (l ? '<small>' + esc(l[2]) + '</small>' : "") + '</span>' +
