@@ -826,18 +826,6 @@
     softGo(new URL(location.href), false).catch(function () { location.reload(); });
   });
 
-  /* ---------- home motion: GSAP + ScrollTrigger (self-hosted, loaded only for the home page) ----------
-     Intro on arrival, the hero drifts as you scroll, Explore cards rise in as they come into view.
-     Reduced motion: nothing runs. Leaving home reverts every inline style and kills the triggers. */
-  var gsLoad = null, homeCtx = null, homeMain = null;
-  function loadGsap() {
-    if (window.gsap && window.ScrollTrigger) return Promise.resolve();
-    if (gsLoad) return gsLoad;
-    var add = function (src) { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); };
-    gsLoad = add("/js/vendor/gsap.min.js").then(function () { return add("/js/vendor/ScrollTrigger.min.js"); });
-    gsLoad.catch(function () { gsLoad = null; });
-    return gsLoad;
-  }
   /* ---------- smooth scroll: Lenis (self-hosted), mouse and trackpad only; touch keeps the native scroll ---------- */
   var lenis = null;
   (function () {
@@ -847,7 +835,6 @@
     s.onload = function () {
       if (!window.Lenis) return;
       lenis = new window.Lenis({ autoRaf: true, lerp: .1, wheelMultiplier: 1, allowNestedScroll: true });
-      lenis.on("scroll", function () { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
       if (document.documentElement.classList.contains("lb-open")) lenis.stop();
     };
     document.head.appendChild(s);
@@ -858,61 +845,9 @@
     return true;
   }
 
-  function homeMotion() {
-    var root = document.documentElement, main = document.querySelector("main");
-    var home = document.body.dataset.page === "home" && document.querySelector(".hero");
-    if (!home) { if (homeCtx) { homeCtx.revert(); homeCtx = null; homeMain = null; } root.classList.remove("gs"); return; }
-    if (homeMain === main) return;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.remove("gs"); return; }
-    root.classList.add("gs");
-    var safety = setTimeout(function () { root.classList.remove("gs"); }, 2500);   // never leave the page blank
-    loadGsap().then(function () {
-      clearTimeout(safety);
-      if (document.querySelector("main") !== main) return;      // navigated away meanwhile
-      if (homeCtx) homeCtx.revert();
-      homeMain = main;
-      var gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
-      homeCtx = gsap.context(function () {
-        root.classList.remove("gs");
-        var mm = gsap.matchMedia();
-        var copy = gsap.utils.toArray(".hero-copy > *");
-        /* intro */
-        var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from(".hero-art", { autoAlpha: 0, y: 48, scale: .94, duration: 1.3 }, 0)
-          .from(".hero-art .glow", { autoAlpha: 0, scale: .5, duration: 1.6 }, .1)
-          .from(".hero-art .rotor svg", { autoAlpha: 0, rotation: -90, scale: .85, duration: 1.8, ease: "expo.out", transformOrigin: "50% 50%" }, 0)
-          .from(copy, { autoAlpha: 0, y: 32, duration: .9, stagger: .1 }, .25);
-        /* hero drifts with the scroll */
-        mm.add({ wide: "(min-width:701px)", narrow: "(max-width:700px)" }, function (c) {
-          var wide = c.conditions.wide;
-          var st = { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 };
-          gsap.to(".hero-art .rotor svg", { rotation: wide ? 120 : 80, ease: "none", transformOrigin: "50% 50%", scrollTrigger: st });
-          gsap.to(".hero-art .glow", { scale: 1.35, autoAlpha: .55, ease: "none", scrollTrigger: st });
-          if (wide) {
-            gsap.to(".hero-art", { yPercent: 7, ease: "none", scrollTrigger: st });
-            gsap.to(".hero-copy", { y: -48, ease: "none", scrollTrigger: st });
-          } else {
-            gsap.to(".hero-art", { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".hero-art", start: "top bottom", end: "bottom top", scrub: .6 } });
-          }
-        });
-        /* Our team: heading, then the artist cards one after another (hover pop transition paused while they rise) */
-        gsap.from("#team .team-head > *", { autoAlpha: 0, y: 36, duration: .8, ease: "power3.out", stagger: .1, scrollTrigger: { trigger: "#team", start: "top 85%", once: true } });
-        gsap.set("#teamGrid .member", { autoAlpha: 0, y: 64 });
-        gsap.utils.toArray("#teamGrid .member").forEach(function (m) { m.classList.add("gs-rise"); });
-        window.ScrollTrigger.batch("#teamGrid .member", {
-          start: "top 92%", once: true,
-          onEnter: function (els) { gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1, overwrite: true, clearProps: "transform,opacity,visibility",
-            onComplete: function () { els.forEach(function (m) { m.classList.remove("gs-rise"); }); } }); }
-        });
-      }, main);
-      // images and fonts can still move things: recompute the trigger points once they settle
-      setTimeout(function () { window.ScrollTrigger.refresh(); }, 700);
-    }).catch(function () { clearTimeout(safety); root.classList.remove("gs"); });
-  }
-
   function renderAll() {
     applyPick();
-    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate(); placeEstCard(); homeMotion();
+    renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate(); placeEstCard();
     if (window.scrollY === 0) watchFab(true);   // page height may have changed now the content is in
   }
 
