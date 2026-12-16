@@ -765,3 +765,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 body > main{flex:1 0 auto}
 body > .footer{flex-shrink:0}
 body > header{width:100%;box-sizing:border-box}
+/* ToS: short bullet points (one line of the admin text = one bullet) */
+.tos-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tos-card li{position:relative;padding-left:16px;font-size:15px;line-height:1.45;color:var(--soft)}
+.tos-card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent-text)}

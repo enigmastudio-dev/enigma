@@ -122,7 +122,7 @@
     },
     tos: function () {
       return '<h2>Terms of Service</h2><p class="hint">The ToS cards on the site. Press Enter in the text box for a new line.</p>' +
-        list("tos", function (p) { return inp("Title", p + ".title") + area("Text", p + ".body", 4); }, "tos", "Add ToS item") +
+        list("tos", function (p) { return inp("Title", p + ".title") + area("Points (one per line)", p + ".body", 4); }, "tos", "Add ToS item") +
         '<div class="box">' + inp("Full ToS link (optional)", "links.tosUrl", { type: "url", ph: "https://..." }) + '</div>';
     },
     faq: function () { return '<h2>FAQ</h2>' + list("faq", function (p) { return inp("Question", p + ".q") + area("Answer", p + ".a", 3); }, "faq", "Add question"); },

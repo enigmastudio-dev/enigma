@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 19,
+  contentVersion: 20,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -41,7 +41,8 @@ window.ENIGMA_DEFAULT = {
     9: ["gallery.v?Rig only"],                                                                  // first VTuber piece (Comgi); replaces the untouched sample list
     10: ["toggles.items?Blush"],                                                                // real toggle examples (Vivi); replaces the untouched sample list
     11: ["contact.email?artstd", "contact.twitterHandle", "contact.twitterUrl"],              // studio email and X: enigmvstudio
-    12: ["team.a.sample"]                                                                       // Comgi's card photo: High Roller
+    12: ["team.a.sample"],                                                                      // Comgi's card photo: High Roller
+    20: ["tos"]                                                                                 // ToS rewritten as short bullet points
   },
   // Items added to a saved list at a version, without touching what the admin already has.
   // Each item is added once, at the end, unless the list already holds the same img.
@@ -190,18 +191,18 @@ window.ENIGMA_DEFAULT = {
     ]
   },
   tos: [
-    { title: "1. PAYMENT", body: "50% upfront books your slot. The remaining 50% is paid before the final files are delivered. Payment by PayPal invoice or Wise. Work starts only after the first payment, and final files are sent only after payment is complete." },
-    { title: "2. REVISIONS", body: "Each commission includes 2 rounds of major revisions at the sketch stage and 2 rounds of corrections during production. Minor fixes and mistakes made by the studio are always free. Major changes after a stage is approved, or after delivery, are charged as extra work and quoted before they are made." },
-    { title: "3. CANCELLATION & REFUNDS", body: "Cancel before work begins: full refund minus payment platform fees. Cancel after work begins: a partial refund may be issued based on the work already done. No refund after the final files are delivered. If the studio cancels your commission for any reason, you get a full refund." },
-    { title: "4. COMMERCIAL USE", body: "VTuber models: streaming and monetised content use is included. Merchandise use is +50% of the base price. Other commercial uses (games, ads, agency or corporate projects) are quoted separately. Illustrations: the base price covers personal use only. Commercial use is +50% and merchandise use is +100%." },
-    { title: "5. PRIVATE COMMISSIONS", body: "To keep your commission private and unpublished, a privacy / NDA fee of +20% applies. Without it, finished work may be kept confidential until your debut, for up to 12 months." },
-    { title: "6. FILES DELIVERED", body: "Model art: a separated, rig-ready PSD and a transparent PNG. Rigging: runtime files only (.moc3, textures, and VTube Studio files). The editable .cmo3 project file is not included and can be bought out for 2x the rigging fee. Illustration: full-resolution PNG." },
-    { title: "7. OWNERSHIP & RIGHTS", body: "The studio keeps the copyright to all artwork and rigging. You receive a licence to use the work under these terms. The work may not be resold, redistributed, transferred, or claimed as your own creation without written permission from the studio." },
-    { title: "8. CREDIT", body: "For all VTuber model work, credit to Enigma Studio is required in a visible place, such as your channel bio, about page, or stream panels." },
-    { title: "9. PROHIBITED USE", body: "The work may not be used for AI training, generative AI editing, NFT, or cryptocurrency projects under any circumstances." },
-    { title: "10. PORTFOLIO", body: "The studio may show finished work and work in progress in its portfolio and on social media after your debut or public release, unless the privacy fee in clause 5 has been paid." },
-    { title: "11. COMMUNICATION", body: "Please reply to progress updates within a reasonable time. Long delays in approval may move your commission back in the queue and extend the turnaround." },
-    { title: "12. AGREEMENT", body: "Sending the first payment confirms that you have read and agreed to these terms and to the final quote for your commission." }
+    { title: "1. PAYMENT", body: "50% upfront books your slot, 50% before the final files\nPayPal invoice or Wise\nWork starts after the first payment; files are sent after full payment" },
+    { title: "2. REVISIONS", body: "2 major revisions at the sketch stage\n2 rounds of corrections during production\nMinor fixes and studio mistakes: always free\nBig changes after approval or delivery: quoted as extra work" },
+    { title: "3. CANCELLATION & REFUNDS", body: "Before work starts: full refund, minus payment fees\nAfter work starts: partial refund, based on work already done\nAfter delivery: no refund\nIf the studio cancels: full refund" },
+    { title: "4. COMMERCIAL USE", body: "VTuber models: streaming and monetised content included; merch +50%\nIllustrations: personal use only; commercial +50%, merch +100%\nGames, ads, agency or corporate projects: quoted separately" },
+    { title: "5. PRIVATE COMMISSIONS", body: "Keep it private and unpublished: +20% privacy / NDA fee\nWithout the fee, we keep it confidential until your debut (up to 12 months)" },
+    { title: "6. FILES DELIVERED", body: "Model art: separated PSD + transparent PNG\nRigging: .moc3, textures, VTube Studio files\nEditable .cmo3 file: buyout at 2× the rigging fee\nIllustration: full-resolution PNG" },
+    { title: "7. OWNERSHIP & RIGHTS", body: "The studio keeps the copyright; you get a licence to use the work\nNo reselling, sharing, transferring, or claiming it as yours without our written OK" },
+    { title: "8. CREDIT", body: "VTuber models: credit Enigma Studio somewhere visible (bio, about page, or panels)" },
+    { title: "9. PROHIBITED USE", body: "No AI training or generative AI editing\nNo NFT or crypto projects" },
+    { title: "10. PORTFOLIO", body: "We may post finished work and WIPs after your debut or public release\nNot shown if you paid the privacy fee" },
+    { title: "11. COMMUNICATION", body: "Please reply to progress updates in reasonable time\nLong approval delays can move you back in the queue" },
+    { title: "12. AGREEMENT", body: "Your first payment confirms you accept these terms and the final quote" }
   ],
   faq: [
     { q: "How do I choose an illustrator?", a: "Every illustrator works at the same price, so pick the style you like. Check each artist's samples on the Our Team page, or choose \"Match me\" in the request form and we suggest one." },

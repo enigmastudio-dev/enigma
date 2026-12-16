@@ -244,7 +244,8 @@
 
   function renderTos() {
     if (!$("tosGrid")) return;
-    $("tosGrid").innerHTML = (C.tos || []).map(function (t) { return '<div class="tos-card"><h3>' + esc(t.title) + '</h3><p>' + esc(t.body) + '</p></div>'; }).join("");
+    $("tosGrid").innerHTML = (C.tos || []).map(function (t) { var lines = String(t.body || "").split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+      return '<div class="tos-card"><h3>' + esc(t.title) + '</h3>' + (lines.length > 1 ? '<ul>' + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul>' : '<p>' + esc(t.body) + '</p>') + '</div>'; }).join("");
     var u = safeUrl(C.links.tosUrl);
     $("tosLink").classList.toggle("hidden", !u);
     if (u) $("tosLink").href = u;
