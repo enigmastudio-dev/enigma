@@ -94,11 +94,6 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
             </div>
           </div>
           <div class="field"><label for="estTier">Package</label><select id="estTier"></select></div>
-          <div class="field"><span class="est-panel-l">Add-ons</span><div class="est-adds" id="estAdds"></div></div>
-          <div class="tog-block" id="toggles">
-            <span class="est-panel-l">Expression &amp; toggle examples</span>
-            <div class="tog-grid" id="togGrid"></div>
-          </div>
           <p class="note" id="estNote" style="margin:0"></p>
           <strong id="formSummary" class="sr-only"></strong>
         </div>
@@ -106,6 +101,13 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
           <div class="field"><label for="rq-name">Your name or handle</label><input id="rq-name" name="name" type="text" placeholder="e.g. Mika" required></div>
           <div class="field"><label for="rq-contact">Email or Discord</label><input id="rq-contact" name="contact" type="text" placeholder="Where should we reply?" required></div>
         </div>
+        <div class="field"><label for="rq-notes">Tell us about your character</label><textarea id="rq-notes" name="notes" rows="4" placeholder="Personality, pose ideas, mood, toggles you want…"></textarea></div>
+        <div class="field"><label for="rq-refs">Reference link (Google Drive, Imgur, Pinterest board)</label><input id="rq-refs" name="references" type="url" placeholder="https://"></div>
+        <div class="tog-block" id="toggles">
+          <span class="est-panel-l">Expression &amp; toggle examples</span>
+          <div class="tog-grid" id="togGrid"></div>
+        </div>
+        <div class="field"><span class="est-panel-l">Add-ons</span><div class="est-adds" id="estAdds"></div></div>
         <fieldset>
           <legend id="artistLegend">Preferred artist</legend>
           <div class="radios">
@@ -116,8 +118,6 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
             <label><input type="radio" name="artist" value="match"> Match me</label>
           </div>
         </fieldset>
-        <div class="field"><label for="rq-refs">Reference link (Google Drive, Imgur, Pinterest board)</label><input id="rq-refs" name="references" type="url" placeholder="https://"></div>
-        <div class="field"><label for="rq-notes">Tell us about your character</label><textarea id="rq-notes" name="notes" rows="4" placeholder="Personality, pose ideas, mood, toggles you want…"></textarea></div>
         <label class="check"><input type="checkbox" name="agree_tos" required style="width:18px;height:18px;margin-top:2px"> I have read the <a href="/tos" target="_blank" rel="noopener" style="color:var(--accent-text)">Terms of Service</a>.</label>
         <p class="note" style="margin:0">We keep your name, contact, references, and message only to quote and reply to you. Email us any time to have them deleted.</p>
         <p class="note" id="formErr" role="alert" style="color:var(--red)"></p>
