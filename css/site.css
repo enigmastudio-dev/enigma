@@ -731,3 +731,16 @@ body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(i
   .tog-block .tog-card:hover{transform:translateY(-4px) scale(1.04)}
   .tog-block .tog-grid:has(.tog-card:hover) .tog-card:not(:hover){transform:none;filter:none;opacity:1}
 }
+/* service choices: the picked one shows its art behind the text (site.js paintSvcArt) */
+.svc-card,.svc-opt{position:relative;overflow:hidden;isolation:isolate}
+.svc-card{min-height:132px}
+.svc-opt{min-height:104px}
+.svc-card > :not(.svc-art),.svc-opt > :not(.svc-art){position:relative;z-index:1;transition:color .3s}
+.svc-art{position:absolute;inset:0;z-index:0;opacity:0;transform:scale(1.08);transition:opacity .45s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.svc-art img,.svc-art video{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.svc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,18,.88) 0%,rgba(10,8,18,.55) 55%,rgba(10,8,18,.25) 100%)}
+[aria-checked="true"] > .svc-art{opacity:1;transform:none}
+@media (hover:hover){[aria-checked="false"]:hover > .svc-art{opacity:.22;transform:scale(1.04)}}
+.svc-card[aria-checked="true"] b,.svc-opt[aria-checked="true"] b{color:#fff}
+.svc-card[aria-checked="true"] small,.svc-opt[aria-checked="true"] small{color:rgba(255,255,255,.82)}
+@media (prefers-reduced-motion:reduce){.svc-art{transition:none;transform:none}}

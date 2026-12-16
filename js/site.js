@@ -458,6 +458,7 @@
       es.svc === "pkg" ? "Your artist draws the model and " + title(nameOf("x")) + " rigs it. Percent add-ons are worked out from the package price." :
       "Pick your artist under Preferred artist below. Percent add-ons are worked out from the package price.";
     syncArtists();
+    paintSvcArt();
     $("estTier").innerHTML = tiersFor(es.svc).map(function (t, i) { return '<option value="' + i + '"' + (i === es.tier ? " selected" : "") + '>' + esc(t.name) + ' · ' + money(t.price) + (t.days ? ' · ' + esc(t.days) : "") + '</option>'; }).join("");
     var adds = C.addons[es.svc] || [];
     // add-ons as full-width rows under small group titles; one pick per group (bg, use, rush), the rest under Extras
@@ -471,6 +472,28 @@
       var items = adds.map(function (a, i) { return [a, i]; }).filter(function (p) { return g[0] ? p[0].group === g[0] : !known(p[0]); });
       return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
+  }
+  /* each service choice carries a piece from the portfolio; it fades in when that choice is picked */
+  function svcArtSrc(key) {
+    var v = galItems("v"), i = galItems("i"), cov = C.galleryCover || {};
+    var pick = function (list, n) { var g = list[Math.min(n, list.length - 1)]; return g ? safeImg(g.img) : ""; };
+    return {
+      v: safeImg(cov.v || "") || pick(v, 0),
+      i: safeImg(cov.i || "") || pick(i, 0),
+      pkg: pick(v, 2), model: pick(v, 1),
+      rig: sampleOf("x") || pick(v, 0)
+    }[key] || "";
+  }
+  function paintSvcArt() {
+    document.querySelectorAll("#estPanel [data-etype],#estPanel [data-esvc]").forEach(function (b) {
+      var src = svcArtSrc(b.dataset.etype || b.dataset.esvc);
+      var box = b.querySelector(".svc-art");
+      if (!src) { if (box) box.remove(); return; }
+      if (box && box.dataset.src === src) return;
+      if (!box) { box = document.createElement("span"); box.className = "svc-art"; box.setAttribute("aria-hidden", "true"); b.insertBefore(box, b.firstChild); }
+      box.dataset.src = src;
+      box.innerHTML = isVid(src) ? vidTag(src, "", "") : '<img src="' + esc(src) + '" alt="" loading="lazy">';
+    });
   }
   /* the rigger shows only for Rig only; illustrators (and Match me) for every other service */
   var lastArt = "a";   // illustrator picked before switching to Rig only, restored when switching back
