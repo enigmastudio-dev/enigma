@@ -473,6 +473,7 @@
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
   /* the rigger shows only for Rig only; illustrators (and Match me) for every other service */
+  var lastArt = "a";   // illustrator picked before switching to Rig only, restored when switching back
   function syncArtists() {
     var form = $("requestForm"); if (!form || !es) return;
     var rig = es.svc === "rig";
@@ -480,7 +481,8 @@
       var show = rig ? r.value === "x" : r.value !== "x";
       r.closest("label").hidden = !show; r.disabled = !show;
     });
-    var want = rig ? "x" : (/^(a|b|c|match)$/.test(es.art) ? es.art : "a");
+    if (/^(a|b|c|match)$/.test(es.art)) lastArt = es.art;
+    var want = rig ? "x" : lastArt;
     var r = form.querySelector('input[name="artist"][value="' + want + '"]'); if (r) r.checked = true;
     es.art = want;
     if ($("artistLegend")) $("artistLegend").textContent = rig ? "Your rigger" : "Preferred artist";
@@ -488,7 +490,7 @@
   function setSvc(svc) {
     if (svc === es.svc) return;
     es.svc = svc; es.tier = svc === "ill" ? 1 : 0; es.add = {};
-    saveEs(); renderEstPanel();
+    syncArtists(); saveEs(); renderEstPanel();
   }
   function renderEstimate() {
     if (!$("estPanel")) return;
