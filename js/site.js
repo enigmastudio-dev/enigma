@@ -473,16 +473,9 @@
       return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
-  /* each service choice carries a piece from the portfolio; it fades in when that choice is picked */
-  function svcArtSrc(key) {
-    var v = galItems("v"), i = galItems("i"), cov = C.galleryCover || {};
-    var pick = function (list, n) { var g = list[Math.min(n, list.length - 1)]; return g ? safeImg(g.img) : ""; };
-    return {
-      v: safeImg(cov.v || "") || pick(v, 0),
-      i: safeImg(cov.i || "") || pick(i, 0),
-      pkg: pick(v, 2), model: pick(v, 1),
-      rig: sampleOf("x") || pick(v, 0)
-    }[key] || "";
+  /* Rig only carries an example of the rigging; it fades in when picked */
+  function svcArtSrc(key) {   // only Rig only shows an example (Dyrave's rig clip); the other choices stay plain
+    return key === "rig" ? sampleOf("x") : "";
   }
   function paintSvcArt() {
     document.querySelectorAll("#estPanel [data-etype],#estPanel [data-esvc]").forEach(function (b) {
