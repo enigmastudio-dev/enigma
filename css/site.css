@@ -758,3 +758,4 @@ body.cue-off .scroll-cue{opacity:0;transform:translate(-50%,12px);pointer-events
 @keyframes cue-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}71%,100%{transform:translateY(0);opacity:0}}
 @media (max-width:600px){.scroll-cue{gap:6px}.scroll-cue-mouse{width:20px;height:32px;padding-top:6px}.scroll-cue-t{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.scroll-cue-mouse i{animation:none}}
+.scroll-cue{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
