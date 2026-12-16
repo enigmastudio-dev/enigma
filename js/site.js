@@ -463,15 +463,20 @@
     paintSvcArt();
     $("estTier").innerHTML = tiersFor(es.svc).map(function (t, i) { return '<option value="' + i + '"' + (i === es.tier ? " selected" : "") + '>' + esc(t.name) + ' · ' + money(t.price) + (t.days ? ' · ' + esc(t.days) : "") + '</option>'; }).join("");
     var adds = C.addons[es.svc] || [];
-    // add-ons as full-width rows under small group titles; one pick per group (bg, use, rush), the rest under Extras
-    var GROUPS = [["bg", "Background"], ["use", "Use"], ["rush", "Speed"], ["", "Extras"]];
+    // add-ons by purpose: Background, Extras (cheapest first), Usage & privacy, then Speed last.
+    // One pick per data group (bg, use, rush) still applies; this only sets where each row shows.
+    var GROUPS = [["bg", "Background"], ["extra", "Extras"], ["use", "Usage & privacy"], ["rush", "Speed"]];
+    var where = function (a) {
+      if (a.group === "bg" || a.group === "rush" || a.group === "use") return a.group;
+      return /merch|commercial|private|nda/i.test(a.label) ? "use" : "extra";
+    };
     var row = function (a, i) {
       var on = !!es.add[i];
       return '<button type="button" class="chip add-row" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="l">' + esc(a.label) + '</span><span class="p">' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</span></button>';
     };
     $("estAdds").innerHTML = adds.length ? GROUPS.map(function (g) {
-      var known = function (a) { return GROUPS.some(function (x) { return x[0] && x[0] === a.group; }); };
-      var items = adds.map(function (a, i) { return [a, i]; }).filter(function (p) { return g[0] ? p[0].group === g[0] : !known(p[0]); });
+      var items = adds.map(function (a, i) { return [a, i]; }).filter(function (p) { return where(p[0]) === g[0]; });
+      if (g[0] === "extra") items.sort(function (x, y) { return ((x[0].type === "pct") - (y[0].type === "pct")) || (+x[0].value - +y[0].value); });
       return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
