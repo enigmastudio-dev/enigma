@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem("enigma-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>
 /* Page slide direction: compare the nav position of the page we came from and the one we are on. */
-(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
+(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-vtuber":2.2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
 function pos(u){try{var p=new URL(u).pathname.split("/").pop().replace(/\.html$/,"");return p in O?O[p]:null}catch(e){return null}}
 addEventListener("pagereveal",function(e){var vt=e.viewTransition;if(!vt)return;var a=window.navigation&&navigation.activation;
 var f=a&&a.from?pos(a.from.url):null,t=a&&a.entry?pos(a.entry.url):null;
@@ -45,7 +45,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
     <section id="gallery" class="wrap section">
     <div class="head">
       <div><h1 class="h2">Art files</h1></div>
-      <nav class="tabs" aria-label="Gallery category"><a href="/gallery">Vtuber</a><a href="/gallery-illustrations" aria-current="page">Illustrations</a></nav>
+      <nav class="tabs" aria-label="Gallery category"><a href="/gallery-vtuber">Vtuber</a><a href="/gallery-illustrations" aria-current="page">Illustrations</a></nav>
     </div>
     <div class="gal-filter" id="galFilter" role="group" aria-label="Show work by artist"></div>
     <div class="gal-grid" id="galGrid"></div>

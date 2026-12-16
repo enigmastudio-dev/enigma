@@ -685,3 +685,22 @@ html.lenis{scroll-behavior:auto}
 /* home: Our team sits right under the hero, Explore follows as a normal band */
 body[data-page] #team{border-top:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg2) 55%,transparent) 160px)}
 body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+/* /gallery: pick a category, two square cards */
+.pick-head{display:grid;gap:8px;justify-items:center;text-align:center;margin-bottom:32px}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:960px;margin-inline:auto}
+.pick-grid:has(.pick-card[hidden]){grid-template-columns:minmax(0,480px);justify-content:center}
+.pick-card{position:relative;display:block;aspect-ratio:1;overflow:hidden;border:1px solid var(--border);border-radius:0 0 48px 0;background:var(--card);color:#fff;text-decoration:none;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s}
+.pick-img,.pick-img img{position:absolute;inset:0;width:100%;height:100%}
+.pick-img img{object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.pick-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,7,14,.85));pointer-events:none}
+.pick-label{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;display:grid;gap:4px}
+.pick-label b{font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.1}
+.pick-label small{font-family:var(--f-hud);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+@media (hover:hover){
+  .pick-card:hover{z-index:2;transform:translateY(-8px) scale(1.03);border-color:var(--accent-text);box-shadow:0 28px 50px -16px rgba(0,0,0,.7),0 0 0 1px var(--accent-text),0 14px 40px -10px color-mix(in srgb,var(--accent) 75%,transparent)}
+  .pick-card:hover .pick-img img{transform:scale(1.06)}
+}
+.pick-card:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+@media (max-width:600px){.pick-grid{gap:12px}.pick-card{border-radius:0 0 28px 0}.pick-label{left:14px;right:14px;bottom:12px}.pick-label small{font-size:10px;letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){.pick-card,.pick-img img{transition:none}}

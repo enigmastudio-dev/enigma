@@ -108,7 +108,7 @@
   }
   function byArtist(g, k) { return k === "x" ? (g.artist === "x" || !!g.rig) : g.artist === k; }
   function galFor(tab, k) { return galItems(tab).filter(function (g) { return !k || byArtist(g, k); }); }
-  function galHref(tab, k) { return (tab === "i" ? "/gallery-illustrations" : "/gallery") + (k ? "?artist=" + artistSlug(k) : ""); }
+  function galHref(tab, k) { return (tab === "i" ? "/gallery-illustrations" : "/gallery-vtuber") + (k ? "?artist=" + artistSlug(k) : ""); }
   function renderGalFilter(k) {
     var box = $("galFilter"); if (!box) return;
     var who = ARTISTS.filter(function (a) { return galFor("i", a).length || galFor("v", a).length; });
@@ -140,12 +140,22 @@
     vt.finished.finally(function () { root.classList.remove("vt-gal"); });
   });
 
+  /* /gallery: two square choices, each showing the first piece of its category */
+  function renderGalPick() {
+    var box = $("galPick"); if (!box) return;
+    if (/[?&]artist=/.test(location.search)) { location.replace("/gallery-vtuber" + location.search); return; }   // old shared links
+    [["v", 0], ["i", 1]].forEach(function (t) {
+      var card = box.children[t[1]], list = galItems(t[0]), g = list[0];
+      if (!card) return;
+      card.hidden = !list.length;
+      var src = g ? (isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) : "";
+      card.querySelector(".pick-img").innerHTML = src ? '<img src="' + esc(src) + '" alt="" loading="eager">' : "";
+      card.querySelector("small").textContent = list.length + (t[0] === "v" ? (list.length === 1 ? " model" : " models") : (list.length === 1 ? " illustration" : " illustrations"));
+    });
+  }
   function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
   function renderGallery() {
-    // while the VTuber tab is empty, links to the gallery open the illustrations tab
-    if (!galItems("v").length && galItems("i").length) {
-      document.querySelectorAll('a[href="/gallery"]').forEach(function (a) { if (!a.closest(".tabs")) a.setAttribute("href", "/gallery-illustrations"); });
-    }
+    renderGalPick();
     if (!$("galGrid")) return;
     var ak = artistFromUrl(), other = st.gal === "v" ? "i" : "v";
     var items = galFor(st.gal, ak);
@@ -158,7 +168,7 @@
     }
     if (!items.length) {
       $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : "Illustrations coming soon.") + '</p>' +
-        (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+        (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery-vtuber") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
       return;
     }
     var figs = items.map(function (g, i) {
@@ -774,7 +784,7 @@
      Internal links swap the page content in place instead of loading a new document,
      so the background music keeps playing without a break. The slide direction follows
      the nav order. Any failure falls back to a normal page load. */
-  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-illustrations": 2.5, toggles: 3, prices: 4, contact: 5, queue: 6, tos: 7 };
+  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-vtuber": 2.2, "gallery-illustrations": 2.5, toggles: 3, prices: 4, contact: 5, queue: 6, tos: 7 };
   var pageKey = function (path) { var k = path.split("/").pop().replace(/\.html$/, ""); return Object.prototype.hasOwnProperty.call(ORDER, k) ? k : null; };
   var canTypes = !!(window.ViewTransition && "types" in ViewTransition.prototype);
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

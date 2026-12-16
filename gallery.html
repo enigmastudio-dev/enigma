@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VTuber Model Gallery · Enigma Studio</title>
-<meta name="description" content="Live2D VTuber models, rigs, and toggle sets made by Enigma Studio. Browse finished models by artist and picture what your own VTuber debut could look like.">
+<title>Gallery · Enigma Studio</title>
+<meta name="description" content="Browse Enigma Studio work: Live2D VTuber models and anime character illustrations. Pick a category to see finished pieces by artist.">
 <link rel="canonical" href="https://www.enigmvstudio.com/gallery">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enigma Studio">
 <meta property="og:title" content="VTuber Model Gallery · Enigma Studio">
-<meta property="og:description" content="Live2D VTuber models, rigs, and toggle sets made by Enigma Studio. Browse finished models by artist and picture what your own VTuber debut could look like.">
+<meta property="og:description" content="Browse Enigma Studio work: Live2D VTuber models and anime character illustrations. Pick a category to see finished pieces by artist.">
 <meta property="og:url" content="https://www.enigmvstudio.com/gallery">
 <meta property="og:image" content="https://www.enigmvstudio.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,14 +24,14 @@
 <script>try{var t=localStorage.getItem("enigma-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>
 /* Page slide direction: compare the nav position of the page we came from and the one we are on. */
-(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
+(function(){var O={"":0,"index":0,"team":1,"gallery":2,"gallery-vtuber":2.2,"gallery-illustrations":2.5,"toggles":3,"prices":4,"contact":5,"queue":6,"tos":7};
 function pos(u){try{var p=new URL(u).pathname.split("/").pop().replace(/\.html$/,"");return p in O?O[p]:null}catch(e){return null}}
 addEventListener("pagereveal",function(e){var vt=e.viewTransition;if(!vt)return;var a=window.navigation&&navigation.activation;
 var f=a&&a.from?pos(a.from.url):null,t=a&&a.entry?pos(a.entry.url):null;
 if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forward":"back")});})();
 </script>
 </head>
-<body data-page="gallery" data-gal="v">
+<body data-page="gallery">
 
 <header class="wrap">
   <nav class="nav" aria-label="Main">
@@ -43,15 +43,16 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
 <main>
     <section id="gallery" class="wrap section">
-    <div class="head">
-      <div><h1 class="h2">Art files</h1></div>
-      <nav class="tabs" aria-label="Gallery category"><a href="/gallery" aria-current="page">Vtuber</a><a href="/gallery-illustrations">Illustrations</a></nav>
+    <div class="pick-head">
+      <h1 class="h2">Art files</h1>
+      <p class="lead">Choose what you want to see.</p>
     </div>
-    <div class="gal-filter" id="galFilter" role="group" aria-label="Show work by artist"></div>
-    <div class="gal-grid" id="galGrid"></div>
+    <div class="pick-grid" id="galPick">
+      <a class="pick-card" href="/gallery-vtuber"><span class="pick-img"></span><span class="pick-label"><b>Vtuber</b><small>Live2D models</small></span></a>
+      <a class="pick-card" href="/gallery-illustrations"><span class="pick-img"></span><span class="pick-label"><b>Illustrations</b><small>Character art</small></span></a>
+    </div>
   </section>
 
-  
 </main>
 
 <footer class="footer">
