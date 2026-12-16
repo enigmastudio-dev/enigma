@@ -760,3 +760,7 @@ body.cue-off .scroll-cue{opacity:0;transform:translate(-50%,12px);pointer-events
 @media (prefers-reduced-motion:reduce){.scroll-cue-mouse i{animation:none}}
 .scroll-cue{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 @media (max-width:600px){.scroll-cue{display:none}}
+/* short pages (Queue, Gallery landing…): the footer stays at the bottom of the screen */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body > main{flex:1 0 auto}
+body > .footer{flex-shrink:0}
