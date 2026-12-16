@@ -473,9 +473,13 @@
       return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
-  /* Rig only carries an example of the rigging; it fades in when picked */
-  function svcArtSrc(key) {   // only Rig only shows an example (Dyrave's rig clip); the other choices stay plain
-    return key === "rig" ? sampleOf("x") : "";
+  /* service type cards and Rig only carry art; it fades in when picked */
+  function svcArtSrc(key) {   // the two service type cards and Rig only show art; the other VTuber sub-choices stay plain
+    var cov = C.galleryCover || {}, first = function (t) { var g = galItems(t)[0]; return g ? safeImg(g.img) : ""; };
+    if (key === "v") return safeImg(cov.v || "") || first("v");
+    if (key === "i") return safeImg(cov.i || "") || first("i");
+    if (key === "rig") return sampleOf("x");
+    return "";
   }
   function paintSvcArt() {
     document.querySelectorAll("#estPanel [data-etype],#estPanel [data-esvc]").forEach(function (b) {
