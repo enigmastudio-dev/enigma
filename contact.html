@@ -35,7 +35,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
 
 <header class="wrap">
   <nav class="nav" aria-label="Main">
-    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/gallery">GALLERY</a><a href="/toggles">TOGGLES</a><a href="/contact" aria-current="page">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos">TOS &amp; FAQ</a></div>
+    <div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/gallery">GALLERY</a><a href="/contact" aria-current="page">REQUEST FORM</a><a href="/queue">QUEUE</a><a href="/tos">TOS &amp; FAQ</a></div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <a class="logo" href="/"><b>ENIGMA<br>STUDIO</b><i><img src="assets/contact-icon.webp" alt="" width="256" height="256"></i></a>
   </nav>
@@ -80,12 +80,29 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
         <input type="hidden" name="estimate" id="estimateField">
         <div class="est-panel" id="estPanel">
           <span class="est-panel-h">01 · Your commission</span>
-          <div class="f2">
-            <div class="field"><label for="estSvc">Service</label><select id="estSvc"></select></div>
-            <div class="field"><label for="estTier">Package</label><select id="estTier"></select></div>
+          <div class="field"><span class="est-panel-l" id="svcTypeL">What do you need?</span>
+            <div class="svc-pick" role="radiogroup" aria-labelledby="svcTypeL">
+              <button type="button" class="svc-card" role="radio" data-etype="v" aria-checked="false"><b>VTuber service</b><small>Live2D model art, rigging, or both</small></button>
+              <button type="button" class="svc-card" role="radio" data-etype="i" aria-checked="false"><b>Illustration service</b><small>Fully rendered anime character art</small></button>
+            </div>
           </div>
+          <div class="field" id="vtKindWrap"><span class="est-panel-l" id="vtKindL">Which VTuber service?</span>
+            <div class="svc-sub" role="radiogroup" aria-labelledby="vtKindL">
+              <button type="button" class="svc-opt" role="radio" data-esvc="pkg" aria-checked="false"><b>Art + rig bundle</b><small>Model art and rigging, ready to debut</small></button>
+              <button type="button" class="svc-opt" role="radio" data-esvc="model" aria-checked="false"><b>Model art only</b><small>Rig-ready separated PSD</small></button>
+              <button type="button" class="svc-opt" role="radio" data-esvc="rig" aria-checked="false"><b>Rig only</b><small>You already have the art</small></button>
+            </div>
+          </div>
+          <div class="field"><label for="estTier">Package</label><select id="estTier"></select></div>
           <div class="field"><span class="est-panel-l">Add-ons</span><div class="est-adds" id="estAdds"></div></div>
-          <p class="note" style="margin:0">The artist follows your choice under Preferred artist below. Percent add-ons are worked out from the package price.</p>
+          <div class="tog-block" id="toggles">
+            <span class="est-panel-l">Expressions &amp; toggles</span>
+            <p class="note" id="togIntro" style="margin:0"></p>
+            <div class="price-box" id="togPrices"></div>
+            <div class="tog-grid" id="togGrid"></div>
+            <p class="note" style="margin:0">Want some? List them under "Tell us about your character" below.</p>
+          </div>
+          <p class="note" id="estNote" style="margin:0"></p>
           <strong id="formSummary" class="sr-only"></strong>
         </div>
         <div class="f2">
@@ -93,12 +110,12 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
           <div class="field"><label for="rq-contact">Email or Discord</label><input id="rq-contact" name="contact" type="text" placeholder="Where should we reply?" required></div>
         </div>
         <fieldset>
-          <legend>Preferred artist</legend>
+          <legend id="artistLegend">Preferred artist</legend>
           <div class="radios">
             <label><input type="radio" name="artist" value="a" checked> <span data-name="a">COMGI</span></label>
             <label><input type="radio" name="artist" value="b"> <span data-name="b">AXNONS</span></label>
             <label><input type="radio" name="artist" value="c"> <span data-name="c">MANDALU</span></label>
-            <label><input type="radio" name="artist" value="x"> <span data-name="x">DYRAVE</span> (rig only)</label>
+            <label><input type="radio" name="artist" value="x"> <span data-name="x">DYRAVE</span></label>
             <label><input type="radio" name="artist" value="match"> Match me</label>
           </div>
         </fieldset>

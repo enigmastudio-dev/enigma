@@ -704,3 +704,19 @@ body[data-page] #explore{border-top:1px solid var(--line);background:color-mix(i
 .pick-card:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
 @media (max-width:600px){.pick-grid{gap:12px}.pick-card{border-radius:0 0 28px 0}.pick-label{left:14px;right:14px;bottom:12px}.pick-label small{font-size:10px;letter-spacing:.1em}}
 @media (prefers-reduced-motion:reduce){.pick-card,.pick-img img{transition:none}}
+/* request form: service type cards, VTuber sub-choices, toggles shown for VTuber services */
+.svc-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.svc-card,.svc-opt{display:grid;gap:4px;align-content:start;text-align:left;padding:16px;border:1px solid var(--line3);border-radius:0 0 18px 0;background:transparent;color:var(--hi);font:inherit;cursor:pointer;
+  transition:border-color .2s,background-color .2s,transform .2s}
+.svc-opt{padding:12px 14px;border-radius:0 0 14px 0}
+.svc-card b{font-size:17px}.svc-opt b{font-size:14.5px}
+.svc-card small,.svc-opt small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.svc-card:hover,.svc-opt:hover{border-color:var(--accent-text)}
+.svc-card[aria-checked="true"],.svc-opt[aria-checked="true"]{border-color:var(--accent-text);background:color-mix(in srgb,var(--accent-text) 14%,transparent);box-shadow:inset 0 0 0 1px var(--accent-text)}
+.svc-card:focus-visible,.svc-opt:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+#vtKindWrap[hidden],.tog-block[hidden],.radios label[hidden]{display:none}
+.tog-block{display:grid;gap:10px;padding-top:14px;border-top:1px dashed var(--border);scroll-margin-top:110px}
+.tog-block .price-box{margin-top:0}
+.tog-block .tog-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+@media (max-width:600px){.svc-sub{grid-template-columns:1fr}.svc-card{padding:14px}.svc-card b{font-size:15.5px}}

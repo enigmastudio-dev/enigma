@@ -449,7 +449,15 @@
   }
   function renderEstPanel() {
     if (!$("estPanel") || !es) return;
-    $("estSvc").innerHTML = Object.keys(SVC_NAMES).map(function (k) { return '<option value="' + k + '"' + (k === es.svc ? " selected" : "") + '>' + SVC_NAMES[k] + '</option>'; }).join("");
+    var vt = es.svc !== "ill";
+    document.querySelectorAll("#estPanel [data-etype]").forEach(function (b) { b.setAttribute("aria-checked", String((b.dataset.etype === "v") === vt)); });
+    document.querySelectorAll("#estPanel [data-esvc]").forEach(function (b) { b.setAttribute("aria-checked", String(b.dataset.esvc === es.svc)); });
+    $("vtKindWrap").hidden = !vt;
+    if ($("toggles")) $("toggles").hidden = !vt;
+    $("estNote").textContent = es.svc === "rig" ? title(nameOf("x")) + " rigs the separated PSD you already have." :
+      es.svc === "pkg" ? "Your artist draws the model and " + title(nameOf("x")) + " rigs it. Percent add-ons are worked out from the package price." :
+      "Pick your artist under Preferred artist below. Percent add-ons are worked out from the package price.";
+    syncArtists();
     $("estTier").innerHTML = tiersFor(es.svc).map(function (t, i) { return '<option value="' + i + '"' + (i === es.tier ? " selected" : "") + '>' + esc(t.name) + ' · ' + money(t.price) + (t.days ? ' · ' + esc(t.days) : "") + '</option>'; }).join("");
     var adds = C.addons[es.svc] || [];
     // add-ons as full-width rows under small group titles; one pick per group (bg, use, rush), the rest under Extras
@@ -464,6 +472,24 @@
       return items.length ? '<div class="add-group"><span class="add-group-h">' + g[1] + '</span>' + items.map(function (p) { return row(p[0], p[1]); }).join("") + '</div>' : "";
     }).join("") : '<span class="note">No add-ons for this service.</span>';
   }
+  /* the rigger shows only for Rig only; illustrators (and Match me) for every other service */
+  function syncArtists() {
+    var form = $("requestForm"); if (!form || !es) return;
+    var rig = es.svc === "rig";
+    form.querySelectorAll('input[name="artist"]').forEach(function (r) {
+      var show = rig ? r.value === "x" : r.value !== "x";
+      r.closest("label").hidden = !show; r.disabled = !show;
+    });
+    var want = rig ? "x" : (/^(a|b|c|match)$/.test(es.art) ? es.art : "a");
+    var r = form.querySelector('input[name="artist"][value="' + want + '"]'); if (r) r.checked = true;
+    es.art = want;
+    if ($("artistLegend")) $("artistLegend").textContent = rig ? "Your rigger" : "Preferred artist";
+  }
+  function setSvc(svc) {
+    if (svc === es.svc) return;
+    es.svc = svc; es.tier = svc === "ill" ? 1 : 0; es.add = {};
+    saveEs(); renderEstPanel();
+  }
   function renderEstimate() {
     if (!$("estPanel")) return;
     var e = readEst();
@@ -471,6 +497,7 @@
       var s0 = e && e.state, h = location.hash || "", m;
       es = s0 ? { svc: s0.svc, tier: +s0.tier || 0, add: s0.add || {}, art: s0.svc === "rig" ? "x" : s0.art } : { svc: "ill", tier: 1, add: {}, art: formArtist() };
       if ((m = /^#order-(ill|pkg|model|rig)-(\d+)$/.exec(h))) { es.svc = m[1]; es.tier = +m[2]; es.add = {}; if (es.svc === "rig") es.art = "x"; else if (es.art === "x") es.art = "a"; }
+      else if (h === "#toggles" && es.svc === "ill") { es.svc = "pkg"; es.tier = 0; es.add = {}; }
       else if ((m = /^#artist-([abcx])$/.exec(h))) { es.art = m[1]; if (m[1] === "x") { es.svc = "rig"; es.tier = 0; es.add = {}; } else if (es.svc === "rig") { es.svc = "ill"; es.tier = 1; es.add = {}; } }
       var r = document.querySelector('#requestForm input[name="artist"][value="' + es.art + '"]'); if (r) r.checked = true;
       saveEs(); renderEstPanel(); return;
@@ -480,6 +507,9 @@
   }
   document.addEventListener("click", function (ev) {
     if (!C || !$("estPanel")) return;
+    var ty = ev.target.closest("[data-etype]"), sv = ev.target.closest("[data-esvc]");
+    if (ty) { setSvc(ty.dataset.etype === "i" ? "ill" : (es.svc !== "ill" ? es.svc : "pkg")); return; }
+    if (sv) { setSvc(sv.dataset.esvc); return; }
     var c = ev.target.closest("[data-eadd]");
     if (c) {
       var ai = +c.dataset.eadd, list = C.addons[es.svc] || [], on = !es.add[ai];
@@ -489,13 +519,10 @@
   });
   document.addEventListener("change", function (ev) {
     if (!C || !es) return;
-    if (ev.target.id === "estSvc") { es.svc = ev.target.value; es.tier = es.svc === "ill" ? 1 : 0; es.add = {}; if (es.svc === "rig") { es.art = "x"; var rx = document.querySelector('#requestForm input[name="artist"][value="x"]'); if (rx) rx.checked = true; } saveEs(); renderEstPanel(); }
-    else if (ev.target.id === "estTier") { es.tier = +ev.target.value; saveEs(); }
+    if (ev.target.id === "estTier") { es.tier = +ev.target.value; saveEs(); }
     else if (ev.target.name === "artist" && ev.target.closest("#requestForm")) {
       es.art = ev.target.value;
-      if (es.art === "x" && es.svc !== "rig") { es.svc = "rig"; es.tier = 0; es.add = {}; }
-      else if (es.art !== "x" && es.svc === "rig") { es.svc = "pkg"; es.tier = 0; es.add = {}; }
-      if (readEst()) { saveEs(); renderEstPanel(); }
+      if (readEst()) saveEs();
     }
   });
 
