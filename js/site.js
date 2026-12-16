@@ -886,6 +886,17 @@
     softGo(new URL(location.href), false).catch(function () { location.reload(); });
   });
 
+  /* home: the scroll cue fades once the visitor scrolls; a click glides to Our team */
+  function syncCue() { document.body.classList.toggle("cue-off", window.scrollY > 40); }
+  window.addEventListener("scroll", syncCue, { passive: true });
+  syncCue();
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest(".scroll-cue"); if (!c) return;
+    var t = document.getElementById("team"); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (lenis) lenis.scrollTo(t, { offset: -16 }); else t.scrollIntoView({ behavior: "smooth" });
+  }, true);
+
   /* ---------- smooth scroll: Lenis (self-hosted), mouse and trackpad only; touch keeps the native scroll ---------- */
   var lenis = null;
   (function () {
