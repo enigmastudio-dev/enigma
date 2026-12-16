@@ -769,3 +769,7 @@ body > header{width:100%;box-sizing:border-box}
 .tos-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .tos-card li{position:relative;padding-left:16px;font-size:15px;line-height:1.45;color:var(--soft)}
 .tos-card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+/* hero CTA a little larger */
+.hero-cta .btn{font-size:18px;min-height:58px;padding:0 32px}
+@media (min-width:1601px){.hero-cta .btn{font-size:1.15vw;min-height:3.5vw;padding:0 1.7vw}}
+@media (max-width:600px){.hero-cta .btn{font-size:17px;min-height:54px;padding:0 26px}}
