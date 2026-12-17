@@ -887,3 +887,10 @@ body > header{width:100%;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){
   .hero-art.is-piece .hero-frame .hero-team,.hero-art.is-piece .hero-frame::after{animation:none}
 }
+/* hero polish fixes: no boxy glow behind the title; tablets get a taller frame so the whole face shows */
+:root:not([data-theme="light"]) .hero:has(.hero-art.is-piece) h1{filter:none}
+@media (min-width:701px) and (max-width:900px){
+  .hero-art.is-piece .hero-frame{aspect-ratio:4/3}
+  .hero-art.is-piece .hero-frame .hero-team{object-position:50% 4%}
+}
+@media (max-width:900px){.scroll-cue{display:none}}
