@@ -920,3 +920,10 @@ html:active-view-transition-type(back)::view-transition-new(page),html:active-vi
 @keyframes vt-in-right{from{transform:translateX(4vw);opacity:0}}
 @keyframes vt-out-right{to{transform:translateX(4vw);opacity:0}}
 @keyframes vt-in-left{from{transform:translateX(-4vw);opacity:0}}
+/* performance: no endless zoom on the masked hero art (it repainted the whole art every frame); the blur-in ends cleanly */
+.hero-art.is-piece .hero-frame .hero-team{animation:hero-in 1.6s cubic-bezier(.22,1,.36,1) backwards}
+@media (min-width:701px){.hero-art.is-piece .hero-frame .hero-team{animation:hero-in 1.6s cubic-bezier(.22,1,.36,1) backwards}}
+.twinkles i{box-shadow:none}
+/* decorative loops pause while scrolling and during page changes */
+html.is-scrolling .twinkles i,html.vt-busy .twinkles i,
+html.is-scrolling .hero-art.is-piece .hero-frame::after,html.vt-busy .hero-art.is-piece .hero-frame::after{animation-play-state:paused}

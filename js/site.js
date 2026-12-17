@@ -754,7 +754,7 @@
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var box = document.createElement("div");
     box.className = "twinkles"; box.setAttribute("aria-hidden", "true");
-    var n = Math.min(60, Math.max(14, Math.round(innerWidth * innerHeight / (innerWidth <= 600 ? 44000 : 22000))));
+    var n = Math.min(36, Math.max(12, Math.round(innerWidth * innerHeight / (innerWidth <= 600 ? 44000 : 34000))));
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     for (var i = 0; i < n; i++) {
       var d = rnd(2.4, 8), size = rnd(1, 2.4), el = document.createElement("i");
@@ -917,7 +917,11 @@
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     };
     var dir = from !== null && to !== null && ORDER[to] !== ORDER[from] ? (ORDER[to] > ORDER[from] ? "forward" : "back") : null;
-    if (document.startViewTransition && canTypes && dir && !reduceMotion) document.startViewTransition({ update: function () { swap(); return firstPicsReady(); }, types: [dir] });
+    if (document.startViewTransition && canTypes && dir && !reduceMotion) {
+      var rootEl = document.documentElement; rootEl.classList.add("vt-busy");
+      var vtx = document.startViewTransition({ update: function () { swap(); return firstPicsReady(); }, types: [dir] });
+      vtx.finished.finally(function () { rootEl.classList.remove("vt-busy"); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
+    }
     else swap();
   }
   document.addEventListener("click", function (e) {
@@ -936,6 +940,13 @@
 
   /* home: the scroll cue fades once the visitor scrolls; a click glides to Our team */
   function syncCue() { document.body.classList.toggle("cue-off", window.scrollY > 40); }
+  // decorative loops (twinkles, sheen) pause while the page scrolls, so every frame goes to the scroll
+  var scrollIdle = 0;
+  window.addEventListener("scroll", function () {
+    var r = document.documentElement;
+    if (!r.classList.contains("is-scrolling")) r.classList.add("is-scrolling");
+    clearTimeout(scrollIdle); scrollIdle = setTimeout(function () { r.classList.remove("is-scrolling"); }, 180);
+  }, { passive: true });
   window.addEventListener("scroll", syncCue, { passive: true });
   syncCue();
   document.addEventListener("click", function (e) {
@@ -953,8 +964,17 @@
     var s = document.createElement("script"); s.src = "/js/vendor/lenis.min.js";
     s.onload = function () {
       if (!window.Lenis) return;
-      lenis = new window.Lenis({ autoRaf: true, lerp: .1, wheelMultiplier: 1, allowNestedScroll: true });
+      lenis = new window.Lenis({ autoRaf: false, lerp: .1, wheelMultiplier: 1, allowNestedScroll: true });
       lenis.on("scroll", function () { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
+      // one frame loop for everything: Lenis runs on its own rAF until GSAP arrives, then on GSAP's ticker
+      var onGsap = false;
+      (function raf(t) { if (onGsap) return; lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      window.EnigmaLenisToGsap = function (gsap) {
+        if (onGsap || !gsap) return; onGsap = true;
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      };
+      if (window.gsap) window.EnigmaLenisToGsap(window.gsap);
       if (document.documentElement.classList.contains("lb-open")) lenis.stop();
     };
     document.head.appendChild(s);

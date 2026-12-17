@@ -124,6 +124,8 @@
     loadGsap().then(function () {
       if (document.querySelector("main") !== main) return;
       var gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
+      ST.config({ ignoreMobileResize: true });
+      if (window.EnigmaLenisToGsap) window.EnigmaLenisToGsap(gsap);
       if (gsCtx) gsCtx.revert();
       gsMain = main;
       gsCtx = gsap.context(function () {
