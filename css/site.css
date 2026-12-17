@@ -909,3 +909,5 @@ body > header{width:100%;box-sizing:border-box}
 .lightbox .lb-btn,.lightbox .lb-count{z-index:2}
 @media (prefers-reduced-motion:reduce){.lightbox .fx-lb{display:none}}
 
+/* GSAP scroll motion (fx.js): hover transitions pause while a card rises, so the tween stays smooth */
+.gs-rise{transition:none!important}

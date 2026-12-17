@@ -931,6 +931,7 @@
     s.onload = function () {
       if (!window.Lenis) return;
       lenis = new window.Lenis({ autoRaf: true, lerp: .1, wheelMultiplier: 1, allowNestedScroll: true });
+      lenis.on("scroll", function () { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
       if (document.documentElement.classList.contains("lb-open")) lenis.stop();
     };
     document.head.appendChild(s);
@@ -944,6 +945,8 @@
   function renderAll() {
     applyPick();
     renderStatus(); renderTeam(); renderGallery(); renderBuilder(); renderMenu(); watchPriceJump(); renderQueue(); renderToggles(); renderPriceNotes(); renderTos(); renderFaq(); renderContact(); renderEstimate(); placeEstCard();
+    window.__enigmaRendered = true;
+    if (window.EnigmaFX && window.EnigmaFX.scrollFx) window.EnigmaFX.scrollFx();   // GSAP scroll motion (fx.js)
     if (window.scrollY === 0) watchFab(true);   // page height may have changed now the content is in
   }
 

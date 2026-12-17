@@ -106,5 +106,60 @@
   ["pointerover", "touchstart", "focusin"].forEach(function (ev) {
     document.addEventListener(ev, function (e) { if (!lbReady && e.target.closest && e.target.closest("#galGrid .gal-box")) lbStage(); }, { passive: true });
   });
-  window.EnigmaFX = { lbSwap: lbSwap, lbWarm: lbWarm, loadPixi: loadPixi };
+  /* ---------- scroll motion: GSAP + ScrollTrigger (self-hosted, loaded at idle) ----------
+     Home hero drifts in depth as you scroll (art slower than text, nothing fades); cards and pictures rise
+     into place the first time they come into view. Re-run by site.js after every page render. */
+  var gsLoad = null, gsCtx = null, gsMain = null;
+  function loadGsap() {
+    if (window.gsap && window.ScrollTrigger) return Promise.resolve();
+    if (gsLoad) return gsLoad;
+    var add = function (src) { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); };
+    gsLoad = add("/js/vendor/gsap.min.js").then(function () { return add("/js/vendor/ScrollTrigger.min.js"); });
+    gsLoad.catch(function () { gsLoad = null; });
+    return gsLoad;
+  }
+  function scrollFx() {
+    var main = document.querySelector("main");
+    if (!main || gsMain === main) { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); return; }
+    loadGsap().then(function () {
+      if (document.querySelector("main") !== main) return;
+      var gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
+      if (gsCtx) gsCtx.revert();
+      gsMain = main;
+      gsCtx = gsap.context(function () {
+        var mm = gsap.matchMedia();
+        /* home hero: depth on scroll */
+        if (main.querySelector(".hero-art.is-piece")) {
+          mm.add("(min-width:701px)", function () {
+            var st = { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 };
+            gsap.to(".hero-art.is-piece .hero-frame", { yPercent: 12, ease: "none", scrollTrigger: st });
+            gsap.to(".hero-copy", { y: -70, ease: "none", scrollTrigger: st });
+          });
+          mm.add("(max-width:700px)", function () {
+            gsap.to(".hero-art.is-piece .hero-frame", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+          });
+        }
+        /* things that rise into place the first time they are seen */
+        var groups = [
+          ["#team .h2", .12], ["#teamGrid .member", .1], ["#galGrid figure", .07], ["#galPick .pick-card", .12],
+          ["#tosGrid .tos-card", .06], ["#priceNotes .tos-card", .06], ["#faqList .faq-item", .05], ["#queueBoard > *, .board > *", .06]
+        ];
+        groups.forEach(function (g) {
+          var els = gsap.utils.toArray(g[0], main).filter(function (el) { return el.getBoundingClientRect().top > innerHeight * .92; });   // what is already on screen stays put
+          if (!els.length) return;
+          els.forEach(function (el) { el.classList.add("gs-rise"); });
+          gsap.set(els, { autoAlpha: 0, y: 48 });
+          ST.batch(els, { start: "top 92%", once: true, onEnter: function (b) {
+            gsap.to(b, { autoAlpha: 1, y: 0, duration: .85, ease: "power3.out", stagger: g[1], overwrite: true, clearProps: "transform,opacity,visibility",
+              onComplete: function () { b.forEach(function (el) { el.classList.remove("gs-rise"); }); } });
+          } });
+        });
+      }, main);
+      setTimeout(function () { ST.refresh(); }, 600);
+      window.addEventListener("load", function () { ST.refresh(); }, { once: true });
+    }).catch(function () {});
+  }
+
+  window.EnigmaFX = { lbSwap: lbSwap, lbWarm: lbWarm, loadPixi: loadPixi, scrollFx: scrollFx };
+  if (window.__enigmaRendered) scrollFx();   // site.js rendered before this file loaded
 })();
