@@ -800,3 +800,8 @@ body > header{width:100%;box-sizing:border-box}
 .hero-art.is-piece .hero-team{
   -webkit-mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,#000 90%,transparent);
   mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,#000 90%,transparent)}
+/* desktop: the hero piece starts right under the header, no gap above it */
+@media (min-width:701px){
+  .hero:has(.hero-art.is-piece){padding-top:0}
+  .hero-art.is-piece{align-self:flex-start}
+}
