@@ -864,11 +864,34 @@
   var canTypes = !!(window.ViewTransition && "types" in ViewTransition.prototype);
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var navSeq = 0;
+  /* pages are fetched as soon as a link is pointed at or touched, so the click itself starts the transition at once */
+  var pageCache = {};
+  function pageText(url) {
+    var key = url.href.split("#")[0], hit = pageCache[key];
+    if (hit && Date.now() - hit.t < 60000) return hit.p;
+    var p = fetch(key, { credentials: "same-origin" }).then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); });
+    pageCache[key] = { p: p, t: Date.now() };
+    p.catch(function () { delete pageCache[key]; });
+    return p;
+  }
+  ["pointerover", "touchstart", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target) return;
+      var url = new URL(a.getAttribute("href"), location.href);
+      if (url.origin !== location.origin || pageKey(url.pathname) === null || url.pathname === location.pathname) return;
+      pageText(url).catch(function () {});
+    }, { passive: true });
+  });
+  // wait (briefly) for the first pictures of the new page, so the slide never shows empty boxes
+  function firstPicsReady() {
+    var imgs = [].slice.call(document.querySelectorAll("main img")).filter(function (i) { var r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }).slice(0, 8);
+    imgs.forEach(function (i) { i.loading = "eager"; });
+    return Promise.race([Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })), new Promise(function (r) { setTimeout(r, 350); })]);
+  }
   async function softGo(url, push) {
     var seq = ++navSeq, from = pageKey(location.pathname), to = pageKey(url.pathname);
-    var res = await fetch(url.href.split("#")[0], { credentials: "same-origin" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    var doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    var html = await pageText(url);
+    var doc = new DOMParser().parseFromString(html, "text/html");
     var newMain = doc.querySelector("main"), newNav = doc.getElementById("navLinks");
     if (!newMain || !newNav) throw new Error("not a site page");
     if (seq !== navSeq) return;                         // a newer click won
@@ -894,7 +917,7 @@
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     };
     var dir = from !== null && to !== null && ORDER[to] !== ORDER[from] ? (ORDER[to] > ORDER[from] ? "forward" : "back") : null;
-    if (document.startViewTransition && canTypes && dir && !reduceMotion) document.startViewTransition({ update: swap, types: [dir] });
+    if (document.startViewTransition && canTypes && dir && !reduceMotion) document.startViewTransition({ update: function () { swap(); return firstPicsReady(); }, types: [dir] });
     else swap();
   }
   document.addEventListener("click", function (e) {
