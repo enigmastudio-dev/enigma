@@ -894,3 +894,12 @@ body > header{width:100%;box-sizing:border-box}
   .hero-art.is-piece .hero-frame .hero-team{object-position:50% 4%}
 }
 @media (max-width:900px){.scroll-cue{display:none}}
+/* /gallery on phones: the two choices stack and share the first screen */
+@media (max-width:600px){
+  .pick-grid{grid-template-columns:1fr;gap:14px;max-width:none}
+  .pick-card{aspect-ratio:auto;height:max(220px,calc((100svh - var(--hdr-h,68px) - 90px) / 2))}
+  .pick-img img{object-position:center 22%}
+  .pick-label{left:20px;right:20px;bottom:16px}
+  .pick-label b{font-size:30px}
+  .pick-label small{font-size:11px;letter-spacing:.16em}
+}
