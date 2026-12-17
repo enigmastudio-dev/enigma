@@ -813,4 +813,4 @@ body > header{width:100%;box-sizing:border-box}
   .hero:has(.hero-art.is-piece) .hero-copy{align-self:center}
 }
 /* Comgi's card: Cat Maid zoomed to a bust-up (ears to chest) */
-.member-img[src$="comgi-cat-maid.webp"]{object-position:center 21%;transform:scale(1.23);transform-origin:center top}
+.member-img[src$="comgi-cat-maid.webp"]{object-position:center 15%;transform:scale(1.23);transform-origin:center top}
