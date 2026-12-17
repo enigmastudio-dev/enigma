@@ -903,3 +903,4 @@ body > header{width:100%;box-sizing:border-box}
   .pick-label b{font-size:30px}
   .pick-label small{font-size:11px;letter-spacing:.16em}
 }
+@media (max-width:600px){.pick-card::after{background:linear-gradient(180deg,transparent 30%,rgba(8,7,14,.55) 55%,rgba(8,7,14,.92) 100%)}}
