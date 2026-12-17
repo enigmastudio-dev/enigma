@@ -847,3 +847,9 @@ body > header{width:100%;box-sizing:border-box}
   .hero:has(.hero-art.is-piece) .hero-copy{position:relative;z-index:1}
 }
 @media (max-width:700px){.hero-art.is-piece{align-self:stretch;justify-self:stretch;height:auto}}
+@media (max-width:700px){
+  .hero-art.is-piece .hero-frame{left:0;right:0}
+  .hero:has(.hero-art.is-piece) .hero-copy::before{content:none}
+  .hero-art.is-piece .hero-frame{opacity:.36}
+  :root[data-theme="light"] .hero-art.is-piece .hero-frame{opacity:.24}
+}
