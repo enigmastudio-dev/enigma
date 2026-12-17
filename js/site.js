@@ -696,11 +696,16 @@
   }
   function lbShow(i) {
     if (!lbList.length) return;
+    var dir = i < lbAt ? -1 : 1;
     lbAt = (i + lbList.length) % lbList.length;
     var it = lbList[lbAt], img = lb.querySelector("img");
-    img.classList.remove("in"); void img.offsetWidth;
+    var prevSrc = lb.open && img.getAttribute("src") ? (img.currentSrc || img.src) : null;
+    // PixiJS ripple (fx.js) when it is ready; otherwise the plain CSS fade
+    var fx = !!(window.EnigmaFX && window.EnigmaFX.lbSwap(lb, img, prevSrc, it.src, dir));
+    img.classList.remove("in");
+    if (!fx) void img.offsetWidth;
     img.src = it.src; img.alt = it.alt;
-    img.classList.add("in");
+    if (!fx) img.classList.add("in");
     lb.querySelector("figcaption b").textContent = it.title;
     lb.querySelector("figcaption span").textContent = it.by;
     lb.querySelector(".lb-count").textContent = lbList.length > 1 ? (lbAt + 1) + " / " + lbList.length : "";

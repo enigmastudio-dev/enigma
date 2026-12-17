@@ -904,3 +904,10 @@ body > header{width:100%;box-sizing:border-box}
   .pick-label small{font-size:11px;letter-spacing:.16em}
 }
 @media (max-width:600px){.pick-card::after{background:linear-gradient(180deg,transparent 30%,rgba(8,7,14,.55) 55%,rgba(8,7,14,.92) 100%)}}
+/* PixiJS effects (fx.js): living starfield on desktop replaces the CSS twinkles; lightbox ripple canvas */
+.fx-stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;animation:fx-fade 1.2s ease .1s forwards}
+html.fx-stars-on .twinkles{transition:opacity .8s;opacity:0}
+@keyframes fx-fade{to{opacity:1}}
+.lightbox .fx-lb{position:fixed;inset:0;z-index:1;pointer-events:none}
+.lightbox .lb-btn,.lightbox .lb-count{z-index:2}
+@media (prefers-reduced-motion:reduce){.fx-stars,.lightbox .fx-lb{display:none}}
