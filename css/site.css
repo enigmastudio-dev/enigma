@@ -911,3 +911,12 @@ body > header{width:100%;box-sizing:border-box}
 
 /* GSAP scroll motion (fx.js): hover transitions pause while a card rises, so the tween stays smooth */
 .gs-rise{transition:none!important}
+/* page slide, calmer: longer, eased, shorter travel */
+html:active-view-transition-type(forward)::view-transition-old(page),html:active-view-transition-type(forward)::view-transition-old(page-foot){animation:vt-out-left .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(forward)::view-transition-new(page),html:active-view-transition-type(forward)::view-transition-new(page-foot){animation:vt-in-right .62s cubic-bezier(.22,1,.36,1) .18s both}
+html:active-view-transition-type(back)::view-transition-old(page),html:active-view-transition-type(back)::view-transition-old(page-foot){animation:vt-out-right .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(back)::view-transition-new(page),html:active-view-transition-type(back)::view-transition-new(page-foot){animation:vt-in-left .62s cubic-bezier(.22,1,.36,1) .18s both}
+@keyframes vt-out-left{to{transform:translateX(-4vw);opacity:0}}
+@keyframes vt-in-right{from{transform:translateX(4vw);opacity:0}}
+@keyframes vt-out-right{to{transform:translateX(4vw);opacity:0}}
+@keyframes vt-in-left{from{transform:translateX(-4vw);opacity:0}}
