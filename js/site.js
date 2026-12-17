@@ -894,7 +894,14 @@
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     };
     var dir = from !== null && to !== null && ORDER[to] !== ORDER[from] ? (ORDER[to] > ORDER[from] ? "forward" : "back") : null;
-    if (document.startViewTransition && canTypes && dir && !reduceMotion) document.startViewTransition({ update: swap, types: [dir] });
+    if (document.startViewTransition && canTypes && dir && !reduceMotion) {
+      // a violet light sweeps across while the new page is unveiled behind it (css: "page change")
+      var sweep = document.querySelector(".vt-sweep");
+      if (!sweep) { sweep = document.createElement("div"); sweep.className = "vt-sweep"; sweep.setAttribute("aria-hidden", "true"); document.body.appendChild(sweep); }
+      var root = document.documentElement;
+      var vt = document.startViewTransition({ update: function () { root.classList.add("vt-nav"); swap(); }, types: [dir] });
+      vt.finished.finally(function () { root.classList.remove("vt-nav"); });
+    }
     else swap();
   }
   document.addEventListener("click", function (e) {

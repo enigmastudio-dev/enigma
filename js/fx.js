@@ -1,8 +1,5 @@
 /* Enigma Studio — visual effects on PixiJS (self-hosted /js/vendor/pixi.min.js, loaded on demand).
-   1. Living starfield (desktop: mouse/trackpad only): drifting stars in three depths that twinkle,
-      lean with the cursor and the scroll, brighten near the pointer, and an occasional shooting star.
-      Phones keep the light CSS twinkles.
-   2. Cinematic lightbox: artwork dissolves in and between pictures through a soft violet ripple.
+   Cinematic lightbox: artwork dissolves in and between pictures through a soft violet ripple.
    Nothing runs when the visitor asks for reduced motion; if PixiJS cannot load, the site stays as it was. */
 (function () {
   "use strict";
@@ -32,93 +29,7 @@
     return c;
   }
 
-  /* ---------- 1. starfield ---------- */
-  function starfield(PIXI) {
-    var app = new PIXI.Application();
-    return app.init({ backgroundAlpha: 0, antialias: false, resizeTo: window, autoDensity: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2), powerPreference: "low-power" }).then(function () {
-      var cv = app.canvas;
-      cv.className = "fx-stars"; cv.setAttribute("aria-hidden", "true");
-      document.body.appendChild(cv);
-      document.documentElement.classList.add("fx-stars-on");
-
-      var dotTex = PIXI.Texture.from(softDot(32, 0.18));
-      var layer = new PIXI.Container(); app.stage.addChild(layer);
-      var W = innerWidth, H = innerHeight;
-      var n = Math.round(Math.min(220, Math.max(80, W * H / 9000)));
-      var stars = [];
-      for (var i = 0; i < n; i++) {
-        var depth = Math.random() < .55 ? .35 : Math.random() < .7 ? .65 : 1;   // far, mid, near
-        var s = new PIXI.Sprite(dotTex); s.anchor.set(.5);
-        var size = (1.4 + Math.random() * 1.9) * (.6 + depth * .7);
-        s.width = s.height = size * 3.2;
-        stars.push({ s: s, b: s.scale.x, hue: Math.random() < .3, x: Math.random() * W, y: Math.random() * H, d: depth, a: .55 + Math.random() * .45,
-          tw: .6 + Math.random() * 1.8, ph: Math.random() * 6.28, ox: 0, oy: 0, vx: (Math.random() - .5) * .04 * depth, vy: -(.02 + Math.random() * .05) * depth });
-        layer.addChild(s);
-      }
-      // shooting stars
-      var streakC = document.createElement("canvas"); streakC.width = 256; streakC.height = 6;
-      var sg = streakC.getContext("2d"), lg = sg.createLinearGradient(0, 0, 256, 0);
-      lg.addColorStop(0, "rgba(255,255,255,0)"); lg.addColorStop(.85, "rgba(220,210,255,.85)"); lg.addColorStop(1, "rgba(255,255,255,1)");
-      sg.fillStyle = lg; sg.fillRect(0, 2, 256, 2);
-      var streakTex = PIXI.Texture.from(streakC), streaks = [], nextShot = performance.now() + 4000 + Math.random() * 6000;
-      function shoot() {
-        var sp = new PIXI.Sprite(streakTex); sp.anchor.set(1, .5);
-        var ang = (18 + Math.random() * 22) * Math.PI / 180, len = 160 + Math.random() * 160;
-        sp.width = len; sp.rotation = ang; sp.alpha = 0;
-        var x = Math.random() * W * .7, y = Math.random() * H * .35;
-        sp.x = x; sp.y = y; app.stage.addChild(sp);
-        streaks.push({ sp: sp, vx: Math.cos(ang) * 14, vy: Math.sin(ang) * 14, t: 0, life: 900 + Math.random() * 500 });
-      }
-
-      var mx = W / 2, my = H / 2, tx = 0, ty = 0, px = -999, py = -999;
-      addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; px = e.clientX; py = e.clientY; }, { passive: true });
-      document.addEventListener("pointerleave", function () { px = py = -999; });
-      addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
-      function paint() { var L = light(), t = L ? 0x6E55F0 : 0xFFFFFF; stars.forEach(function (o) { o.s.tint = L ? t : (o.hue ? 0xC8BCFF : t); }); streaks.forEach(function (o) { o.sp.tint = t; }); }
-      paint();
-      new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      document.addEventListener("visibilitychange", function () { document.hidden ? app.ticker.stop() : app.ticker.start(); });
-
-      var time = 0;
-      app.ticker.add(function (tk) {
-        var dt = Math.min(tk.deltaMS, 50); time += dt / 1000;
-        // the whole field leans gently toward the cursor; each depth moves its own amount
-        tx += ((mx / W - .5) * 2 - tx) * .04; ty += ((my / H - .5) * 2 - ty) * .04;
-        var sy = window.scrollY || 0, lightMode = light(), base = lightMode ? .55 : 1;
-        for (var i = 0; i < stars.length; i++) {
-          var o = stars[i];
-          o.x += o.vx * dt; o.y += o.vy * dt;
-          if (o.y < -10) { o.y = H + 10; o.x = Math.random() * W; } else if (o.y > H + 10) o.y = -10;
-          if (o.x < -10) o.x = W + 10; else if (o.x > W + 10) o.x = -10;
-          var X = o.x - tx * 18 * o.d, Y = ((o.y - sy * .06 * o.d) % (H + 20) + H + 20) % (H + 20) - 10 - ty * 12 * o.d;
-          // near the pointer: stars brighten and drift aside a little, then settle back
-          var dx = X - px, dy = Y - py, dist = Math.sqrt(dx * dx + dy * dy), near = dist < 140 ? 1 - dist / 140 : 0;
-          o.ox += ((near ? dx / (dist || 1) * 14 * near * o.d : 0) - o.ox) * .08;
-          o.oy += ((near ? dy / (dist || 1) * 14 * near * o.d : 0) - o.oy) * .08;
-          o.s.x = X + o.ox; o.s.y = Y + o.oy;
-          var tw = .55 + .45 * Math.sin(time * o.tw + o.ph);
-          o.s.alpha = Math.min(1, (o.a * (.35 + .65 * tw) + near * .8) * base);
-          o.s.scale.set(o.b * (1 + near * .6));
-        }
-        var now = performance.now();
-        if (now > nextShot) { shoot(); nextShot = now + 7000 + Math.random() * 9000; }
-        for (var j = streaks.length - 1; j >= 0; j--) {
-          var st = streaks[j]; st.t += dt;
-          st.sp.x += st.vx * dt / 16; st.sp.y += st.vy * dt / 16;
-          var p = st.t / st.life; st.sp.alpha = (p < .2 ? p / .2 : 1 - (p - .2) / .8) * (lightMode ? .5 : .9);
-          if (p >= 1) { st.sp.destroy(); streaks.splice(j, 1); }
-        }
-      });
-      paint();
-    });
-  }
-  if (document.body.hasAttribute("data-page") && mq("(hover: hover) and (pointer: fine)")) {
-    var go = function () { loadPixi().then(starfield).catch(function () {}); };
-    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
-  }
-
-  /* ---------- 2. cinematic lightbox ---------- */
+  /* ---------- cinematic lightbox ---------- */
   var lbApp = null, lbReady = null, lbBusy = false;
   function lbStage() {
     if (lbReady) return lbReady;
