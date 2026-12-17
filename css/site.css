@@ -862,3 +862,33 @@ body > header{width:100%;box-sizing:border-box}
     -webkit-mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 3%,rgba(0,0,0,.65) 7%,rgba(0,0,0,.9) 11%,#000 15%,#000 90%,transparent 100%);
     mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 3%,rgba(0,0,0,.65) 7%,rgba(0,0,0,.9) 11%,#000 15%,#000 90%,transparent 100%)}
 }
+
+/* ===== hero art: eye-catching, luxurious finish (desktop and tablet) ===== */
+@media (min-width:701px){
+  .hero:has(.hero-art.is-piece){position:relative;isolation:isolate}
+  /* soft violet light that carries the art's glow over to the text side */
+  .hero:has(.hero-art.is-piece)::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-10% -20% -10% 30%;
+    background:radial-gradient(38% 46% at 30% 52%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 72%)}
+  /* the art: fades in from a blur, then breathes very slowly */
+  .hero-art.is-piece .hero-frame .hero-team{animation:hero-in 1.6s cubic-bezier(.22,1,.36,1) both,hero-drift 26s ease-in-out 1.6s infinite alternate}
+  /* bloom on the face and earring + a slow sheen across the art (both live inside the faded frame) */
+  .hero-art.is-piece .hero-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(34% 30% at 34% 52%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),
+      linear-gradient(112deg,transparent 38%,rgba(255,255,255,.12) 48%,rgba(255,255,255,.03) 53%,transparent 60%);
+    background-size:100% 100%,260% 100%;background-repeat:no-repeat;background-position:0 0,160% 0;
+    animation:hero-sheen 12s ease-in-out 2.4s infinite}
+  /* a fine violet hairline where the art meets the dark, like a gilded edge */
+  .hero-art.is-piece::after{content:"";display:block;position:absolute;z-index:2;pointer-events:none;top:12%;bottom:14%;right:-2px;width:1px;left:auto;aspect-ratio:auto;
+    -webkit-mask:none;mask:none;
+    background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent-text) 70%,transparent) 30%,color-mix(in srgb,var(--accent-text) 70%,transparent) 70%,transparent);
+    box-shadow:0 0 18px 2px color-mix(in srgb,var(--accent) 55%,transparent);opacity:.0}
+  /* title: a faint violet sheen in dark mode */
+  :root:not([data-theme="light"]) .hero:has(.hero-art.is-piece) h1{background:linear-gradient(180deg,#fff 45%,color-mix(in srgb,#fff 72%,var(--accent-text)));-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 30px color-mix(in srgb,var(--accent) 35%,transparent))}
+}
+@keyframes hero-in{from{opacity:0;filter:blur(10px) saturate(.6)}to{opacity:1;filter:none}}
+@keyframes hero-drift{from{scale:1}to{scale:1.045}}
+@keyframes hero-sheen{0%,55%{background-position:0 0,160% 0}100%{background-position:0 0,-70% 0}}
+@media (prefers-reduced-motion:reduce){
+  .hero-art.is-piece .hero-frame .hero-team,.hero-art.is-piece .hero-frame::after{animation:none}
+}
