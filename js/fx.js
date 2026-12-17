@@ -45,14 +45,14 @@
       var dotTex = PIXI.Texture.from(softDot(32, 0.18));
       var layer = new PIXI.Container(); app.stage.addChild(layer);
       var W = innerWidth, H = innerHeight;
-      var n = Math.round(Math.min(190, Math.max(70, W * H / 11000)));
+      var n = Math.round(Math.min(220, Math.max(80, W * H / 9000)));
       var stars = [];
       for (var i = 0; i < n; i++) {
         var depth = Math.random() < .55 ? .35 : Math.random() < .7 ? .65 : 1;   // far, mid, near
         var s = new PIXI.Sprite(dotTex); s.anchor.set(.5);
-        var size = (1.2 + Math.random() * 1.6) * (.55 + depth * .65);
+        var size = (1.4 + Math.random() * 1.9) * (.6 + depth * .7);
         s.width = s.height = size * 3.2;
-        stars.push({ s: s, b: s.scale.x, x: Math.random() * W, y: Math.random() * H, d: depth, a: .35 + Math.random() * .55,
+        stars.push({ s: s, b: s.scale.x, hue: Math.random() < .3, x: Math.random() * W, y: Math.random() * H, d: depth, a: .55 + Math.random() * .45,
           tw: .6 + Math.random() * 1.8, ph: Math.random() * 6.28, ox: 0, oy: 0, vx: (Math.random() - .5) * .04 * depth, vy: -(.02 + Math.random() * .05) * depth });
         layer.addChild(s);
       }
@@ -75,7 +75,7 @@
       addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; px = e.clientX; py = e.clientY; }, { passive: true });
       document.addEventListener("pointerleave", function () { px = py = -999; });
       addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
-      function paint() { var t = light() ? 0x6E55F0 : 0xFFFFFF; stars.forEach(function (o) { o.s.tint = t; }); streaks.forEach(function (o) { o.sp.tint = t; }); }
+      function paint() { var L = light(), t = L ? 0x6E55F0 : 0xFFFFFF; stars.forEach(function (o) { o.s.tint = L ? t : (o.hue ? 0xC8BCFF : t); }); streaks.forEach(function (o) { o.sp.tint = t; }); }
       paint();
       new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
       document.addEventListener("visibilitychange", function () { document.hidden ? app.ticker.stop() : app.ticker.start(); });
@@ -98,7 +98,7 @@
           o.oy += ((near ? dy / (dist || 1) * 14 * near * o.d : 0) - o.oy) * .08;
           o.s.x = X + o.ox; o.s.y = Y + o.oy;
           var tw = .55 + .45 * Math.sin(time * o.tw + o.ph);
-          o.s.alpha = Math.min(1, (o.a * tw + near * .7) * base);
+          o.s.alpha = Math.min(1, (o.a * (.35 + .65 * tw) + near * .8) * base);
           o.s.scale.set(o.b * (1 + near * .6));
         }
         var now = performance.now();
