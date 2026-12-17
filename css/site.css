@@ -805,3 +805,10 @@ body > header{width:100%;box-sizing:border-box}
   .hero:has(.hero-art.is-piece){padding-top:0}
   .hero-art.is-piece{align-self:flex-start}
 }
+/* hero piece v3 (desktop): fills the whole hero height under the header, crop kept on the face */
+@media (min-width:901px){
+  .hero:has(.hero-art.is-piece){align-items:stretch}
+  .hero-art.is-piece{align-self:stretch;position:relative;min-height:calc(100svh - var(--hdr-h,92px))}
+  .hero-art.is-piece .hero-team{position:absolute;top:0;left:0;height:100%;aspect-ratio:auto;object-position:50% 18%}
+  .hero:has(.hero-art.is-piece) .hero-copy{align-self:center}
+}
