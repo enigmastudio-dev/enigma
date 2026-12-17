@@ -834,3 +834,4 @@ body > header{width:100%;box-sizing:border-box}
   .hero-art.is-piece .hero-frame .hero-team{object-position:50% 18%}
 }
 @media (max-width:700px){.hero-art.is-piece .hero-frame{width:calc(100% + 2 * var(--off))}}
+.hero-art.is-piece .hero-frame .hero-team{transform:scale(1.18);transform-origin:100% 20%}
