@@ -853,3 +853,5 @@ body > header{width:100%;box-sizing:border-box}
   .hero-art.is-piece .hero-frame{opacity:.36}
   :root[data-theme="light"] .hero-art.is-piece .hero-frame{opacity:.24}
 }
+/* hero piece (desktop): zoomed out a little, more headroom above the hair */
+@media (min-width:701px){.hero-art.is-piece .hero-frame .hero-team{transform:scale(1.06);transform-origin:100% 0%;object-position:50% 6%}}
