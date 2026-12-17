@@ -796,3 +796,4 @@ body > header{width:100%;box-sizing:border-box}
   mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,#000 80%,transparent);mask-composite:intersect}
 @media (max-width:900px){.hero-art.is-piece .hero-team{width:calc(100% + var(--off));height:auto}}
 @media (max-width:700px){.hero-art.is-piece{margin-top:28px}.hero-art.is-piece .hero-team{width:calc(100% + 2 * var(--off));margin:0 0 0 calc(-1 * var(--off))}}
+.hero-art.is-piece .hero-team{object-position:50% 16%}
