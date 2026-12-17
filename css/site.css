@@ -909,23 +909,3 @@ body > header{width:100%;box-sizing:border-box}
 .lightbox .lb-btn,.lightbox .lb-count{z-index:2}
 @media (prefers-reduced-motion:reduce){.lightbox .fx-lb{display:none}}
 
-/* ===== page change (soft navigation, site.js): the old page sinks into a blur, a violet light sweeps across
-   and the new page is unveiled right behind it. Forward = sweep travels right→left, back = left→right. ===== */
-.vt-sweep{position:fixed;top:0;left:0;width:60vw;height:100vh;pointer-events:none;z-index:2147483000;transform:translateX(-200vw);display:none;
-  background:linear-gradient(90deg,transparent 0%,rgba(110,85,240,0) 28%,rgba(124,100,255,.28) 44%,rgba(205,195,255,.75) 49.5%,rgba(255,255,255,.95) 50%,rgba(205,195,255,.75) 50.5%,rgba(124,100,255,.28) 56%,transparent 72%)}
-html.vt-nav .vt-sweep{display:block;view-transition-name:vt-sweep}
-::view-transition-old(vt-sweep),::view-transition-new(vt-sweep){animation:none}
-html:active-view-transition-type(forward)::view-transition-group(vt-sweep){animation:vtx-sweep-fwd .72s cubic-bezier(.65,0,.35,1) .06s both}
-html:active-view-transition-type(back)::view-transition-group(vt-sweep){animation:vtx-sweep-back .72s cubic-bezier(.65,0,.35,1) .06s both}
-html:active-view-transition-type(forward)::view-transition-old(page),html:active-view-transition-type(forward)::view-transition-old(page-foot){animation:vtx-out-fwd .5s cubic-bezier(.4,0,.2,1) both}
-html:active-view-transition-type(back)::view-transition-old(page),html:active-view-transition-type(back)::view-transition-old(page-foot){animation:vtx-out-back .5s cubic-bezier(.4,0,.2,1) both}
-html:active-view-transition-type(forward)::view-transition-new(page),html:active-view-transition-type(forward)::view-transition-new(page-foot){animation:vtx-in-fwd .72s cubic-bezier(.65,0,.35,1) .06s both}
-html:active-view-transition-type(back)::view-transition-new(page),html:active-view-transition-type(back)::view-transition-new(page-foot){animation:vtx-in-back .72s cubic-bezier(.65,0,.35,1) .06s both}
-@keyframes vtx-sweep-fwd{from{transform:translateX(70vw);opacity:0}12%{opacity:1}88%{opacity:1}to{transform:translateX(-30vw);opacity:0}}
-@keyframes vtx-sweep-back{from{transform:translateX(-30vw);opacity:0}12%{opacity:1}88%{opacity:1}to{transform:translateX(70vw);opacity:0}}
-@keyframes vtx-out-fwd{to{opacity:0;transform:translateX(-3vw) scale(.97);filter:blur(8px)}}
-@keyframes vtx-out-back{to{opacity:0;transform:translateX(3vw) scale(.97);filter:blur(8px)}}
-@keyframes vtx-in-fwd{from{clip-path:inset(0 0 0 100%);transform:translateX(2.5vw);filter:blur(6px) brightness(1.25)}to{clip-path:inset(0 0 0 0);transform:none;filter:none}}
-@keyframes vtx-in-back{from{clip-path:inset(0 100% 0 0);transform:translateX(-2.5vw);filter:blur(6px) brightness(1.25)}to{clip-path:inset(0 0 0 0);transform:none;filter:none}}
-:root[data-theme="light"] .vt-sweep{background:linear-gradient(90deg,transparent 0%,rgba(110,85,240,0) 28%,rgba(110,85,240,.18) 44%,rgba(110,85,240,.55) 49.5%,rgba(255,255,255,.9) 50%,rgba(110,85,240,.55) 50.5%,rgba(110,85,240,.18) 56%,transparent 72%)}
-@media (prefers-reduced-motion:reduce){.vt-sweep{display:none!important}}
