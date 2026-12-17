@@ -836,3 +836,13 @@ body > header{width:100%;box-sizing:border-box}
 @media (max-width:700px){.hero-art.is-piece .hero-frame{width:calc(100% + 2 * var(--off))}}
 .hero-art.is-piece .hero-frame .hero-team{transform:scale(1.18);transform-origin:100% 20%}
 @media (max-width:700px){.hero-art.is-piece .hero-frame .hero-team{transform:none}}
+/* phones: the hero art sits behind the text as a soft backdrop */
+@media (max-width:700px){
+  .hero:has(.hero-art.is-piece){position:relative;isolation:isolate;min-height:calc(100svh - var(--hdr-h,68px) - 40px);align-content:center}
+  .hero-art.is-piece{position:absolute;inset:0;margin:0;z-index:0;pointer-events:none;order:0}
+  .hero-art.is-piece .hero-frame{position:absolute;top:0;bottom:0;left:calc(-1 * var(--off));right:calc(-1 * var(--off));width:auto;margin:0;aspect-ratio:auto;opacity:.42;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero-art.is-piece .hero-frame .hero-team{object-position:55% 18%;transform:none}
+  :root[data-theme="light"] .hero-art.is-piece .hero-frame{opacity:.3}
+  .hero:has(.hero-art.is-piece) .hero-copy{position:relative;z-index:1}
+}
