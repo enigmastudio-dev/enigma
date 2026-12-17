@@ -855,3 +855,10 @@ body > header{width:100%;box-sizing:border-box}
 }
 /* hero piece (desktop): zoomed out a little, more headroom above the hair */
 @media (min-width:701px){.hero-art.is-piece .hero-frame .hero-team{transform:scale(1.06);transform-origin:100% 0%;object-position:50% 6%}}
+/* hero piece (desktop): crop from the very top and keep the top fade short, so only the background is cut, never the hair */
+@media (min-width:701px){
+  .hero-art.is-piece .hero-frame .hero-team{object-position:50% 0%}
+  .hero-art.is-piece .hero-frame{
+    -webkit-mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 3%,rgba(0,0,0,.65) 7%,rgba(0,0,0,.9) 11%,#000 15%,#000 90%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 3%,rgba(0,0,0,.65) 7%,rgba(0,0,0,.9) 11%,#000 15%,#000 90%,transparent 100%)}
+}
