@@ -155,6 +155,16 @@
         });
       }, main);
       setTimeout(function () { ST.refresh(); }, 600);
+      // safety net: anything still waiting to rise but already on screen (scroll restored, fast jumps) is shown
+      var reveal = function () {
+        gsap.utils.toArray(".gs-rise", main).forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < innerHeight && r.bottom > 0 && getComputedStyle(el).visibility === "hidden")
+            gsap.to(el, { autoAlpha: 1, y: 0, duration: .7, ease: "power3.out", overwrite: true, clearProps: "transform,opacity,visibility", onComplete: function () { el.classList.remove("gs-rise"); } });
+        });
+      };
+      setTimeout(reveal, 900); window.addEventListener("load", function () { setTimeout(reveal, 300); }, { once: true });
+      window.addEventListener("scroll", function () { clearTimeout(reveal.t); reveal.t = setTimeout(reveal, 250); }, { passive: true });
       window.addEventListener("load", function () { ST.refresh(); }, { once: true });
     }).catch(function () {});
   }

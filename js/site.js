@@ -903,6 +903,7 @@
         if (a && b) a.setAttribute(q[1], b.getAttribute(q[1]));
       });
       document.body.dataset.page = doc.body.dataset.page || "";
+      homeScrollMode();
       if (doc.body.dataset.gal) document.body.dataset.gal = doc.body.dataset.gal; else delete document.body.dataset.gal;
       $("navLinks").innerHTML = newNav.innerHTML;
       var nav = document.querySelector(".nav");
@@ -1014,6 +1015,13 @@
       if (go(dir)) e.preventDefault();
     });
   })();
+  /* home always opens on the hero: a refresh does not restore the old scroll position there */
+  function homeScrollMode() {
+    if (!("scrollRestoration" in history)) return;
+    history.scrollRestoration = document.body.dataset.page === "home" ? "manual" : "auto";
+  }
+  homeScrollMode();
+  if (document.body.dataset.page === "home") { window.scrollTo(0, 0); addEventListener("load", function () { if (document.body.dataset.page === "home" && !location.hash) { window.scrollTo(0, 0); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); } }); }
   function lenisJump(target) {     // instant jump that also resets Lenis' own target (no glide back to the old spot)
     if (!lenis) return false;
     lenis.scrollTo(target, { immediate: true, force: true });
