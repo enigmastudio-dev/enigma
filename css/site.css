@@ -1090,3 +1090,5 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
   body[data-page="home"] #teamGrid .member-cta .btn{min-height:clamp(38px,5vh,46px);font-size:14px}
 }
 @media (min-width:901px){body[data-page="home"] main > #team > .wrap{width:100%}}
+/* team cards: no description line, so the cards stay short */
+#teamGrid .member-bio{display:none!important}
