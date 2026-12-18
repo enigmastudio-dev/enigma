@@ -927,3 +927,5 @@ html:active-view-transition-type(back)::view-transition-new(page),html:active-vi
 /* decorative loops pause while scrolling and during page changes */
 html.is-scrolling .twinkles i,html.vt-busy .twinkles i,
 html.is-scrolling .hero-art.is-piece .hero-frame::after,html.vt-busy .hero-art.is-piece .hero-frame::after{animation-play-state:paused}
+/* illustrations: columns keep their size even when a filter leaves one or two pieces */
+body[data-gal="i"] .gal-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
