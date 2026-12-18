@@ -1036,8 +1036,8 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   left:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));right:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 6%,#000 14%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 6%,#000 14%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%)}
-.hero-art.is-wide .hero-team{top:0;height:100%;object-position:50% 38%;opacity:.32}
-:root[data-theme="light"] .hero-art.is-wide .hero-team{opacity:.38}
+.hero-art.is-wide .hero-team{top:0;height:100%;object-position:50% 38%;opacity:.58}
+:root[data-theme="light"] .hero-art.is-wide .hero-team{opacity:.55}
 .hero-art.is-wide .hero-frame::before{background:radial-gradient(60% 55% at 50% 50%,color-mix(in srgb,var(--bg) 55%,transparent),transparent 75%)}
 .hero:has(.hero-art.is-wide) .hero-copy{position:relative;z-index:2;inset:auto;right:auto;bottom:auto;margin:0;padding:0;display:grid;justify-items:center;gap:clamp(18px,2.4vw,36px);text-align:center}
 .hero:has(.hero-art.is-wide) .hero-copy > h1{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;
@@ -1115,4 +1115,4 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
   mask-composite:intersect}
 :root:not([data-theme="light"]) .hero-art.is-wide .hero-frame::before{
   background:radial-gradient(ellipse 62% 68% at 50% 46%,transparent 38%,color-mix(in srgb,var(--bg) 55%,transparent) 72%,var(--bg) 100%)}
-:root:not([data-theme="light"]) .hero-art.is-wide .hero-team{opacity:.36}
+:root:not([data-theme="light"]) .hero-art.is-wide .hero-team{opacity:.6}
