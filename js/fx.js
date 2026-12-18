@@ -134,11 +134,11 @@
         if (main.querySelector(".hero-art.is-piece")) {
           mm.add("(min-width:701px)", function () {
             var st = { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 };
-            gsap.to(".hero-art.is-piece .hero-frame", { yPercent: 12, ease: "none", scrollTrigger: st });
-            gsap.to(".hero-copy", { y: -70, ease: "none", scrollTrigger: st });
+            gsap.to(".hero-art.is-piece .hero-team", { yPercent: 8, ease: "none", scrollTrigger: st });
+            gsap.to(".hero-copy", { y: -40, ease: "none", scrollTrigger: st });
           });
           mm.add("(max-width:700px)", function () {
-            gsap.to(".hero-art.is-piece .hero-frame", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+            gsap.to(".hero-art.is-piece .hero-team", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
           });
         }
         /* things that rise into place the first time they are seen */

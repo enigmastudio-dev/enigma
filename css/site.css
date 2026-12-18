@@ -933,3 +933,28 @@ body[data-gal="i"] .gal-grid{grid-template-columns:repeat(auto-fill,minmax(250px
 body[data-gal="i"] .gal-grid figure.wide:only-child{grid-column:auto;max-width:none;width:auto}
 body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box{aspect-ratio:3/4!important;height:auto!important}
 body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cover}
+
+/* ===== hero v-full: the art fills the first screen edge to edge; only the "Request a commission" button stays ===== */
+.hero:has(.hero-art.is-piece) .hero-copy > :not(.hero-cta){display:none}
+.hero:has(.hero-art.is-piece) .hero-copy > h1{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero:has(.hero-art.is-piece) .hero-copy::before{content:none}
+.hero:has(.hero-art.is-piece){position:relative;isolation:isolate;overflow:visible clip;min-height:calc(100svh - var(--hdr-h,92px));padding-top:0;padding-bottom:0}
+.hero:has(.hero-art.is-piece)::before{content:none}
+.hero-art.is-piece{position:absolute;inset:0;margin:0;min-height:0;z-index:0;pointer-events:none;align-self:stretch;justify-self:stretch;order:0}
+.hero-art.is-piece .hero-frame{position:absolute;top:0;bottom:0;left:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));right:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));width:auto;height:auto;margin:0;aspect-ratio:auto;opacity:1;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 4%,rgba(0,0,0,.85) 9%,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 4%,rgba(0,0,0,.85) 9%,#000 14%,#000 86%,transparent 100%)}
+:root[data-theme="light"] .hero-art.is-piece .hero-frame{opacity:1}
+.hero-art.is-piece .hero-frame .hero-team{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:none}
+/* soft shade on the button side so it always reads; bloom and sheen stay */
+.hero-art.is-piece .hero-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 45%,rgba(10,8,18,.35) 72%,rgba(10,8,18,.6) 100%),linear-gradient(180deg,transparent 60%,rgba(10,8,18,.35) 100%)}
+.hero:has(.hero-art.is-piece) .hero-copy{position:relative;z-index:2;flex:0 0 auto;margin-left:auto;align-self:flex-end;padding:0 0 clamp(48px,12vh,140px)}
+@media (min-width:1601px){.hero:has(.hero-art.is-piece) .hero-cta .btn{font-size:1.25vw;min-height:3.8vw;padding:0 2vw}}
+@media (max-width:700px){
+  .hero:has(.hero-art.is-piece){min-height:calc(100svh - var(--hdr-h,68px) - 24px);align-content:flex-end;align-items:flex-end}
+  .hero-art.is-piece .hero-frame{left:0;right:0}
+  .hero-art.is-piece .hero-frame .hero-team{object-position:55% 18%}
+  .hero-art.is-piece .hero-frame::before{background:linear-gradient(180deg,transparent 50%,rgba(10,8,18,.55) 100%)}
+  .hero:has(.hero-art.is-piece) .hero-copy{margin:0 auto;align-self:flex-end;padding:0 0 32px}
+}
