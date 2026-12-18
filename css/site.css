@@ -1021,3 +1021,8 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-wide .hero-frame::before{background:none}
   .hero:has(.hero-art.is-wide) .hero-copy{right:auto;bottom:auto}
 }
+/* hero 16:9, but never taller than the first screen: the button is always visible without scrolling */
+@media (min-width:701px){
+  .hero-art.is-wide .hero-frame{aspect-ratio:auto;height:min(56.25vw,calc(100svh - var(--hdr-h,92px)))}
+  .hero-art.is-wide .hero-team{object-position:50% 42%}
+}
