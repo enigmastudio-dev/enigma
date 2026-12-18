@@ -1059,3 +1059,6 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   text-shadow:0 6px 40px color-mix(in srgb,var(--bg) 70%,transparent)}
 @media (max-width:700px){.hero:has(.hero-art.is-wide) .hero-copy > h1:not(.hero-cta){font-size:clamp(38px,12vw,56px);max-width:9ch}}
 .hero-art.is-wide .hero-frame{width:auto}
+/* hero art always spans the whole viewport, whatever the zoom or scrollbar */
+.hero-art.is-wide .hero-frame{left:calc(50% - 50vw);right:auto;width:100vw}
+@media (max-width:700px){.hero-art.is-wide .hero-frame{left:calc(50% - 50vw);right:auto;width:100vw}}
