@@ -909,6 +909,7 @@
       var nav = document.querySelector(".nav");
       if (nav && nav.classList.contains("open")) { nav.classList.remove("open"); var nb = $("navToggle"); if (nb) { nb.setAttribute("aria-expanded", "false"); nb.textContent = "Menu"; } }
       if (push) { try { history.pushState({ soft: 1 }, "", url.pathname + url.search + url.hash); } catch (e) {} }
+      homeScrollMode();   // new history entries copy the mode, so set it again for this page
       st = { gal: document.body.dataset.gal || "v", svc: "ill", art: "a", tier: 1, add: {}, faq: 0 }; es = null;
       if (C) renderAll();
       var target = url.hash && document.getElementById(url.hash.slice(1));
