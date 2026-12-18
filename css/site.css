@@ -1008,3 +1008,16 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero:has(.hero-art.is-wide) .hero-copy{position:relative;right:auto;bottom:auto;display:flex;justify-content:center;margin:18px 0 0}
 }
 .hero-art.is-wide .hero-team{top:0;height:100%;object-position:50% 50%}
+/* hero 16:9: longer, eased fade at the foot (no visible band); button clear of the floating buttons */
+.hero-art.is-wide .hero-frame{
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.85) 72%,rgba(0,0,0,.55) 84%,rgba(0,0,0,.2) 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.85) 72%,rgba(0,0,0,.55) 84%,rgba(0,0,0,.2) 94%,transparent 100%)}
+.hero-art.is-wide .hero-frame::before{background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--accent) 10%,transparent) 80%,transparent 100%)}
+.hero:has(.hero-art.is-wide) .hero-copy{right:calc(max(16px,min(4vw,40px)) + 56px);bottom:32%}
+@media (max-width:700px){
+  .hero-art.is-wide .hero-frame{
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.8) 70%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.15) 94%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.8) 70%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.15) 94%,transparent 100%)}
+  .hero-art.is-wide .hero-frame::before{background:none}
+  .hero:has(.hero-art.is-wide) .hero-copy{right:auto;bottom:auto}
+}
