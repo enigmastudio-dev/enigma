@@ -1098,3 +1098,9 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
   body[data-page="home"] #teamGrid .member-art{height:clamp(180px,calc(100svh - 500px),540px)}
   body[data-page="home"] #team > .section{padding-block:clamp(24px,4.5vh,56px)}
 }
+/* gallery with one artist picked: all their work in one grid (models as portrait sheets); the Vtuber/Illustrations tabs step aside */
+#galGrid.gal-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+#galGrid.gal-all figure,#galGrid.gal-all figure.wide{grid-column:auto;max-width:none;width:auto}
+#galGrid.gal-all .gal-box{aspect-ratio:3/4!important;height:auto!important;border-style:solid}
+#galGrid.gal-all .gal-box img{object-fit:cover;width:100%;height:100%}
+body.gal-artist #gallery .head .tabs{visibility:hidden}

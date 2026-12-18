@@ -155,12 +155,38 @@
     });
   }
   function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
+  /* one artist picked: every piece by that artist in one grid, VTuber models first as portrait sheets */
+  var SHEETS = { "mandalu-vivi-model-sheet": "/assets/gallery/vivi-model-sheet-portrait.webp",
+    "axnons-yuii-model-sheet": "/assets/gallery/yuii-model-sheet-portrait.webp", "comgi-korn-model-sheet": "/assets/gallery/korn-model-sheet-portrait.webp" };
+  function sheetOf(g) {
+    if (g.sheet && safeImg(g.sheet)) return safeImg(g.sheet);
+    var base = String(g.img || "").split("/").pop().replace(/\.[a-z0-9]+$/i, "");
+    return SHEETS[base] || safeImg(g.img);
+  }
+  function renderArtistWork(ak) {
+    var list = galFor("v", ak).map(function (g) { return { g: g, img: sheetOf(g), kind: "VTuber model" }; })
+      .concat(galFor("i", ak).map(function (g) { return { g: g, img: safeImg(g.img), kind: "Illustration" }; }));
+    if (!list.length) {
+      $("galGrid").innerHTML = '<div class="gal-empty"><p>No work by ' + esc(title(nameOf(ak))) + ' to show yet.</p></div>';
+      return;
+    }
+    $("galGrid").innerHTML = list.map(function (it, i) {
+      var g = it.g, by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : ""), img = it.img;
+      var media = isVid(img) ? vidTag(img, "", g.title + " by " + by) : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy">';
+      return '<figure id="art-a-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
+        (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
+        '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(it.kind) + '</span></figcaption></figure>';
+    }).join("");
+  }
   function renderGallery() {
     renderGalPick();
     if (!$("galGrid")) return;
     var ak = artistFromUrl(), other = st.gal === "v" ? "i" : "v";
     var items = galFor(st.gal, ak);
     renderGalFilter(ak);
+    document.body.classList.toggle("gal-artist", !!ak);
+    $("galGrid").classList.toggle("gal-all", !!ak);
+    if (ak) { renderArtistWork(ak); return; }
     if (!items.length && ak) {
       var there = galFor(other, ak).length;
       $("galGrid").innerHTML = '<div class="gal-empty"><p>No ' + (st.gal === "v" ? "VTuber models" : "illustrations") + " by " + esc(title(nameOf(ak))) + ' yet.</p>' +
