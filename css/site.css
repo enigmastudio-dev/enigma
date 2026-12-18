@@ -981,3 +981,4 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-piece .hero-frame .hero-team{left:50%}
   .hero:has(.hero-art.is-piece) .hero-copy{margin:0 auto;align-self:flex-end;padding:0 0 48px}
 }
+@media (min-width:701px) and (max-width:900px){.hero:has(.hero-art.is-piece){min-height:calc(100svh - 170px)}}
