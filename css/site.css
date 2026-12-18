@@ -1007,3 +1007,4 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-wide .hero-frame::before{background:linear-gradient(180deg,transparent 70%,rgba(10,8,18,.25) 100%)}
   .hero:has(.hero-art.is-wide) .hero-copy{position:relative;right:auto;bottom:auto;display:flex;justify-content:center;margin:18px 0 0}
 }
+.hero-art.is-wide .hero-team{top:0;height:100%;object-position:50% 50%}

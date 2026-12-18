@@ -133,7 +133,7 @@
         /* home hero: the 16:9 art drifts a little slower than the page */
         if (main.querySelector(".hero-art.is-wide")) {
           mm.add("(min-width:701px)", function () {
-            gsap.to(".hero-art.is-wide .hero-team", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+            gsap.to(".hero-art.is-wide .hero-frame", { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
           });
         }
         /* things that rise into place the first time they are seen */
