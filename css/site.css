@@ -1104,3 +1104,6 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
 #galGrid.gal-all .gal-box{aspect-ratio:3/4!important;height:auto!important;border-style:solid}
 #galGrid.gal-all .gal-box img{object-fit:cover;width:100%;height:100%}
 body.gal-artist #gallery .head .tabs{visibility:hidden}
+/* ToS, Before you book and FAQ: a frosted backdrop so the stars behind don't distract from the text */
+.tos-card,.faq-item{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
+@media (hover:hover){.tos-card:hover{background:color-mix(in srgb,var(--card2) 85%,transparent)}}
