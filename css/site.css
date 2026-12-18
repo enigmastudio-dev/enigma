@@ -1073,3 +1073,19 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
 @keyframes hero-in-dim{from{opacity:0;filter:blur(10px)}to{filter:blur(0)}}
 .hero-art.is-wide .hero-team{animation:hero-in-dim 1.4s cubic-bezier(.22,1,.36,1) backwards}
 @media (min-width:701px){.hero-art.is-wide .hero-team{animation:hero-in-dim 1.4s cubic-bezier(.22,1,.36,1) backwards}}
+
+/* home, laptops and up: "Meet our artists" + the footer fill exactly one screen when the scroll ends */
+@media (min-width:901px){
+  body[data-page="home"] main > #team{min-height:calc(100svh - var(--foot-h,98px));display:flex;flex-direction:column;justify-content:center}
+  body[data-page="home"] #team > .section{padding-block:clamp(18px,3.2vh,40px);gap:clamp(12px,2.2vh,24px)}
+  body[data-page="home"] #team .h2{font-size:clamp(30px,4.6vh,54px)}
+  body[data-page="home"] #teamGrid{gap:16px}
+  body[data-page="home"] #teamGrid .member-art{aspect-ratio:auto;height:clamp(140px,25vh,280px)}
+  body[data-page="home"] #teamGrid .member-body{padding:clamp(12px,1.8vh,18px) 18px clamp(14px,2vh,20px);gap:clamp(5px,.9vh,9px)}
+  body[data-page="home"] #teamGrid .member-name{font-size:clamp(20px,2.6vh,26px)}
+  body[data-page="home"] #teamGrid .member-role{font-size:13px}
+  body[data-page="home"] #teamGrid .member-bio{font-size:clamp(13px,1.6vh,14.5px);line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  body[data-page="home"] #teamGrid .tags{gap:5px}
+  body[data-page="home"] #teamGrid .tags span{font-size:10.5px;padding:3px 8px}
+  body[data-page="home"] #teamGrid .member-cta .btn{min-height:clamp(38px,5vh,46px);font-size:14px}
+}
