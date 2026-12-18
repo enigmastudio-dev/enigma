@@ -1052,3 +1052,4 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero:has(.hero-art.is-wide) .hero-copy > h1{font-size:clamp(38px,12vw,56px);max-width:9ch}
 }
 @media (min-width:701px){.hero:has(.hero-art.is-wide) .hero-copy{right:auto}}
+@media (max-width:700px){.hero-art.is-wide .hero-frame{left:0;right:0}}
