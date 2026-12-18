@@ -134,7 +134,7 @@
         if (main.querySelector(".hero-art.is-wide")) {
           // the hero stays (css sticky); as Our team rises over it, the art and title sink back a little
           if (main.querySelector("#team")) {
-            gsap.to([".hero-art.is-wide", ".hero:has(.hero-art.is-wide) .hero-copy"], { scale: .94, opacity: .45, ease: "none", transformOrigin: "50% 40%",
+            gsap.to([".hero-art.is-wide", ".hero:has(.hero-art.is-wide) .hero-copy"], { scale: .97, opacity: .45, ease: "none", transformOrigin: "50% 40%",
               scrollTrigger: { trigger: "#team", start: "top bottom", end: "top top", scrub: .5 } });
           }
         }
