@@ -958,3 +958,17 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-piece .hero-frame::before{background:linear-gradient(180deg,transparent 50%,rgba(10,8,18,.55) 100%)}
   .hero:has(.hero-art.is-piece) .hero-copy{margin:0 auto;align-self:flex-end;padding:0 0 32px}
 }
+/* hero v-full on wider screens: the whole art stands sharp at full height; the rest of the screen is the same art, blurred and dimmed */
+@media (min-width:701px){
+  .hero-art.is-piece::after{content:"";display:block;position:absolute;z-index:0;pointer-events:none;top:0;bottom:0;width:auto;height:auto;aspect-ratio:auto;opacity:1;
+    left:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));right:calc(-1 * max(0px,(100vw - var(--wrap)) / 2));
+    background:url(/assets/gallery/comgi-high-roller.webp) center 30%/cover no-repeat;filter:blur(34px) saturate(1.25) brightness(.48);transform:scale(1.12);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%)}
+  :root[data-theme="light"] .hero-art.is-piece::after{filter:blur(34px) saturate(1.1) brightness(1.05);opacity:.55}
+  .hero-art.is-piece .hero-frame{z-index:1}
+  .hero-art.is-piece .hero-frame .hero-team{inset:auto;top:0;bottom:0;left:40%;width:auto;height:100%;aspect-ratio:1200/1693;max-width:none;object-fit:cover;object-position:50% 0;
+    transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)}
+  .hero-art.is-piece .hero-frame::before{background:linear-gradient(90deg,transparent 55%,rgba(10,8,18,.3) 100%)}
+  .hero:has(.hero-art.is-piece) .hero-copy{align-self:center;padding:0}
+}
