@@ -1092,3 +1092,4 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
 @media (min-width:901px){body[data-page="home"] main > #team > .wrap{width:100%}}
 /* team cards: no description line, so the cards stay short */
 #teamGrid .member-bio{display:none!important}
+@media (min-width:901px){body[data-page="home"] #teamGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
