@@ -1069,3 +1069,7 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
   box-shadow:0 -28px 60px -16px rgba(0,0,0,.6),0 -1px 0 0 color-mix(in srgb,var(--accent-text) 25%,transparent)}
 :root[data-theme="light"] body[data-page="home"] main > #team{box-shadow:0 -24px 50px -18px rgba(40,30,90,.25)}
 @media (max-width:700px){body[data-page="home"] main > #team{border-radius:28px 28px 0 0}}
+/* hero art fades in straight to its dimmed opacity (no bright flash before it settles) */
+@keyframes hero-in-dim{from{opacity:0;filter:blur(10px)}to{filter:blur(0)}}
+.hero-art.is-wide .hero-team{animation:hero-in-dim 1.4s cubic-bezier(.22,1,.36,1) backwards}
+@media (min-width:701px){.hero-art.is-wide .hero-team{animation:hero-in-dim 1.4s cubic-bezier(.22,1,.36,1) backwards}}
