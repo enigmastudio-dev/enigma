@@ -1107,3 +1107,12 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
 /* ToS, Before you book and FAQ: a frosted backdrop so the stars behind don't distract from the text */
 .tos-card,.faq-item{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
 @media (hover:hover){.tos-card:hover{background:color-mix(in srgb,var(--card2) 85%,transparent)}}
+/* home hero, dark mode: the art melts into the page on every side, like it does in light mode */
+:root:not([data-theme="light"]) .hero-art.is-wide .hero-frame{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 6%,#000 14%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 6%,#000 14%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+  mask-composite:intersect}
+:root:not([data-theme="light"]) .hero-art.is-wide .hero-frame::before{
+  background:radial-gradient(ellipse 62% 68% at 50% 46%,transparent 38%,color-mix(in srgb,var(--bg) 55%,transparent) 72%,var(--bg) 100%)}
+:root:not([data-theme="light"]) .hero-art.is-wide .hero-team{opacity:.36}
