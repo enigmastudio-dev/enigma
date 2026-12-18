@@ -972,3 +972,4 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-piece .hero-frame::before{background:linear-gradient(90deg,transparent 55%,rgba(10,8,18,.3) 100%)}
   .hero:has(.hero-art.is-piece) .hero-copy{align-self:center;padding:0}
 }
+@media (min-width:701px){.hero-art.is-piece::after{transform:none;clip-path:inset(0)}}
