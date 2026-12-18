@@ -1026,3 +1026,4 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
   .hero-art.is-wide .hero-frame{aspect-ratio:auto;height:min(56.25vw,calc(100svh - var(--hdr-h,92px)))}
   .hero-art.is-wide .hero-team{object-position:50% 42%}
 }
+@media (min-width:701px){.hero:has(.hero-art.is-wide) .hero-copy{right:max(16px,min(4vw,40px))}}
