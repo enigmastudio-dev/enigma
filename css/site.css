@@ -929,3 +929,7 @@ html.is-scrolling .twinkles i,html.vt-busy .twinkles i,
 html.is-scrolling .hero-art.is-piece .hero-frame::after,html.vt-busy .hero-art.is-piece .hero-frame::after{animation-play-state:paused}
 /* illustrations: columns keep their size even when a filter leaves one or two pieces */
 body[data-gal="i"] .gal-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+/* illustrations: a lone landscape piece sits in one normal column too (no full-width stretch) */
+body[data-gal="i"] .gal-grid figure.wide:only-child{grid-column:auto;max-width:none;width:auto}
+body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box{aspect-ratio:3/4!important;height:auto!important}
+body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cover}
