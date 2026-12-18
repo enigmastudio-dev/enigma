@@ -1062,3 +1062,10 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
 /* hero art always spans the whole viewport, whatever the zoom or scrollbar */
 .hero-art.is-wide .hero-frame{left:calc(50% - 50vw);right:auto;width:100vw}
 @media (max-width:700px){.hero-art.is-wide .hero-frame{left:calc(50% - 50vw);right:auto;width:100vw}}
+
+/* home: the hero stays put while "Meet our artists" rises over it like a sheet */
+body[data-page="home"] main > .hero:has(.hero-art.is-wide){position:sticky;top:0;z-index:0}
+body[data-page="home"] main > #team{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;
+  box-shadow:0 -28px 60px -16px rgba(0,0,0,.6),0 -1px 0 0 color-mix(in srgb,var(--accent-text) 25%,transparent)}
+:root[data-theme="light"] body[data-page="home"] main > #team{box-shadow:0 -24px 50px -18px rgba(40,30,90,.25)}
+@media (max-width:700px){body[data-page="home"] main > #team{border-radius:28px 28px 0 0}}

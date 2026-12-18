@@ -132,9 +132,11 @@
         var mm = gsap.matchMedia();
         /* home hero: the 16:9 art drifts a little slower than the page */
         if (main.querySelector(".hero-art.is-wide")) {
-          mm.add("(min-width:701px)", function () {
-            gsap.to(".hero-art.is-wide .hero-frame", { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
-          });
+          // the hero stays (css sticky); as Our team rises over it, the art and title sink back a little
+          if (main.querySelector("#team")) {
+            gsap.to([".hero-art.is-wide", ".hero:has(.hero-art.is-wide) .hero-copy"], { scale: .94, opacity: .45, ease: "none", transformOrigin: "50% 40%",
+              scrollTrigger: { trigger: "#team", start: "top bottom", end: "top top", scrub: .5 } });
+          }
         }
         /* things that rise into place the first time they are seen */
         var groups = [
