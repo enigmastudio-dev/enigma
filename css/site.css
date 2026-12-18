@@ -1093,3 +1093,8 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
 /* team cards: no description line, so the cards stay short */
 #teamGrid .member-bio{display:none!important}
 @media (min-width:901px){body[data-page="home"] #teamGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* team cards without the description: the art grows into the free height of the screen */
+@media (min-width:901px){
+  body[data-page="home"] #teamGrid .member-art{height:clamp(180px,calc(100svh - 500px),540px)}
+  body[data-page="home"] #team > .section{padding-block:clamp(24px,4.5vh,56px)}
+}
