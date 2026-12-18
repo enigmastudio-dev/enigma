@@ -1053,3 +1053,8 @@ body[data-gal="i"] .gal-grid figure.wide:only-child .gal-box img{object-fit:cove
 }
 @media (min-width:701px){.hero:has(.hero-art.is-wide) .hero-copy{right:auto}}
 @media (max-width:700px){.hero-art.is-wide .hero-frame{left:0;right:0}}
+.hero-art.is-wide{place-self:stretch;align-self:stretch;justify-self:stretch}
+.hero:has(.hero-art.is-wide) .hero-copy > h1:not(.hero-cta){position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;
+  margin:0;font-family:var(--f-title);font-weight:400;font-size:clamp(44px,7.2vw,132px);line-height:1;letter-spacing:.04em;color:var(--hi);
+  text-shadow:0 6px 40px color-mix(in srgb,var(--bg) 70%,transparent)}
+@media (max-width:700px){.hero:has(.hero-art.is-wide) .hero-copy > h1:not(.hero-cta){font-size:clamp(38px,12vw,56px);max-width:9ch}}
