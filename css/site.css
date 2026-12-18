@@ -1089,3 +1089,4 @@ body[data-page="home"] main > #team{position:relative;z-index:1;background:var(-
   body[data-page="home"] #teamGrid .tags span{font-size:10.5px;padding:3px 8px}
   body[data-page="home"] #teamGrid .member-cta .btn{min-height:clamp(38px,5vh,46px);font-size:14px}
 }
+@media (min-width:901px){body[data-page="home"] main > #team > .wrap{width:100%}}
