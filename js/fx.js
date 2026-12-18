@@ -130,15 +130,10 @@
       gsMain = main;
       gsCtx = gsap.context(function () {
         var mm = gsap.matchMedia();
-        /* home hero: depth on scroll */
-        if (main.querySelector(".hero-art.is-piece")) {
+        /* home hero: the 16:9 art drifts a little slower than the page */
+        if (main.querySelector(".hero-art.is-wide")) {
           mm.add("(min-width:701px)", function () {
-            var st = { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 };
-            gsap.to(".hero-art.is-piece .hero-frame", { y: 60, ease: "none", scrollTrigger: st });
-            gsap.to(".hero-copy", { y: -40, ease: "none", scrollTrigger: st });
-          });
-          mm.add("(max-width:700px)", function () {
-            gsap.to(".hero-art.is-piece .hero-team", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
+            gsap.to(".hero-art.is-wide .hero-team", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 } });
           });
         }
         /* things that rise into place the first time they are seen */
