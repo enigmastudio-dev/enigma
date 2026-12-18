@@ -979,6 +979,41 @@
     };
     document.head.appendChild(s);
   })();
+  /* home, laptops and up: two stops only. A little scroll down glides "Meet our artists" all the way up over the hero;
+     a little scroll up glides back to the hero. No half-way positions. */
+  (function () {
+    var busy = false, quietUntil = 0;
+    function stops() {
+      if (document.body.dataset.page !== "home" || !lenis || innerWidth < 901) return null;
+      var t = document.getElementById("team"); if (!t) return null;
+      var max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      return { top: 0, team: Math.min(t.offsetTop, max) };
+    }
+    function go(dir) {
+      var st = stops(); if (!st) return false;
+      var y = window.scrollY;
+      var target = dir > 0 ? (y < st.team - 2 ? st.team : null) : (y > 2 && y <= st.team + 2 ? 0 : null);
+      if (target === null) return false;
+      busy = true;
+      lenis.scrollTo(target, { duration: 1.05, easing: function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }, lock: true, force: true,
+        onComplete: function () { busy = false; quietUntil = performance.now() + 450; } });
+      return true;
+    }
+    document.addEventListener("wheel", function (e) {
+      if (!stops() || e.ctrlKey) return;
+      if (busy || performance.now() < quietUntil) { e.preventDefault(); e.stopPropagation(); return; }   // swallow trackpad inertia
+      if (Math.abs(e.deltaY) < 2) return;
+      if (go(e.deltaY > 0 ? 1 : -1)) { e.preventDefault(); e.stopPropagation(); }
+    }, { capture: true, passive: false });
+    document.addEventListener("keydown", function (e) {
+      if (!stops() || e.altKey || e.ctrlKey || e.metaKey) return;
+      var tag = (e.target.tagName || "").toLowerCase(); if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+      var dir = { ArrowDown: 1, PageDown: 1, " ": e.shiftKey ? -1 : 1, End: 1, ArrowUp: -1, PageUp: -1, Home: -1 }[e.key];
+      if (!dir) return;
+      if (busy) { e.preventDefault(); return; }
+      if (go(dir)) e.preventDefault();
+    });
+  })();
   function lenisJump(target) {     // instant jump that also resets Lenis' own target (no glide back to the old spot)
     if (!lenis) return false;
     lenis.scrollTo(target, { immediate: true, force: true });
