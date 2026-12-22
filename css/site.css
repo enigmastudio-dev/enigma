@@ -1120,3 +1120,9 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
 .svc-art::after{background:linear-gradient(162deg,rgba(10,8,18,.82) 0%,rgba(10,8,18,.6) 28%,rgba(10,8,18,.18) 55%,transparent 78%)}
 .svc-card[aria-checked="true"] > :not(.svc-art),.svc-opt[aria-checked="true"] > :not(.svc-art){text-shadow:0 1px 2px rgba(0,0,0,.65),0 0 12px rgba(0,0,0,.45)}
 @media (hover:hover){[aria-checked="false"]:hover > .svc-art{opacity:.4}}
+/* Rig only: art sits on the right so the face never runs behind the text */
+[data-esvc="rig"] > .svc-art{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+[data-esvc="rig"] > .svc-art img{object-position:center 22%}
+[data-esvc="rig"] > .svc-art::after{background:none}
+[data-esvc="rig"] > .svc-art{left:48%}
+[data-esvc="rig"] > :not(.svc-art){max-width:54%}
