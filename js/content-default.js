@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 26,
+  contentVersion: 27,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -59,6 +59,9 @@ window.ENIGMA_DEFAULT = {
     ] },
     26: { "gallery.i": [                                                                        // Comgi: Christmas Gift
       { title: "Christmas Gift", artist: "a", rig: false, img: "/assets/gallery/comgi-christmas-gift.webp" }
+    ] },
+    27: { "gallery.i": [                                                                        // Comgi: Miku
+      { title: "Miku", artist: "a", rig: false, img: "/assets/gallery/comgi-miku-mic.webp" }
     ] }
   },
   // Fields changed on saved list items at a version. An item is found by its img and changed
@@ -170,6 +173,7 @@ window.ENIGMA_DEFAULT = {
       { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
       { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
       { title: "Christmas Gift", artist: "a", rig: false, img: "/assets/gallery/comgi-christmas-gift.webp" },
+      { title: "Miku", artist: "a", rig: false, img: "/assets/gallery/comgi-miku-mic.webp" },
       { title: "Fern & Stark", artist: "c", rig: false, img: "/assets/gallery/mandalu-axe-duo.webp" },
       { title: "Gabimaru", artist: "c", rig: false, img: "/assets/gallery/mandalu-rubble-crouch.webp" },
       { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" },
