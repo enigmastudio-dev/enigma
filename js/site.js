@@ -156,8 +156,7 @@
   }
   function galItems(tab) { return ((C.gallery && C.gallery[tab]) || []).filter(function (g) { return safeImg(g.img); }); }
   /* one artist picked: every piece by that artist in one grid, VTuber models first as portrait sheets */
-  var SHEETS = { "mandalu-vivi-model-sheet": "/assets/gallery/vivi-model-sheet-portrait.webp",
-    "axnons-yuii-model-sheet": "/assets/gallery/yuii-model-sheet-portrait.webp" };
+  var SHEETS = { "mandalu-vivi-model-sheet": "/assets/gallery/vivi-model-sheet-portrait.webp" };
   function sheetOf(g) {
     if (g.sheet && safeImg(g.sheet)) return safeImg(g.sheet);
     var base = String(g.img || "").split("/").pop().replace(/\.[a-z0-9]+$/i, "");

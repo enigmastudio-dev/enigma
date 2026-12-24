@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 30,
+  contentVersion: 31,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -80,7 +80,8 @@ window.ENIGMA_DEFAULT = {
     19: { "gallery.i": ["/assets/gallery/axnons-zombie-nurse.webp", "/assets/gallery/axnons-jiangshi.webp"] },  // Axnons Halloween pieces taken out
     24: { "gallery.i": ["/assets/gallery/comgi-pink-embrace.webp"] },                         // Pink & Blue taken out of Comgi's portfolio
     29: { "gallery.i": ["/assets/gallery/mandalu-axe-duo.webp", "/assets/gallery/mandalu-rubble-crouch.webp"] },  // Fern & Stark and Gabimaru taken down
-    30: { "gallery.v": ["/assets/gallery/comgi-korn-model-sheet.webp"] }                     // Korn VTuber model taken down
+    30: { "gallery.v": ["/assets/gallery/comgi-korn-model-sheet.webp"] },                    // Korn VTuber model taken down
+    31: { "gallery.v": ["/assets/gallery/axnons-yuii-model-sheet.webp"] }                     // Yuii VTuber model taken down
   },
   editOnUpgrade: {
     13: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", when: "Three characters", set: { title: "Enigma Artists" } } ] },
@@ -166,8 +167,7 @@ window.ENIGMA_DEFAULT = {
   galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },
   gallery: {
     v: [
-      { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" },
-      { title: "Yuii", artist: "b", rig: false, img: "/assets/gallery/axnons-yuii-model-sheet.webp" }
+      { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" }
     ],
     i: [
       { title: "Yellow Ribbons", artist: "a", rig: false, img: "/assets/gallery/comgi-yellow-ribbons.webp" },
