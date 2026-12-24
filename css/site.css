@@ -1123,3 +1123,5 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
 [data-esvc="rig"] > .svc-art img{object-position:center 22%}
 [data-esvc="rig"] > .svc-art::after{background:none}
 [data-esvc="rig"] > :not(.svc-art){max-width:56%}
+/* Mandalu's card: Vivi portrait sheet, zoomed on the bust-up */
+.member-img.sheet[src$="vivi-model-sheet-portrait.webp"]{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:68% 24%;transform:scale(1.6);transform-origin:70% 34%}
