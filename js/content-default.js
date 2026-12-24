@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 31,
+  contentVersion: 32,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -81,7 +81,8 @@ window.ENIGMA_DEFAULT = {
     24: { "gallery.i": ["/assets/gallery/comgi-pink-embrace.webp"] },                         // Pink & Blue taken out of Comgi's portfolio
     29: { "gallery.i": ["/assets/gallery/mandalu-axe-duo.webp", "/assets/gallery/mandalu-rubble-crouch.webp"] },  // Fern & Stark and Gabimaru taken down
     30: { "gallery.v": ["/assets/gallery/comgi-korn-model-sheet.webp"] },                    // Korn VTuber model taken down
-    31: { "gallery.v": ["/assets/gallery/axnons-yuii-model-sheet.webp"] }                     // Yuii VTuber model taken down
+    31: { "gallery.v": ["/assets/gallery/axnons-yuii-model-sheet.webp"] },                    // Yuii VTuber model taken down
+    32: { "gallery.i": ["/assets/gallery/comgi-yellow-ribbons.webp", "/assets/gallery/comgi-cat-maid.webp"] }  // Yellow Ribbons and Cat Maid taken down
   },
   editOnUpgrade: {
     13: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", when: "Three characters", set: { title: "Enigma Artists" } } ] },
@@ -170,10 +171,8 @@ window.ENIGMA_DEFAULT = {
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet.webp" }
     ],
     i: [
-      { title: "Yellow Ribbons", artist: "a", rig: false, img: "/assets/gallery/comgi-yellow-ribbons.webp" },
       { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
       { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
-      { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
       { title: "Christmas Gift", artist: "a", rig: false, img: "/assets/gallery/comgi-christmas-gift.webp" },
       { title: "Miku", artist: "a", rig: false, img: "/assets/gallery/comgi-miku-stage.webp" },
       { title: "Christmas Snow Globe", artist: "b", rig: false, img: "/assets/gallery/axnons-christmas-snow-globe.webp" },

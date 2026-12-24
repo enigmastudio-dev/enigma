@@ -813,8 +813,6 @@ body > header{width:100%;box-sizing:border-box}
   .hero:has(.hero-art.is-piece) .hero-copy{align-self:center}
 }
 /* Comgi's card: Cat Maid zoomed to a bust-up (ears to chest) */
-.member-img[src$="comgi-cat-maid.webp"]{object-position:center 15%;transform:scale(1.23);transform-origin:center top}
-.member-img[src$="comgi-yellow-ribbons.webp"]{object-position:center 24%;transform:scale(1.23);transform-origin:center top}
 /* hero piece: soft fade at the top too (gentler, eased stops) */
 .hero-art.is-piece .hero-team{
   -webkit-mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.55) 75%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.18) 4%,rgba(0,0,0,.45) 9%,rgba(0,0,0,.72) 15%,rgba(0,0,0,.9) 21%,#000 28%,#000 90%,transparent 100%);
