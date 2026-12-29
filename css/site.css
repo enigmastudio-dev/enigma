@@ -1192,3 +1192,6 @@ body[data-gal="r"] .gal-grid.gal-all{display:grid;grid-template-columns:repeat(a
 /* Rig tab (All): showcase thumb in the list is landscape like the VTuber thumbs */
 body[data-gal="r"] .v-thumb.rig-wide{grid-template-columns:112px 1fr}
 body[data-gal="r"] .v-thumb.rig-wide img{width:112px;aspect-ratio:16/9}
+/* Rig showcase: frame follows the video's own 16:10 shape, so it fills edge to edge (no white bars) */
+body[data-gal="r"] .v-main figure.rig-fit .gal-box{aspect-ratio:var(--ar,16/10)!important}
+body[data-gal="r"] .v-main figure.rig-fit .gal-box video{object-fit:cover}

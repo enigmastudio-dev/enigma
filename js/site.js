@@ -220,7 +220,7 @@
     var show = C.rigShowcase && safeImg(C.rigShowcase.img);
     if (st.gal === "r" && show) {
       var sc = C.rigShowcase, ttl = esc(sc.title || "Rig showcase"), who = esc(nameOf(sc.artist || "x")), dot = COLOR[sc.artist || "x"];
-      $("galGrid").innerHTML = '<div class="v-main"><figure id="art-r-0" class="vid"><div class="gal-box" style="background:#fff">' +
+      $("galGrid").innerHTML = '<div class="v-main"><figure id="art-r-0" class="vid rig-fit"><div class="gal-box" style="background:#fff">' +
         (isVid(show) ? '<video src="' + esc(show) + '" poster="' + esc(posterOf(show)) + '" muted loop playsinline controls preload="metadata"' + (REDUCED ? "" : " autoplay") + ' aria-label="' + ttl + '"></video>'
           : '<img src="' + esc(show) + '" alt="' + ttl + '">') +
         '</div><figcaption><b>' + ttl + '</b><span><i class="dot" style="background:' + dot + '"></i>' + who + '</span></figcaption></figure></div>' +
