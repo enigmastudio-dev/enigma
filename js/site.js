@@ -106,7 +106,7 @@
     for (var i = 0; i < ARTISTS.length; i++) if (artistSlug(ARTISTS[i]) === q || ARTISTS[i] === q) return ARTISTS[i];
     return "";
   }
-  function byArtist(g, k) { return k === "x" ? (g.artist === "x" || !!g.rig) : g.artist === k; }
+  function byArtist(g, k) { return g.artist === k; }   /* a rigged piece stays under its illustrator; Dyrave shows only on the Rig tab */
   function galFor(tab, k) { return galItems(tab).filter(function (g) { return !k || byArtist(g, k); }); }
   var GAL_PATH = { v: "/gallery-vtuber", i: "/gallery-illustrations", r: "/gallery-rig" };
   var GAL_ONE = { v: "VTuber model", i: "illustration", r: "rig" }, GAL_MANY = { v: "VTuber models", i: "illustrations", r: "rigs" };
