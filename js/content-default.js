@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 38,
+  contentVersion: 39,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -59,6 +59,12 @@ window.ENIGMA_DEFAULT = {
       { title: "Red Wine", artist: "a", rig: false, img: "/assets/gallery/comgi-red-wine.webp" },
       { title: "Cat Maid", artist: "a", rig: false, img: "/assets/gallery/comgi-cat-maid.webp" },
       { title: "Yellow Ribbons", artist: "a", rig: false, img: "/assets/gallery/comgi-yellow-ribbons.webp" }
+    ] },
+    39: { "gallery.r": [                                                                        // Dyrave: four more Vivi rig clips
+      { title: "Vivi · Pop Corn", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-popcorn.mp4" },
+      { title: "Vivi · Book", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-book.mp4" },
+      { title: "Vivi · Dizzy", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-dizzy.mp4" },
+      { title: "Vivi · Open Shirt", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-openshirt.mp4" }
     ] },
     26: { "gallery.i": [                                                                        // Comgi: Christmas Gift
       { title: "Christmas Gift", artist: "a", rig: false, img: "/assets/gallery/comgi-christmas-gift.webp" }
@@ -91,6 +97,7 @@ window.ENIGMA_DEFAULT = {
     13: { "gallery.i": [ { img: "/assets/gallery/axnons-team-group.webp", when: "Three characters", set: { title: "Enigma Artists" } } ] },
     28: { "gallery.i": [ { img: "/assets/gallery/comgi-miku-mic.webp", when: "", set: { img: "/assets/gallery/comgi-miku-stage.webp" } } ] },
     38: { "gallery.r": [ { img: "/assets/gallery/dyrave-vivi-rig-still.webp", when: "", set: { img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" } } ] },   // Vivi rig: animated
+    39: { "gallery.r": [ { img: "/assets/gallery/dyrave-vivi-rig-pout.mp4", when: "Vivi", set: { title: "Vivi · Pout" } } ] },
     35: { "gallery.v": [ { img: "/assets/gallery/mandalu-vivi-model-sheet.webp", when: "", set: { img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp" } } ] }   // Vivi: new model sheet   // Miku: new portrait version
   },
   prices: {
@@ -176,7 +183,11 @@ window.ENIGMA_DEFAULT = {
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp" }
     ],
     r: [
-      { title: "Vivi", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" }
+      { title: "Vivi · Pout", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" },
+      { title: "Vivi · Pop Corn", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-popcorn.mp4" },
+      { title: "Vivi · Book", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-book.mp4" },
+      { title: "Vivi · Dizzy", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-dizzy.mp4" },
+      { title: "Vivi · Open Shirt", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-openshirt.mp4" }
     ],
     i: [
       { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
