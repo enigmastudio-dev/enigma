@@ -1135,3 +1135,5 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
 :root[data-theme="light"] .mark-w{display:none!important}
 :root[data-theme="light"] .mark-k{display:block!important}
 :root[data-theme="light"] .float-contact i img{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+/* header logo: ENIGMA / STUDIO lines sit tight together */
+.logo b{line-height:.82}
