@@ -1186,3 +1186,6 @@ body[data-gal="r"] .v-thumb img{aspect-ratio:3/4;width:64px}
 body[data-gal="r"] .v-thumb{grid-template-columns:64px 1fr}
 body[data-gal="r"] .gal-grid.gal-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 @media (max-width:1100px){body[data-gal="r"] .gal-grid:has(.v-main){grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "main"}}
+/* gallery category switch: a clear divider between Vtuber | Illustrations | Rig */
+#gallery .tabs a + a{border-left:1px solid var(--border-strong)}
+#gallery .tabs a:not([aria-current="page"]):hover{color:var(--hi);background:color-mix(in srgb,var(--hi) 6%,transparent)}
