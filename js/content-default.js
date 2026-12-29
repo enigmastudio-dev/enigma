@@ -179,6 +179,8 @@ window.ENIGMA_DEFAULT = {
   ],
   // cover image of each category card on /gallery; empty = the first piece of that category
   galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },
+  // Rig tab with no artist picked: one showcase video only (the separate clips show under the Dyrave filter)
+  rigShowcase: { title: "Vivi · Rig Showcase", artist: "x", img: "/assets/gallery/dyrave-vivi-rig-showcase.mp4" },
   gallery: {
     v: [
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp" }

@@ -216,6 +216,16 @@
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });
     if (st.gal === "i") { $("galGrid").innerHTML = figs.join(""); return; }
+    // Rig tab, no artist picked: just the one showcase video, big, with sound available through its controls
+    var show = C.rigShowcase && safeImg(C.rigShowcase.img);
+    if (st.gal === "r" && show) {
+      var sc = C.rigShowcase;
+      $("galGrid").innerHTML = '<figure class="rig-show"><div class="gal-box" style="background:#fff">' +
+        (isVid(show) ? '<video src="' + esc(show) + '" poster="' + esc(posterOf(show)) + '" muted loop playsinline controls preload="metadata"' + (REDUCED ? "" : " autoplay") + ' aria-label="' + esc(sc.title || "Rig showcase") + '"></video>'
+          : '<img src="' + esc(show) + '" alt="' + esc(sc.title || "Rig showcase") + '">') +
+        '</div><figcaption><b>' + esc(sc.title || "Rig showcase") + '</b><span><i class="dot" style="background:' + COLOR[sc.artist || "x"] + '"></i>' + esc(nameOf(sc.artist || "x")) + '</span></figcaption></figure>';
+      return;
+    }
     // VTuber and Rig tabs: big pieces on the left, a small list of every piece on the right
     var isRig = st.gal === "r";
     $("galGrid").innerHTML = '<div class="v-main">' + figs.join("") + '</div>' +

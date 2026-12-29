@@ -1189,3 +1189,9 @@ body[data-gal="r"] .gal-grid.gal-all{display:grid;grid-template-columns:repeat(a
 /* gallery category switch: a clear divider between Vtuber | Illustrations | Rig */
 #gallery .tabs a + a{border-left:1px solid var(--border-strong)}
 #gallery .tabs a:not([aria-current="page"]):hover{color:var(--hi);background:color-mix(in srgb,var(--hi) 6%,transparent)}
+/* Rig tab (All): one big showcase video */
+body[data-gal="r"] .gal-grid:has(.rig-show){display:block}
+.rig-show{margin:0;max-width:min(1100px,calc((100svh - 330px) * 1.6),100%)}
+.rig-show .gal-box{aspect-ratio:16/10!important;height:auto!important;position:relative;overflow:hidden}
+.rig-show .gal-box :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.rig-show figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
