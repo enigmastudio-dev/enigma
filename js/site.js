@@ -111,7 +111,7 @@
   function galHref(tab, k) { return (tab === "i" ? "/gallery-illustrations" : "/gallery-vtuber") + (k ? "?artist=" + artistSlug(k) : ""); }
   function renderGalFilter(k) {
     var box = $("galFilter"); if (!box) return;
-    var who = ARTISTS.filter(function (a) { return galFor("i", a).length || galFor("v", a).length; });
+    var who = ARTISTS.filter(function (a) { return a === k || galFor(st.gal, a).length; });   /* only artists with work in this category */
     box.innerHTML = '<button type="button" class="gal-chip" data-artist="" aria-pressed="' + !k + '">All</button>' + who.map(function (a) {
       return '<button type="button" class="gal-chip" data-artist="' + a + '" aria-pressed="' + (a === k) + '"><i class="dot" style="background:' + COLOR[a] + '"></i>' + esc(title(nameOf(a))) + '</button>';
     }).join("");

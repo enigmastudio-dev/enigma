@@ -1137,3 +1137,10 @@ body.gal-artist #gallery .head .tabs{visibility:hidden}
 :root[data-theme="light"] .float-contact i img{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
 /* header logo: ENIGMA / STUDIO lines sit tight together */
 .logo b{line-height:.82}
+/* gallery head: closer to the header, smaller category switch, one even gap between title, switch and artist chips */
+main > section#gallery.section{padding-top:clamp(8px,1.2vw,16px);gap:16px}
+#gallery .head{gap:16px}
+#gallery .head .h2{margin:0}
+#gallery .gal-filter{margin:0 0 8px}
+#gallery .tabs a{min-height:38px;padding:0 16px;font-size:13.5px}
+#gallery .tabs{border-radius:0 0 16px 0}
