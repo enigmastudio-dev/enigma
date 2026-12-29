@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 40,
+  contentVersion: 41,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -48,6 +48,7 @@ window.ENIGMA_DEFAULT = {
     23: ["team.a.sample"],                                                                       // Comgi's card photo: Yellow Ribbons, bust-up crop
     25: ["team.a.sample"],
     34: ["team.a.role", "team.b.role", "team.c.role", "team.x.role"],                           // specialities per artist
+    41: ["rigShowcase"],                                                                        // Rig showcase: 30-second cut
     36: ["team.c.sample"],                                                                      // Mandalu card photo: new Vivi portrait sheet
     33: ["team.c.sample"]                                                                       // Mandalu card photo: Vivi portrait sheet
   },
@@ -180,7 +181,7 @@ window.ENIGMA_DEFAULT = {
   // cover image of each category card on /gallery; empty = the first piece of that category
   galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },
   // Rig tab with no artist picked: one showcase video only (the separate clips show under the Dyrave filter)
-  rigShowcase: { title: "Vivi · Rig Showcase", artist: "x", img: "/assets/gallery/dyrave-vivi-rig-showcase.mp4" },
+  rigShowcase: { title: "Vivi · Rig Showcase", artist: "x", img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4" },
   gallery: {
     v: [
       { title: "Vivi", artist: "c", rig: false, img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp" }
