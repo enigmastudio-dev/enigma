@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 39,
+  contentVersion: 40,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -90,7 +90,8 @@ window.ENIGMA_DEFAULT = {
     24: { "gallery.i": ["/assets/gallery/comgi-pink-embrace.webp"] },                         // Pink & Blue taken out of Comgi's portfolio
     29: { "gallery.i": ["/assets/gallery/mandalu-axe-duo.webp", "/assets/gallery/mandalu-rubble-crouch.webp"] },  // Fern & Stark and Gabimaru taken down
     30: { "gallery.v": ["/assets/gallery/comgi-korn-model-sheet.webp"] },                    // Korn VTuber model taken down
-    31: { "gallery.v": ["/assets/gallery/axnons-yuii-model-sheet.webp"] },                    // Yuii VTuber model taken down
+    31: { "gallery.v": ["/assets/gallery/axnons-yuii-model-sheet.webp"] },
+    40: { "gallery.r": ["/assets/gallery/dyrave-vivi-rig-openshirt.mp4"] },                  // Vivi rig Open Shirt taken down                    // Yuii VTuber model taken down
     32: { "gallery.i": ["/assets/gallery/comgi-yellow-ribbons.webp", "/assets/gallery/comgi-cat-maid.webp"] }  // Yellow Ribbons and Cat Maid taken down
   },
   editOnUpgrade: {
@@ -186,8 +187,7 @@ window.ENIGMA_DEFAULT = {
       { title: "Vivi · Pout", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" },
       { title: "Vivi · Pop Corn", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-popcorn.mp4" },
       { title: "Vivi · Book", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-book.mp4" },
-      { title: "Vivi · Dizzy", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-dizzy.mp4" },
-      { title: "Vivi · Open Shirt", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-openshirt.mp4" }
+      { title: "Vivi · Dizzy", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-dizzy.mp4" }
     ],
     i: [
       { title: "High Roller", artist: "a", rig: false, img: "/assets/gallery/comgi-high-roller.webp" },
