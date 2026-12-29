@@ -163,10 +163,16 @@
     return SHEETS[base] || safeImg(g.img);
   }
   function renderArtistWork(ak) {
-    var list = galFor("v", ak).map(function (g) { return { g: g, img: sheetOf(g), kind: "VTuber model" }; })
-      .concat(galFor("i", ak).map(function (g) { return { g: g, img: safeImg(g.img), kind: "Illustration" }; }));
+    /* one artist picked: only their work in the open category (Vtuber or Illustrations) */
+    var list = st.gal === "v"
+      ? galFor("v", ak).map(function (g) { return { g: g, img: sheetOf(g), kind: "VTuber model" }; })
+      : galFor("i", ak).map(function (g) { return { g: g, img: safeImg(g.img), kind: "Illustration" }; });
     if (!list.length) {
-      $("galGrid").innerHTML = '<div class="gal-empty"><p>No work by ' + esc(title(nameOf(ak))) + ' to show yet.</p></div>';
+      var other = st.gal === "v" ? "i" : "v", who = esc(title(nameOf(ak))), there = galFor(other, ak).length;
+      $("galGrid").innerHTML = '<div class="gal-empty gal-sealed"><span class="gal-sealed-tag">FILE SEALED</span>' +
+        '<h3>Still drawn in the dark</h3>' +
+        '<p>' + who + ' hasn\'t opened ' + (st.gal === "v" ? "a VTuber model" : "an illustration") + ' file yet. Every character holds a secret, and this one is still being worked out.</p>' +
+        (there ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + who + "'s " + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
       return;
     }
     $("galGrid").innerHTML = list.map(function (it, i) {
