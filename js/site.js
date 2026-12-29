@@ -179,7 +179,7 @@
       return;
     }
     $("galGrid").innerHTML = list.map(function (it, i) {
-      var g = it.g, by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : ""), img = it.img;
+      var g = it.g, by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " – " + nameOf("x") : ""), img = it.img;
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by) : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy">';
       return '<figure id="art-a-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
         (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
@@ -207,7 +207,7 @@
       return;
     }
     var figs = items.map(function (g, i) {
-      var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " × " + nameOf("x") : "");
+      var by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " – " + nameOf("x") : "");
       var img = safeImg(g.img);
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by)
         : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">';
@@ -234,7 +234,7 @@
       '<aside class="v-side" aria-label="' + (isRig ? "All rigs" : "All VTuber models") + '"><h2 class="v-side-title">' + (isRig ? "Live2D Rig" : "VTuber Model") + '</h2><div class="v-rail"><p class="v-rail-h">' + (isRig ? "All rigs" : "All models") + ' <span>' + items.length + '</span></p>' +
       items.map(function (g, i) {
         return '<a class="v-thumb" href="#art-' + st.gal + '-' + i + '" data-go="art-' + st.gal + '-' + i + '"><img src="' + esc(isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) + '" alt="" loading="lazy">' +
-          '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist)) + '</small></span></a>';
+          '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist) + (g.rig && g.artist !== "x" ? " – " + nameOf("x") : "")) + '</small></span></a>';
       }).join("") + '</div></aside>';
     $("galGrid").querySelectorAll(".v-thumb").forEach(function (a) {
       a.addEventListener("click", function (e) {

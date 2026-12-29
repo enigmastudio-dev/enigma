@@ -1204,3 +1204,7 @@ body[data-gal="r"] .v-main figure.rig-fit .gal-box video{object-fit:cover}
   #gallery #galFilter{grid-column:2;grid-row:2;justify-content:flex-end;margin:0}
   #gallery #galGrid{grid-column:1 / -1;grid-row:3;margin-top:12px}
 }
+/* VTuber tab: a rigged showcase video fills the main column like the model sheets */
+body[data-gal="v"] .v-main figure.vid{width:100%;max-width:none}
+body[data-gal="v"] .v-main figure.vid .gal-box{aspect-ratio:var(--ar,16/10)!important;height:auto!important;position:relative;overflow:hidden;background:#fff!important}
+body[data-gal="v"] .v-main figure.vid .gal-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
