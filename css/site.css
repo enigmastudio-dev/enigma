@@ -1195,3 +1195,12 @@ body[data-gal="r"] .v-thumb.rig-wide img{width:112px;aspect-ratio:16/9}
 /* Rig showcase: frame follows the video's own 16:10 shape, so it fills edge to edge (no white bars) */
 body[data-gal="r"] .v-main figure.rig-fit .gal-box{aspect-ratio:var(--ar,16/10)!important}
 body[data-gal="r"] .v-main figure.rig-fit .gal-box video{object-fit:cover}
+/* gallery head (desktop): category switch + artist chips on the left, "Art files" on the right */
+@media (min-width:901px){
+  main > section#gallery.section{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:12px}
+  #gallery .head{display:contents}
+  #gallery .head > div{grid-column:2;grid-row:1 / span 2;align-self:end;text-align:right}
+  #gallery .head .tabs{grid-column:1;grid-row:1;justify-self:start}
+  #gallery #galFilter{grid-column:1;grid-row:2;justify-content:flex-start;margin:0}
+  #gallery #galGrid{grid-column:1 / -1;grid-row:3;margin-top:12px}
+}
