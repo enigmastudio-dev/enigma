@@ -81,7 +81,7 @@
     if (!$("teamGrid")) return;
     $("teamGrid").innerHTML = ["a", "b", "c", "x"].map(function (k) {
       var m = C.team[k], n = String(m.name || "");
-      var tab = galFor(k === "x" ? "v" : "i", k).length ? (k === "x" ? "v" : "i") : galFor("v", k).length ? "v" : galFor("i", k).length ? "i" : "";
+      var tab = (k === "x" ? ["r", "v", "i"] : ["i", "v", "r"]).filter(function (t) { return galFor(t, k).length; })[0] || "";
       return '<article class="member' + (tab ? " has-link" : "") + '">' + (tab ? '<a class="member-link" href="' + galHref(tab, k) + '" aria-label="See ' + esc(title(n)) + "'s work\"></a>" : "") + '<div class="member-art' + (sampleOf(k) ? " has-img" : "") + '" style="background:var(--tint-' + k + ')">' +
         (sampleOf(k) ? (isVid(sampleOf(k)) ? vidTag(sampleOf(k), "member-img", title(n) + " rig demo") : '<img class="member-img' + (/model-sheet/.test(sampleOf(k)) ? " sheet" : "") + '" src="' + esc(sampleOf(k)) + '" alt="' + esc(title(n)) + ' sample artwork" loading="lazy">') : '<div class="ph">' + (k === "x" ? "RIG DEMO CLIP" : esc(n) + " STYLE SAMPLE") + '</div>') +
         '<span class="slots">' + esc(m.slots) + '</span></div>' +
@@ -108,7 +108,10 @@
   }
   function byArtist(g, k) { return k === "x" ? (g.artist === "x" || !!g.rig) : g.artist === k; }
   function galFor(tab, k) { return galItems(tab).filter(function (g) { return !k || byArtist(g, k); }); }
-  function galHref(tab, k) { return (tab === "i" ? "/gallery-illustrations" : "/gallery-vtuber") + (k ? "?artist=" + artistSlug(k) : ""); }
+  var GAL_PATH = { v: "/gallery-vtuber", i: "/gallery-illustrations", r: "/gallery-rig" };
+  var GAL_ONE = { v: "VTuber model", i: "illustration", r: "rig" }, GAL_MANY = { v: "VTuber models", i: "illustrations", r: "rigs" };
+  function galHref(tab, k) { return (GAL_PATH[tab] || GAL_PATH.v) + (k ? "?artist=" + artistSlug(k) : ""); }
+  function galOther(ak) { return ["v", "i", "r"].filter(function (t) { return t !== st.gal && galFor(t, ak).length; })[0] || ""; }
   function renderGalFilter(k) {
     var box = $("galFilter"); if (!box) return;
     var who = ARTISTS.filter(function (a) { return a === k || galFor(st.gal, a).length; });   /* only artists with work in this category */
@@ -116,7 +119,7 @@
       return '<button type="button" class="gal-chip" data-artist="' + a + '" aria-pressed="' + (a === k) + '"><i class="dot" style="background:' + COLOR[a] + '"></i>' + esc(title(nameOf(a))) + '</button>';
     }).join("");
     document.querySelectorAll('.tabs a[href^="/gallery"]').forEach(function (t) {
-      t.setAttribute("href", galHref(/illustrations/.test(t.getAttribute("href")) ? "i" : "v", k));
+      var h = t.getAttribute("href"); t.setAttribute("href", galHref(/illustrations/.test(h) ? "i" : /rig/.test(h) ? "r" : "v", k));
     });
   }
   document.addEventListener("click", function (e) {
@@ -163,16 +166,16 @@
     return SHEETS[base] || safeImg(g.img);
   }
   function renderArtistWork(ak) {
-    /* one artist picked: only their work in the open category (Vtuber or Illustrations) */
-    var list = st.gal === "v"
-      ? galFor("v", ak).map(function (g) { return { g: g, img: sheetOf(g), kind: "VTuber model" }; })
-      : galFor("i", ak).map(function (g) { return { g: g, img: safeImg(g.img), kind: "Illustration" }; });
+    /* one artist picked: only their work in the open category (Vtuber, Illustrations or Rig) */
+    var list = galFor(st.gal, ak).map(function (g) {
+      return st.gal === "v" ? { g: g, img: sheetOf(g), kind: "VTuber model" } : { g: g, img: safeImg(g.img), kind: st.gal === "r" ? "Live2D rig" : "Illustration" };
+    });
     if (!list.length) {
-      var other = st.gal === "v" ? "i" : "v", who = esc(title(nameOf(ak))), there = galFor(other, ak).length;
+      var other = galOther(ak), who = esc(title(nameOf(ak))), one = GAL_ONE[st.gal];
       $("galGrid").innerHTML = '<div class="gal-empty gal-sealed"><span class="gal-sealed-tag">FILE SEALED</span>' +
         '<h3>Still drawn in the dark</h3>' +
-        '<p>' + who + ' hasn\'t opened ' + (st.gal === "v" ? "a VTuber model" : "an illustration") + ' file yet. Every character holds a secret, and this one is still being worked out.</p>' +
-        (there ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + who + "'s " + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+        '<p>' + who + ' hasn\'t opened ' + (/^[aeiou]/i.test(one) ? "an " : "a ") + one + ' file yet. Every character holds a secret, and this one is still being worked out.</p>' +
+        (other ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + who + "'s " + GAL_MANY[other] + '</a>' : "") + '</div>';
       return;
     }
     $("galGrid").innerHTML = list.map(function (it, i) {
@@ -186,7 +189,7 @@
   function renderGallery() {
     renderGalPick();
     if (!$("galGrid")) return;
-    var ak = artistFromUrl(), other = st.gal === "v" ? "i" : "v";
+    var ak = artistFromUrl(), other = galOther("") || (st.gal === "v" ? "i" : "v");
     var items = galFor(st.gal, ak);
     renderGalFilter(ak);
     document.body.classList.toggle("gal-artist", !!ak);
@@ -194,13 +197,13 @@
     if (ak) { renderArtistWork(ak); return; }
     if (!items.length && ak) {
       var there = galFor(other, ak).length;
-      $("galGrid").innerHTML = '<div class="gal-empty"><p>No ' + (st.gal === "v" ? "VTuber models" : "illustrations") + " by " + esc(title(nameOf(ak))) + ' yet.</p>' +
-        (there ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + esc(title(nameOf(ak))) + "'s " + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+      $("galGrid").innerHTML = '<div class="gal-empty"><p>No ' + GAL_MANY[st.gal] + " by " + esc(title(nameOf(ak))) + ' yet.</p>' +
+        (there ? '<a class="btn btn-solid" href="' + galHref(other, ak) + '">See ' + esc(title(nameOf(ak))) + "'s " + GAL_MANY[other] + '</a>' : "") + '</div>';
       return;
     }
     if (!items.length) {
-      $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : "Illustrations coming soon.") + '</p>' +
-        (galItems(other).length ? '<a class="btn btn-solid" href="' + (other === "i" ? "/gallery-illustrations" : "/gallery-vtuber") + '">See ' + (other === "i" ? "illustrations" : "VTuber models") + '</a>' : "") + '</div>';
+      $("galGrid").innerHTML = '<div class="gal-empty"><p>' + (st.gal === "v" ? "VTuber model showcase coming soon." : st.gal === "r" ? "Rig showcase coming soon." : "Illustrations coming soon.") + '</p>' +
+        (galItems(other).length ? '<a class="btn btn-solid" href="' + GAL_PATH[other] + '">See ' + GAL_MANY[other] + '</a>' : "") + '</div>';
       return;
     }
     var figs = items.map(function (g, i) {
@@ -890,7 +893,7 @@
      Internal links swap the page content in place instead of loading a new document,
      so the background music keeps playing without a break. The slide direction follows
      the nav order. Any failure falls back to a normal page load. */
-  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-vtuber": 2.2, "gallery-illustrations": 2.5, toggles: 3, prices: 4, contact: 5, queue: 6, tos: 7 };
+  var ORDER = { "": 0, index: 0, team: 1, gallery: 2, "gallery-vtuber": 2.2, "gallery-illustrations": 2.5, "gallery-rig": 2.7, toggles: 3, prices: 4, contact: 5, queue: 6, tos: 7 };
   var pageKey = function (path) { var k = path.split("/").pop().replace(/\.html$/, ""); return Object.prototype.hasOwnProperty.call(ORDER, k) ? k : null; };
   var canTypes = !!(window.ViewTransition && "types" in ViewTransition.prototype);
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -129,7 +129,7 @@
     galeri: function () {
       var row = function (p) { return '<div class="grid2">' + inp("Title", p + ".title") + sel("Artist", p + ".artist", artists(true)) + inp("Picture link (required, pieces without one are hidden)", p + ".img", { ph: "https://... or /assets/gallery/..." }) + '</div>' + chk("Rigged by " + esc(tName("x")), p + ".rig"); };
       return '<h2>Gallery</h2><p class="hint">Picture links can come from any image host (for example Imgur or Supabase Storage).</p>' +
-        '<div class="box"><h3>VTuber tab</h3>' + list("gallery.v", row, "gal", "Add piece") + '</div><div class="box"><h3>Illustrations tab</h3>' + list("gallery.i", row, "gal", "Add piece") + '</div>';
+        '<div class="box"><h3>VTuber tab</h3>' + list("gallery.v", row, "gal", "Add piece") + '</div><div class="box"><h3>Illustrations tab</h3>' + list("gallery.i", row, "gal", "Add piece") + '</div><div class="box"><h3>Rig tab</h3>' + list("gallery.r", row, "gal", "Add piece") + '</div>';
     },
     backup: function () {
       return '<h2>Backup</h2><div class="box"><h3>Download a copy</h3><p class="hint">Keep this JSON file before big changes.</p><button type="button" class="add" data-act="export">Download backup (.json)</button></div>' +
