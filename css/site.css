@@ -1195,14 +1195,16 @@ body[data-gal="r"] .v-thumb.rig-wide img{width:112px;aspect-ratio:16/9}
 /* Rig showcase: frame follows the video's own 16:10 shape, so it fills edge to edge (no white bars) */
 body[data-gal="r"] .v-main figure.rig-fit .gal-box{aspect-ratio:var(--ar,16/10)!important}
 body[data-gal="r"] .v-main figure.rig-fit .gal-box video{object-fit:cover}
-/* gallery head (desktop): "Art files" on the left, category switch + artist chips stacked on the right */
+/* gallery head (desktop): same two columns as the gallery below. "Art files" over the big piece,
+   category switch + artist chips over the side list, so everything lines up on one grid */
 @media (min-width:901px){
-  main > section#gallery.section{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:12px}
+  main > section#gallery.section{grid-template-columns:minmax(0,1fr) clamp(260px,22%,380px);column-gap:28px;row-gap:12px}
   #gallery .head{display:contents}
-  #gallery .head > div{grid-column:1;grid-row:1 / span 2;align-self:end}
-  #gallery .head .tabs{grid-column:2;grid-row:1;justify-self:end}
-  #gallery #galFilter{grid-column:2;grid-row:2;justify-content:flex-end;margin:0}
-  #gallery #galGrid{grid-column:1 / -1;grid-row:3;margin-top:12px}
+  #gallery .head > div{grid-column:1;grid-row:1 / span 2;align-self:center}
+  #gallery .head .tabs{grid-column:2;grid-row:1;display:flex;width:100%}
+  #gallery .head .tabs a{flex:1 1 0;justify-content:center;padding:0 10px}
+  #gallery #galFilter{grid-column:2;grid-row:2;justify-content:flex-start;margin:0}
+  #gallery #galGrid{grid-column:1 / -1;grid-row:3;margin-top:16px}
 }
 /* VTuber tab: a rigged showcase video fills the main column like the model sheets */
 body[data-gal="v"] .v-main figure.vid{width:100%;max-width:none}
