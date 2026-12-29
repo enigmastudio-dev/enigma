@@ -1144,3 +1144,12 @@ main > section#gallery.section{padding-top:clamp(8px,1.2vw,16px);gap:16px}
 #gallery .gal-filter{margin:0 0 8px}
 #gallery .tabs a{min-height:38px;padding:0 16px;font-size:13.5px}
 #gallery .tabs{border-radius:0 0 16px 0}
+/* gallery: "Art files" stays put when switching Vtuber <-> Illustrations; it only slides with the page when the other page has no gallery */
+#gallery .head .h2{view-transition-name:gal-title}
+html.vt-theme #gallery .head .h2{view-transition-name:none}
+::view-transition-group(gal-title),::view-transition-new(gal-title){animation:none}
+::view-transition-old(gal-title){animation:none;opacity:0}
+html:active-view-transition-type(forward)::view-transition-old(gal-title):only-child{opacity:1;animation:vt-out-left .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(back)::view-transition-old(gal-title):only-child{opacity:1;animation:vt-out-right .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(forward)::view-transition-new(gal-title):only-child{animation:vt-in-right .62s cubic-bezier(.22,1,.36,1) .18s both}
+html:active-view-transition-type(back)::view-transition-new(gal-title):only-child{animation:vt-in-left .62s cubic-bezier(.22,1,.36,1) .18s both}
