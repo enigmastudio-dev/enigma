@@ -215,12 +215,13 @@
         (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });
-    if (st.gal !== "v") { $("galGrid").innerHTML = figs.join(""); return; }
-    // VTuber tab: big sheets on the left, a small list of every model on the right
+    if (st.gal === "i") { $("galGrid").innerHTML = figs.join(""); return; }
+    // VTuber and Rig tabs: big pieces on the left, a small list of every piece on the right
+    var isRig = st.gal === "r";
     $("galGrid").innerHTML = '<div class="v-main">' + figs.join("") + '</div>' +
-      '<aside class="v-side" aria-label="All VTuber models"><h2 class="v-side-title">VTuber Model</h2><div class="v-rail"><p class="v-rail-h">All models <span>' + items.length + '</span></p>' +
+      '<aside class="v-side" aria-label="' + (isRig ? "All rigs" : "All VTuber models") + '"><h2 class="v-side-title">' + (isRig ? "Live2D Rig" : "VTuber Model") + '</h2><div class="v-rail"><p class="v-rail-h">' + (isRig ? "All rigs" : "All models") + ' <span>' + items.length + '</span></p>' +
       items.map(function (g, i) {
-        return '<a class="v-thumb" href="#art-v-' + i + '" data-go="art-v-' + i + '"><img src="' + esc(isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) + '" alt="" loading="lazy">' +
+        return '<a class="v-thumb" href="#art-' + st.gal + '-' + i + '" data-go="art-' + st.gal + '-' + i + '"><img src="' + esc(isVid(g.img) ? posterOf(safeImg(g.img)) : safeImg(g.img)) + '" alt="" loading="lazy">' +
           '<span><b>' + esc(g.title) + '</b><small><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(nameOf(g.artist)) + '</small></span></a>';
       }).join("") + '</div></aside>';
     $("galGrid").querySelectorAll(".v-thumb").forEach(function (a) {
