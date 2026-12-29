@@ -1167,3 +1167,12 @@ html:active-view-transition-type(forward)::view-transition-old(gal-chips):only-c
 html:active-view-transition-type(back)::view-transition-old(gal-chips):only-child{opacity:1;animation:vt-out-right .38s cubic-bezier(.45,0,.55,1) both}
 html:active-view-transition-type(forward)::view-transition-new(gal-chips):only-child{animation:vt-in-right .62s cubic-bezier(.22,1,.36,1) .18s both}
 html:active-view-transition-type(back)::view-transition-new(gal-chips):only-child{animation:vt-in-left .62s cubic-bezier(.22,1,.36,1) .18s both}
+/* hover shadows: plain black, a little softer, no purple glow */
+@media (hover:hover){
+  .member:hover,.tog-card:hover,.pick-card:hover{box-shadow:0 26px 46px -18px rgba(0,0,0,.5),0 0 0 1px var(--accent-text)}
+  .gal-grid figure:hover .gal-box{box-shadow:0 26px 46px -18px rgba(0,0,0,.5),0 0 0 1px var(--accent-text)}
+  .hero-cta .btn:hover{box-shadow:0 16px 30px -12px rgba(0,0,0,.5),0 0 0 1px var(--accent-text)}
+}
+body[data-page="home"] main > #team{box-shadow:0 -26px 56px -18px rgba(0,0,0,.5)}
+:root[data-theme="light"] body[data-page="home"] main > #team{box-shadow:0 -22px 46px -18px rgba(0,0,0,.18)}
+:root[data-theme="light"] .member:hover,:root[data-theme="light"] .tog-card:hover,:root[data-theme="light"] .pick-card:hover,:root[data-theme="light"] .gal-grid figure:hover .gal-box{box-shadow:0 24px 40px -18px rgba(0,0,0,.28),0 0 0 1px var(--accent-text)}
