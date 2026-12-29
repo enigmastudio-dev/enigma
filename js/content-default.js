@@ -23,13 +23,13 @@ window.ENIGMA_DEFAULT = {
     a: { name: "COMGI", role: "Illustration · Background", slots: "2 slots open", bio: "Bright cel-shaded anime with pastel color and crisp line art. Shines on avatars, emotes, and cute VTuber models.", tags: "CEL SHADING, PASTEL, EXPRESSIVE", style: "Soft cel-shaded anime, pastel color", sample: "/assets/gallery/comgi-high-roller.webp" },
     b: { name: "AXNONS", role: "Chibi · Illustration", slots: "2 slots open", bio: "Painterly rendering with deep shadows and rim light, close to gacha splash art. Rich detail for dark fantasy designs.", tags: "PAINTERLY, DRAMATIC LIGHT, FANTASY", style: "Painterly, dramatic light and shadow", sample: "/assets/gallery/axnons-christmas-snow-globe.webp" },
     c: { name: "MANDALU", role: "Live2D · Illustration", slots: "2 slots open", bio: "Cel-shaded anime with dramatic lighting and dynamic, complex poses. Made for action shots and characters full of attitude.", tags: "CEL SHADE, DRAMATIC LIGHT, COMPLEX POSE", style: "Cel shade, dramatic light, complex poses", sample: "/assets/gallery/vivi-model-sheet-portrait-v2.webp" },
-    x: { name: "DYRAVE", role: "Rig · Animation", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS", sample: "/assets/gallery/dyrave-vivi-rig.mp4" }
+    x: { name: "DYRAVE", role: "Rig · Animation", slots: "3 slots open", bio: "Live2D Cubism rigging with natural hair physics and expressive tracking. Rigs our artists' models, or your own art.", tags: "LIVE2D, VTUBE STUDIO, PHYSICS", sample: "/assets/gallery/dyrave-vivi-rig-popcorn.mp4" }
   },
   // Price list, ToS and turnaround from the Nov 2026 draft price list (PDF).
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 42,
+  contentVersion: 43,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -48,6 +48,7 @@ window.ENIGMA_DEFAULT = {
     23: ["team.a.sample"],                                                                       // Comgi's card photo: Yellow Ribbons, bust-up crop
     25: ["team.a.sample"],
     34: ["team.a.role", "team.b.role", "team.c.role", "team.x.role"],                           // specialities per artist
+    43: ["team.x.sample"],                                                                      // Dyrave card: Pop Corn rig clip from the Rig gallery
     41: ["rigShowcase"],                                                                        // Rig showcase: 30-second cut
     36: ["team.c.sample"],                                                                      // Mandalu card photo: new Vivi portrait sheet
     33: ["team.c.sample"]                                                                       // Mandalu card photo: Vivi portrait sheet
