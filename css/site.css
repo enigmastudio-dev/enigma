@@ -1158,3 +1158,12 @@ html:active-view-transition-type(back)::view-transition-new(gal-title):only-chil
 .gal-sealed h3{margin:0;font-size:clamp(20px,2.2vw,26px);color:var(--hi)}
 .gal-sealed p{max-width:46ch;line-height:1.55}
 .gal-sealed .btn{margin-top:6px}
+/* gallery: artist chips also stay put when switching Vtuber <-> Illustrations */
+#gallery #galFilter{view-transition-name:gal-chips}
+html.vt-theme #gallery #galFilter{view-transition-name:none}
+::view-transition-group(gal-chips),::view-transition-new(gal-chips){animation:none}
+::view-transition-old(gal-chips){animation:none;opacity:0}
+html:active-view-transition-type(forward)::view-transition-old(gal-chips):only-child{opacity:1;animation:vt-out-left .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(back)::view-transition-old(gal-chips):only-child{opacity:1;animation:vt-out-right .38s cubic-bezier(.45,0,.55,1) both}
+html:active-view-transition-type(forward)::view-transition-new(gal-chips):only-child{animation:vt-in-right .62s cubic-bezier(.22,1,.36,1) .18s both}
+html:active-view-transition-type(back)::view-transition-new(gal-chips):only-child{animation:vt-in-left .62s cubic-bezier(.22,1,.36,1) .18s both}
