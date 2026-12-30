@@ -18,6 +18,11 @@
       ' aria-label="' + esc(label) + '" onloadedmetadata="this.parentNode.style.setProperty(\'--ar\',this.videoWidth/this.videoHeight)"></video>';
   }
   var safeImg = function (u) { u = String(u || "").trim(); return /^\/(?!\/)/.test(u) ? u : safeUrl(u); };
+  /* a gallery piece with a video link (e.g. YouTube) opens that link when its picture is clicked */
+  var ytLink = function (g, title) {
+    var u = safeUrl(g && g.link); if (!/^https:\/\//i.test(u)) return "";
+    return '<a class="gal-yt" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title || "") + ' on YouTube" onclick="event.stopPropagation()"><span class="gal-yt-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch on YouTube</span></a>';
+  };
   var COLOR = { a: "var(--c-a)", b: "var(--c-b)", c: "var(--c-c)", x: "var(--c-x)" };
   var title = function (s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase(); };
   var money = function (n) { return (C.prices.currency || "$") + Number(n || 0).toLocaleString("en-US"); };
@@ -182,7 +187,7 @@
       var g = it.g, by = nameOf(g.artist) + (g.rig && g.artist !== "x" ? " – " + nameOf("x") : ""), img = it.img;
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by) : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy">';
       return '<figure id="art-a-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
-        (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
+        (isVid(img) || g.link ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media + ytLink(g, g.title) +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(it.kind) + '</span></figcaption></figure>';
     }).join("");
   }
@@ -212,7 +217,7 @@
       var media = isVid(img) ? vidTag(img, "", g.title + " by " + by)
         : '<img src="' + esc(img) + '" alt="' + esc(g.title) + " by " + esc(by) + '" loading="lazy" onload="this.parentNode.style.setProperty(\'--ar\',this.naturalWidth/this.naturalHeight);if(this.naturalWidth>this.naturalHeight*1.2)this.closest(\'figure\').classList.add(\'wide\')">';
       return '<figure id="art-' + st.gal + '-' + i + '"' + (isVid(img) ? ' class="vid"' : "") + '><div class="gal-box" style="background:var(--tint-' + esc(g.artist) + ')"' +
-        (isVid(img) ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media +
+        (isVid(img) || g.link ? "" : ' tabindex="0" role="button" aria-label="View ' + esc(g.title) + ' full screen"') + '>' + media + ytLink(g, g.title) +
         '</div><figcaption><b>' + esc(g.title) + '</b><span><i class="dot" style="background:' + COLOR[g.artist] + '"></i>' + esc(by) + '</span></figcaption></figure>';
     });
     if (st.gal === "i") { $("galGrid").innerHTML = figs.join(""); return; }
@@ -222,7 +227,7 @@
       var sc = C.rigShowcase, ttl = esc(sc.title || "Rig showcase"), who = esc(nameOf(sc.artist || "x")), dot = COLOR[sc.artist || "x"];
       $("galGrid").innerHTML = '<div class="v-main"><figure id="art-r-0" class="vid rig-fit"><div class="gal-box" style="background:#fff">' +
         (isVid(show) ? '<video src="' + esc(show) + '" poster="' + esc(posterOf(show)) + '" muted loop playsinline controls preload="metadata"' + (REDUCED ? "" : " autoplay") + ' aria-label="' + ttl + '"></video>'
-          : '<img src="' + esc(show) + '" alt="' + ttl + '">') +
+          : '<img src="' + esc(show) + '" alt="' + ttl + '">') + ytLink(sc, sc.title) +
         '</div><figcaption><b>' + ttl + '</b><span><i class="dot" style="background:' + dot + '"></i>' + who + '</span></figcaption></figure></div>' +
         '<aside class="v-side" aria-label="Rig showcase"><h2 class="v-side-title">Live2D Rig</h2><div class="v-rail"><p class="v-rail-h">All rigs <span>1</span></p>' +
         '<a class="v-thumb rig-wide" href="#art-r-0"><img src="' + esc(isVid(show) ? posterOf(show) : show) + '" alt="" loading="lazy"><span><b>' + ttl + '</b><small><i class="dot" style="background:' + dot + '"></i>' + who + '</small></span></a></div></aside>';

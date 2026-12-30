@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 43,
+  contentVersion: 44,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -48,6 +48,7 @@ window.ENIGMA_DEFAULT = {
     23: ["team.a.sample"],                                                                       // Comgi's card photo: Yellow Ribbons, bust-up crop
     25: ["team.a.sample"],
     34: ["team.a.role", "team.b.role", "team.c.role", "team.x.role"],                           // specialities per artist
+    44: ["rigShowcase"],                                                                        // Rig showcase opens the full video on YouTube
     43: ["team.x.sample"],                                                                      // Dyrave card: Pop Corn rig clip from the Rig gallery
     41: ["rigShowcase"],                                                                        // Rig showcase: 30-second cut
     36: ["team.c.sample"],                                                                      // Mandalu card photo: new Vivi portrait sheet
@@ -101,6 +102,7 @@ window.ENIGMA_DEFAULT = {
     28: { "gallery.i": [ { img: "/assets/gallery/comgi-miku-mic.webp", when: "", set: { img: "/assets/gallery/comgi-miku-stage.webp" } } ] },
     38: { "gallery.r": [ { img: "/assets/gallery/dyrave-vivi-rig-still.webp", when: "", set: { img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" } } ] },   // Vivi rig: animated
     39: { "gallery.r": [ { img: "/assets/gallery/dyrave-vivi-rig-pout.mp4", when: "Vivi", set: { title: "Vivi · Pout" } } ] },
+    44: { "gallery.v": [ { img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4", when: "", set: { link: "https://youtu.be/WAvBYIKTvgU" } } ] },   // Vivi: full showcase on YouTube
     42: { "gallery.v": [ { img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp", when: "", set: { img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4", rig: true, sheet: "/assets/gallery/vivi-model-sheet-portrait-v2.webp" } } ] },   // Vivi: rigged showcase, art Mandalu, rig Dyrave
     35: { "gallery.v": [ { img: "/assets/gallery/mandalu-vivi-model-sheet.webp", when: "", set: { img: "/assets/gallery/mandalu-vivi-model-sheet-v2.webp" } } ] }   // Vivi: new model sheet   // Miku: new portrait version
   },
@@ -183,10 +185,10 @@ window.ENIGMA_DEFAULT = {
   // cover image of each category card on /gallery; empty = the first piece of that category
   galleryCover: { v: "", i: "/assets/gallery/comgi-high-roller.webp" },
   // Rig tab with no artist picked: one showcase video only (the separate clips show under the Dyrave filter)
-  rigShowcase: { title: "Vivi · Rig Showcase", artist: "x", img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4" },
+  rigShowcase: { title: "Vivi · Rig Showcase", artist: "x", img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4", link: "https://youtu.be/WAvBYIKTvgU" },
   gallery: {
     v: [
-      { title: "Vivi", artist: "c", rig: true, img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4", sheet: "/assets/gallery/vivi-model-sheet-portrait-v2.webp" }
+      { title: "Vivi", artist: "c", rig: true, img: "/assets/gallery/dyrave-vivi-rig-showcase-30s.mp4", sheet: "/assets/gallery/vivi-model-sheet-portrait-v2.webp", link: "https://youtu.be/WAvBYIKTvgU" }
     ],
     r: [
       { title: "Vivi · Pout", artist: "x", rig: true, img: "/assets/gallery/dyrave-vivi-rig-pout.mp4" },
