@@ -117,6 +117,11 @@
   var GAL_ONE = { v: "VTuber model", i: "illustration", r: "rig" }, GAL_MANY = { v: "VTuber models", i: "illustrations", r: "rigs" };
   function galHref(tab, k) { return (GAL_PATH[tab] || GAL_PATH.v) + (k ? "?artist=" + artistSlug(k) : ""); }
   function galOther(ak) { return ["v", "i", "r"].filter(function (t) { return t !== st.gal && galFor(t, ak).length; })[0] || ""; }
+  /* the picked artist has nothing in a tab: switch to the first artist who does (keeps the view filtered, never empty) */
+  function fitArtist(tab, k) {
+    if (!k || galFor(tab, k).length) return k;
+    return ARTISTS.filter(function (a) { return galFor(tab, a).length; })[0] || "";
+  }
   function renderGalFilter(k) {
     var box = $("galFilter"); if (!box) return;
     var who = ARTISTS.filter(function (a) { return a === k || galFor(st.gal, a).length; });   /* only artists with work in this category */
@@ -124,7 +129,8 @@
       return '<button type="button" class="gal-chip" data-artist="' + a + '" aria-pressed="' + (a === k) + '"><i class="dot" style="background:' + COLOR[a] + '"></i>' + esc(title(nameOf(a))) + '</button>';
     }).join("");
     document.querySelectorAll('.tabs a[href^="/gallery"]').forEach(function (t) {
-      var h = t.getAttribute("href"); t.setAttribute("href", galHref(/illustrations/.test(h) ? "i" : /rig/.test(h) ? "r" : "v", k));
+      var h = t.getAttribute("href"), tab = /illustrations/.test(h) ? "i" : /rig/.test(h) ? "r" : "v";
+      t.setAttribute("href", galHref(tab, fitArtist(tab, k)));
     });
   }
   document.addEventListener("click", function (e) {
@@ -195,6 +201,11 @@
     renderGalPick();
     if (!$("galGrid")) return;
     var ak = artistFromUrl(), other = galOther("") || (st.gal === "v" ? "i" : "v");
+    var fit = fitArtist(st.gal, ak);
+    if (fit !== ak) {   // e.g. Rig > Dyrave, then Illustrations: Dyrave has none there, so show Comgi instead
+      ak = fit;
+      try { var u = new URL(location.href); if (ak) u.searchParams.set("artist", artistSlug(ak)); else u.searchParams.delete("artist"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    }
     var items = galFor(st.gal, ak);
     renderGalFilter(ak);
     document.body.classList.toggle("gal-artist", !!ak);
