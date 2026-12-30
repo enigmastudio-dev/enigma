@@ -1209,3 +1209,15 @@ video.member-img[src$="dyrave-vivi-rig-popcorn.mp4"]{object-fit:cover;object-pos
 .gal-yt:hover .gal-yt-badge,.gal-yt:focus-visible .gal-yt-badge{transform:translateY(-2px) scale(1.04);background:rgba(14,13,18,.95)}
 .gal-yt:focus-visible{outline:2px solid var(--accent-text);outline-offset:-4px}
 @media (max-width:600px){.gal-yt{padding:10px}.gal-yt-badge{font-size:12px;padding:6px 12px 6px 8px}}
+/* video pop-up (YouTube plays on the page) */
+.vid-pop{width:min(1180px,94vw);max-width:none;max-height:none;padding:0;border:0;background:transparent;overflow:visible}
+.vid-pop::backdrop{background:rgba(6,5,10,.82);backdrop-filter:blur(6px)}
+.vid-pop-in{position:relative;padding:clamp(14px,2.4vw,28px);background:#0d0c12;border:1px solid var(--line2);border-radius:0 0 28px 0;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.vid-pop-frame{aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.vid-pop-frame iframe{width:100%;height:100%;border:0;display:block}
+.vid-pop-x{position:absolute;top:-18px;right:-18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line3);background:#fff;color:#111;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vid-pop-x:hover{transform:scale(1.06)}
+.vid-pop-yt{display:inline-block;margin-top:12px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.vid-pop-yt:hover{color:#fff}
+html.vid-open{overflow:hidden}
+@media (max-width:600px){.vid-pop{width:100vw}.vid-pop-in{padding:12px;border-radius:0}.vid-pop-x{top:-52px;right:8px}}

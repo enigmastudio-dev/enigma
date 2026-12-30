@@ -21,7 +21,7 @@
   /* a gallery piece with a video link (e.g. YouTube) opens that link when its picture is clicked */
   var ytLink = function (g, title) {
     var u = safeUrl(g && g.link); if (!/^https:\/\//i.test(u)) return "";
-    return '<a class="gal-yt" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title || "") + ' on YouTube" onclick="event.stopPropagation()"><span class="gal-yt-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch on YouTube</span></a>';
+    return '<a class="gal-yt" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="Play ' + esc(title || "") + ' video" aria-haspopup="dialog"><span class="gal-yt-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play video</span></a>';
   };
   var COLOR = { a: "var(--c-a)", b: "var(--c-b)", c: "var(--c-c)", x: "var(--c-x)" };
   var title = function (s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase(); };
@@ -817,6 +817,48 @@
     document.body.appendChild(box);
   })();
 
+  /* ---------- video pop-up: a gallery piece with a YouTube link plays right here, no leaving the site ---------- */
+  function ytId(u) {
+    var m = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i);
+    return m ? m[1] : "";
+  }
+  var vbox = null;
+  function vidClose() {
+    if (!vbox || !vbox.open) return;
+    vbox.close();
+  }
+  function vidOpen(id, title, href) {
+    if (!vbox) {
+      vbox = document.createElement("dialog");
+      vbox.className = "vid-pop";
+      vbox.setAttribute("aria-label", "Video");
+      vbox.innerHTML = '<div class="vid-pop-in"><button type="button" class="vid-pop-x" aria-label="Close video">&times;</button>' +
+        '<div class="vid-pop-frame"></div><a class="vid-pop-yt" target="_blank" rel="noopener">Open on YouTube</a></div>';
+      document.body.appendChild(vbox);
+      vbox.querySelector(".vid-pop-x").addEventListener("click", vidClose);
+      vbox.addEventListener("click", function (e) { if (e.target === vbox) vidClose(); });
+      vbox.addEventListener("close", function () {
+        vbox.querySelector(".vid-pop-frame").innerHTML = "";      // stop the sound
+        document.documentElement.classList.remove("vid-open");
+        document.dispatchEvent(new CustomEvent("enigma:video", { detail: false }));
+      });
+    }
+    vbox.querySelector(".vid-pop-frame").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(title || "Video") +
+      '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    vbox.querySelector(".vid-pop-yt").href = href;
+    document.documentElement.classList.add("vid-open");
+    document.dispatchEvent(new CustomEvent("enigma:video", { detail: true }));
+    vbox.showModal();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".gal-yt"); if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   // let ctrl/cmd-click open YouTube in a tab
+    var id = ytId(a.getAttribute("href")); if (!id) return;
+    e.preventDefault();
+    var fig = a.closest("figure"), t = fig && fig.querySelector("figcaption b");
+    vidOpen(id, t ? t.textContent : "", a.getAttribute("href"));
+  });
+
   /* ---------- background music ----------
      Browsers block sound until the visitor interacts with the page, so music starts on the
      first click or key press (or right away if the browser allows it). The choice and the
@@ -851,6 +893,11 @@
     };
     document.addEventListener("pointerdown", firstTouch, true);
     document.addEventListener("keydown", firstTouch, true);
+    var vidPaused = false;   // music steps aside while a video pop-up plays, then comes back
+    document.addEventListener("enigma:video", function (e) {
+      if (e.detail) { if (!bgm.paused) { vidPaused = true; bgm.pause(); } }
+      else if (vidPaused) { vidPaused = false; start(); }
+    });
     musicBtn.addEventListener("click", function () {
       if (bgm.paused) { setPref("on"); start(); } else { setPref("off"); bgm.pause(); }
     });
