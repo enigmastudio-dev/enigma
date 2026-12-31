@@ -701,6 +701,7 @@
     err.textContent = "";
     if (fd.get("website")) return;                       // honeypot: bots fill hidden fields
     var name = String(fd.get("name") || "").trim(), contact = String(fd.get("contact") || "").trim();
+    var discord = String(fd.get("discord") || "").trim().replace(/^@/, "").slice(0, 64);
     if (es && !es.picked) { err.textContent = "Please choose VTuber or Illustration service first."; var ep = $("estPanel"); if (ep) ep.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (!name) { err.textContent = "Please add your name or handle."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) { err.textContent = "Please add a valid email. We send your PayPal invoice there."; var ce = $("rq-contact"); if (ce) ce.focus(); return; }
@@ -712,7 +713,7 @@
     var btn = $("formSubmit"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       var reqData = {
-        name: name.slice(0, 120), contact: contact.slice(0, 200),
+        name: name.slice(0, 120), contact: (contact + (discord ? " · Discord: " + discord : "")).slice(0, 200),
         artist: String(fd.get("artist") || ""), references: refs.slice(0, 500),
         notes: String(fd.get("notes") || "").slice(0, 4000), estimate: String(fd.get("estimate") || "").slice(0, 500)
       };

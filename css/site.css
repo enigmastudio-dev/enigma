@@ -1241,3 +1241,6 @@ html.vid-open{overflow:hidden}
 .info-bubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--inv)}
 .info-tip:hover .info-bubble,.info-tip:focus .info-bubble{opacity:1;transform:translate(-50%,0)}
 @media (max-width:600px){.info-bubble{left:-10px;right:auto;transform:translateY(4px);max-width:min(240px,calc(100vw - 80px))}.info-bubble::after{left:14px;transform:none}.info-tip:hover .info-bubble,.info-tip:focus .info-bubble{transform:none}}
+/* request form: name | email | discord in one row on wide screens */
+@media (min-width:1100px){.f2.f3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.field label .opt-tag{margin-left:6px;font-weight:500;font-size:12px;color:var(--muted)}
