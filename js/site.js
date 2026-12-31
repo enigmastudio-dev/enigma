@@ -702,7 +702,8 @@
     if (fd.get("website")) return;                       // honeypot: bots fill hidden fields
     var name = String(fd.get("name") || "").trim(), contact = String(fd.get("contact") || "").trim();
     if (es && !es.picked) { err.textContent = "Please choose VTuber or Illustration service first."; var ep = $("estPanel"); if (ep) ep.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    if (!name || !contact) { err.textContent = "Please add your name and where we should reply."; return; }
+    if (!name) { err.textContent = "Please add your name or handle."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) { err.textContent = "Please add a valid email. We send your PayPal invoice there."; var ce = $("rq-contact"); if (ce) ce.focus(); return; }
     if (!form.querySelector('[name="agree_tos"]').checked) { err.textContent = "Please confirm you have read the Terms of Service."; return; }
     var refs = String(fd.get("references") || "").trim();
     if (refs && !/^https?:\/\//i.test(refs)) { err.textContent = "The reference link should start with https://"; return; }

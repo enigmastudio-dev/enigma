@@ -101,7 +101,7 @@ if(f===null||t===null||f===t){vt.skipTransition();return}vt.types.add(t>f?"forwa
         </div>
         <div class="f2">
           <div class="field"><label for="rq-name">Your name or handle</label><input id="rq-name" name="name" type="text" placeholder="e.g. Mika" required></div>
-          <div class="field"><label for="rq-contact">Email or Discord</label><input id="rq-contact" name="contact" type="text" placeholder="Where should we reply?" required></div>
+          <div class="field"><label for="rq-contact">Email <span class="req" aria-hidden="true">*</span> <span class="info-tip" tabindex="0" role="note" aria-label="Why we need your email: we send your PayPal invoice to this address."><span class="info-i" aria-hidden="true">i</span><span class="info-bubble" aria-hidden="true">We send your PayPal invoice to this email.</span></span></label><input id="rq-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="rq-contact-hint"><span id="rq-contact-hint" class="sr-only">Required. We send your PayPal invoice to this email.</span></div>
         </div>
         <div class="field"><label for="rq-notes">Tell us about your character</label><textarea id="rq-notes" name="notes" rows="4" placeholder="Personality, pose ideas, mood, toggles you want…"></textarea></div>
         <div class="field"><label for="rq-refs">Reference link (Google Drive, Imgur, Pinterest board)</label><input id="rq-refs" name="references" type="url" placeholder="https://"></div>

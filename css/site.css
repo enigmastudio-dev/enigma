@@ -1232,3 +1232,12 @@ html.vid-open{overflow:hidden}
 .chip.add-row.has-qty{grid-template-columns:20px minmax(0,1fr) auto auto;align-items:center}
 .add-row.has-qty .add-qty{margin-left:0}
 .add-row.has-qty .p{margin-left:0}
+/* request form: required mark + small (i) info bubble */
+.field label .req{color:var(--accent-text);margin-left:2px}
+.info-tip{position:relative;display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;cursor:help;outline:none}
+.info-i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);font:700 11px/1 var(--f-body);font-style:italic;transition:border-color .2s,color .2s}
+.info-tip:hover .info-i,.info-tip:focus-visible .info-i{border-color:var(--accent-text);color:var(--accent-text)}
+.info-bubble{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:240px;padding:8px 12px;border-radius:10px;background:var(--inv);color:var(--on-inv);font-weight:500;font-size:12.5px;line-height:1.4;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+.info-bubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--inv)}
+.info-tip:hover .info-bubble,.info-tip:focus .info-bubble{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.info-bubble{left:-10px;right:auto;transform:translateY(4px);max-width:min(240px,calc(100vw - 80px))}.info-bubble::after{left:14px;transform:none}.info-tip:hover .info-bubble,.info-tip:focus .info-bubble{transform:none}}
