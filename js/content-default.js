@@ -29,7 +29,7 @@ window.ENIGMA_DEFAULT = {
   // When defaults below must override what was saved in the admin panel, bump
   // contentVersion and list the keys under that version number. A saved copy older
   // than a version gets that version's keys replaced (see js/store.js).
-  contentVersion: 44,
+  contentVersion: 45,
   resetOnUpgrade: {
     2: ["prices", "addons", "priceNotes", "tos", "faq", "toggles.intro", "toggles.pricing"],   // Nov 2026 price list
     3: ["team.a.slots", "team.b.slots", "team.c.slots", "team.x.slots"],                        // slots: artists 2, rigger 3
@@ -48,6 +48,7 @@ window.ENIGMA_DEFAULT = {
     23: ["team.a.sample"],                                                                       // Comgi's card photo: Yellow Ribbons, bust-up crop
     25: ["team.a.sample"],
     34: ["team.a.role", "team.b.role", "team.c.role", "team.x.role"],                           // specialities per artist
+    45: ["prices.ill", "addons.ill"],                                                          // illustration prices: bust-up $40, half $65, full $90; backgrounds $40 / $80
     44: ["rigShowcase"],                                                                        // Rig showcase opens the full video on YouTube
     43: ["team.x.sample"],                                                                      // Dyrave card: Pop Corn rig clip from the Rig gallery
     41: ["rigShowcase"],                                                                        // Rig showcase: 30-second cut
@@ -110,10 +111,10 @@ window.ENIGMA_DEFAULT = {
     currency: "$",
     payment: "PayPal invoice or Wise",
     ill: [
-      { name: "Bust up", desc: "Head to chest, full render, simple background included", price: 80, days: "1–3 weeks" },
-      { name: "Half body", desc: "Head to hips, full render, simple background included", price: 150, days: "1–3 weeks" },
-      { name: "Full body", desc: "The full character, head to toe, full render, simple background included", price: 250, days: "1–3 weeks" },
-      { name: "Chibi", desc: "Chibi-style full character, full render, simple background included", price: 50, days: "1–3 weeks" }
+      { name: "Bust-up", desc: "Head to chest, full render, plain background", price: 40, days: "1–3 weeks" },
+      { name: "Half-body", desc: "Head to hips, full render, plain background", price: 65, days: "1–3 weeks" },
+      { name: "Full-body", desc: "The full character, head to toe, full render, plain background", price: 90, days: "1–3 weeks" },
+      { name: "Chibi", desc: "Chibi-style full character, full render, plain background", price: 50, days: "1–3 weeks" }
     ],
     model: [
       { name: "Half body", desc: "Head to hips or mid-thigh. Separated PSD + PNG, 3 basic expressions", price: 400, days: "4–6 weeks" },
@@ -134,8 +135,8 @@ window.ENIGMA_DEFAULT = {
   // group: picking one add-on clears the others in the same group
   addons: {
     ill: [
-      { label: "Simplified scene background", type: "flat", value: 50, group: "bg" },
-      { label: "Complex scene background", type: "flat", value: 150, group: "bg" },
+      { label: "Simple background", type: "flat", value: 40, group: "bg" },
+      { label: "Complex background", type: "flat", value: 80, group: "bg" },
       { label: "Extra character", type: "pct", value: 80 },
       { label: "Commercial use", type: "pct", value: 50, group: "use" },
       { label: "Merchandise use", type: "pct", value: 100, group: "use" },
