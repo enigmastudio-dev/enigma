@@ -471,13 +471,17 @@
   var SVC_NAMES = { ill: "Anime illustration", pkg: "Art + rig bundle", model: "VTuber model art", rig: "Live2D rigging" };
   var es = null;   // estimate choices on the request form: { svc, tier, add, art }
   function formArtist() { var r = document.querySelector('#requestForm input[name="artist"]:checked'); return r ? r.value : "a"; }
+  /* add-ons priced "(each)" take a count; the rest are on/off */
+  function isEach(a) { return a && a.type !== "pct" && /\(each\)/i.test(a.label || ""); }
+  function addQty(a, v) { if (!v) return 0; return isEach(a) && typeof v === "number" ? Math.max(1, Math.min(20, v | 0)) : 1; }
   function computeEst(s) {
     var tiers = tiersFor(s.svc); if (!tiers.length) return null;
     var ti = Math.min(s.tier, tiers.length - 1), tier = tiers[ti], base = tier.price, total = base, labels = [], lines = [];
     (C.addons[s.svc] || []).forEach(function (a, i) {
-      if (!s.add[i]) return;
-      var cost = a.type === "pct" ? Math.round(base * (+a.value) / 100) : +a.value;
-      total += cost; labels.push(a.label); lines.push({ label: a.label, cost: cost });
+      var q = addQty(a, s.add[i]); if (!q) return;
+      var cost = (a.type === "pct" ? Math.round(base * (+a.value) / 100) : +a.value) * q;
+      var lab = q > 1 ? String(a.label).replace(/\s*\(each\)\s*/i, "") + " ×" + q : a.label;
+      total += cost; labels.push(lab); lines.push({ label: lab, cost: cost });
     });
     var who = s.svc === "rig" ? title(nameOf("x")) : (/^[abc]$/.test(s.art) ? title(nameOf(s.art)) : "Match me") + (s.svc === "pkg" ? " + " + title(nameOf("x")) : "");
     var summary = tier.name + " · " + who + " · est. " + money(total), card = s.svc !== "ill";
@@ -543,8 +547,13 @@
       return /merch|commercial|private|nda/i.test(a.label) ? "use" : "extra";
     };
     var row = function (a, i) {
-      var on = !!es.add[i];
-      return '<button type="button" class="chip add-row" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="l">' + esc(a.label) + '</span><span class="p">' + (a.type === "pct" ? "+" + a.value + "%" : "+" + money(a.value)) + '</span></button>';
+      var q = addQty(a, es.add[i]), on = q > 0, each = isEach(a);
+      var step = each && on ? '<span class="add-qty" role="group" aria-label="How many">' +
+        '<span class="add-qty-b" role="button" tabindex="0" data-eqty="' + i + '" data-d="-1" aria-label="One less">−</span>' +
+        '<span class="add-qty-n" aria-live="polite">' + q + '</span>' +
+        '<span class="add-qty-b" role="button" tabindex="0" data-eqty="' + i + '" data-d="1" aria-label="One more"' + (q >= 20 ? ' aria-disabled="true"' : "") + '>+</span></span>' : "";
+      var price = a.type === "pct" ? "+" + a.value + "%" : "+" + money(+a.value * (q || 1));
+      return '<button type="button" class="chip add-row' + (step ? " has-qty" : "") + '" data-eadd="' + i + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="l">' + esc(a.label) + '</span>' + step + '<span class="p">' + price + '</span></button>';
     };
     $("estAdds").innerHTML = adds.length ? GROUPS.map(function (g) {
       var items = adds.map(function (a, i) { return [a, i]; }).filter(function (p) { return where(p[0]) === g[0]; });
@@ -614,6 +623,8 @@
     var ty = ev.target.closest("[data-etype]"), sv = ev.target.closest("[data-esvc]");
     if (ty) { setSvc(ty.dataset.etype === "i" ? "ill" : (es.svc !== "ill" ? es.svc : "pkg")); return; }
     if (sv) { setSvc(sv.dataset.esvc); return; }
+    var qb = ev.target.closest("[data-eqty]");
+    if (qb) { stepQty(qb); return; }
     var c = ev.target.closest("[data-eadd]");
     if (c) {
       var ai = +c.dataset.eadd, list = C.addons[es.svc] || [], on = !es.add[ai];
@@ -621,6 +632,18 @@
       es.add[ai] = on; saveEs(); renderEstPanel();
     }
   });
+  function stepQty(b) {
+    var i = +b.dataset.eqty, a = (C.addons[es.svc] || [])[i]; if (!a) return;
+    var q = addQty(a, es.add[i]) + (+b.dataset.d);
+    es.add[i] = q <= 0 ? false : Math.min(20, q);
+    saveEs(); renderEstPanel();
+    var again = document.querySelector('[data-eqty="' + i + '"][data-d="' + b.dataset.d + '"]') || document.querySelector('[data-eadd="' + i + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-eqty]");
+    if (b && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); ev.stopPropagation(); stepQty(b); }
+  }, true);
   document.addEventListener("change", function (ev) {
     if (!C || !es) return;
     if (ev.target.id === "estTier") { es.tier = +ev.target.value; saveEs(); }

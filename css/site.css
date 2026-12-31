@@ -1221,3 +1221,14 @@ video.member-img[src$="dyrave-vivi-rig-popcorn.mp4"]{object-fit:cover;object-pos
 .vid-pop-yt:hover{color:#fff}
 html.vid-open{overflow:hidden}
 @media (max-width:600px){.vid-pop{width:100vw}.vid-pop-in{padding:12px;border-radius:0}.vid-pop-x{top:-52px;right:8px}}
+/* add-ons priced "(each)": a − n + counter once ticked */
+.add-row.has-qty{gap:12px}
+.add-qty{display:inline-flex;align-items:center;margin-left:auto;border:1px solid currentColor;border-radius:999px;overflow:hidden;opacity:.9}
+.add-qty-b{display:grid;place-items:center;width:30px;height:28px;font-size:17px;font-weight:700;line-height:1;cursor:pointer;user-select:none;transition:background-color .15s}
+.add-qty-b:hover,.add-qty-b:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent);outline:none}
+.add-qty-b[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.add-qty-n{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.add-row.has-qty .p{margin-left:10px;min-width:56px;text-align:right}
+.chip.add-row.has-qty{grid-template-columns:20px minmax(0,1fr) auto auto;align-items:center}
+.add-row.has-qty .add-qty{margin-left:0}
+.add-row.has-qty .p{margin-left:0}
